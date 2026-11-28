@@ -1299,22 +1299,69 @@ html[data-theme="dark"] .rc__links a {
   transform: translateX(3px);
 }
 
-/* Photography: one row of the photography site's Collection, built by
-   assets/js/photo-strip.js. Each frame grows in proportion to its photo's
-   aspect ratio (--r = width / height), so the row is one height and nothing
-   is cropped. On hover the frame lifts and the title and place rise in at
-   the foot. Phones get a strip to swipe through, low enough that the next
-   photo peeks in from the edge, captions always on. */
+/* Photography: a strip of the photography site's Collection, built by
+   assets/js/photo-strip.js. Every frame is one height and as wide as its
+   photo asks (--r = width / height), so nothing is cropped. When the photos
+   run past the column the strip scrolls sideways: drag it with the mouse,
+   swipe or two-finger scroll, or drag the slim bar underneath. The edge with
+   more to come fades out (more-l / more-r). On hover a frame lifts and its
+   title and place rise in at the foot. Phones get a full-bleed strip that
+   snaps photo by photo, captions always on. */
+@property --pg-fade-l {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --pg-fade-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
 .pg-photos {
+  --pg-photo-h: clamp(200px, 24vw, 260px);
+  --pg-fade: 56px;
   display: flex;
-  align-items: flex-start;
   gap: 12px;
+  /* room inside the scroller for the hover lift and its shadow */
+  margin: -10px -6px -22px;
+  padding: 10px 6px 22px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--pg-fade-l), #000 calc(100% - var(--pg-fade-r)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--pg-fade-l), #000 calc(100% - var(--pg-fade-r)), transparent);
+  transition:
+    --pg-fade-l 0.35s ease,
+    --pg-fade-r 0.35s ease;
+}
+.pg-photos::-webkit-scrollbar {
+  display: none;
+}
+.pg-photos.more-l {
+  --pg-fade-l: var(--pg-fade);
+}
+.pg-photos.more-r {
+  --pg-fade-r: var(--pg-fade);
+}
+.pg-photos.is-fit {
+  justify-content: center;
+  cursor: auto;
+}
+.pg-photos.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+  scroll-snap-type: none;
+}
+.pg-photos.is-dragging .pg-photo {
+  pointer-events: none;
 }
 .pg-photo {
   position: relative;
-  flex: var(--r) 1 0;
-  min-width: 0;
-  aspect-ratio: var(--r);
+  flex: 0 0 auto;
+  height: var(--pg-photo-h);
+  width: calc(var(--pg-photo-h) * var(--r));
   overflow: hidden;
   border-radius: 14px;
   background: rgb(var(--pg-sky-rgb) / 0.25);
@@ -1328,6 +1375,7 @@ html[data-theme="dark"] .rc__links a {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  -webkit-user-drag: none;
   transition: transform 0.6s var(--pg-ease);
 }
 .pg-photo:hover,
@@ -1371,27 +1419,60 @@ html[data-theme="dark"] .rc__links a {
   font-size: 0.75rem;
   opacity: 0.8;
 }
+/* the slim bar: a hairline track, the thumb as long as the share in view */
+.pg-track {
+  position: relative;
+  width: 168px;
+  height: 3px;
+  margin: 26px auto 0;
+  border-radius: 999px;
+  background: var(--pg-rule);
+  cursor: pointer;
+  touch-action: none;
+}
+.pg-track::before {
+  /* a taller target than the line itself */
+  content: "";
+  position: absolute;
+  inset: -12px 0;
+}
+.pg-track__thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pg-ink);
+  opacity: 0.38;
+  transition: opacity 0.25s ease;
+}
+.pg-track:hover .pg-track__thumb,
+.pg-track.is-dragging .pg-track__thumb {
+  opacity: 0.75;
+}
+.pg-strip + .pg-more {
+  margin-top: 30px;
+}
 @media (max-width: 767.98px) {
   .pg-photos {
-    margin: 0 -24px;
-    padding: 0 24px 6px;
-    overflow-x: auto;
+    --pg-photo-h: 200px;
+    --pg-fade: 24px;
+    margin: -10px -24px -22px;
+    padding: 10px 24px 22px;
     scroll-snap-type: x mandatory;
     scroll-padding: 0 24px;
-    scrollbar-width: none;
-  }
-  .pg-photos::-webkit-scrollbar {
-    display: none;
+    cursor: auto;
   }
   .pg-photo {
-    flex: 0 0 auto;
-    height: 200px;
-    width: calc(200px * var(--r));
     scroll-snap-align: start;
   }
   .pg-photo__cap {
     opacity: 1;
     transform: none;
+  }
+  .pg-track {
+    width: 120px;
+    margin-top: 20px;
   }
 }
 
@@ -2173,7 +2254,8 @@ html[data-theme="dark"] .publications ol.bibliography li .rc div.bibtex.hidden.o
    song of the year on a record sleeve, shows as poster cards. Sleeves,
    posters and covers without an image fall back to a tile in the entry's
    `tone` hue. */
-/* the epigraph: one lyric line, set like the homepage motto */
+/* the epigraph: one lyric line, set like the homepage motto (also on
+   /experience/, from that page's front matter) */
 .ss-epigraph {
   margin: -6px 0 52px;
   font-size: var(--fs-lead);
