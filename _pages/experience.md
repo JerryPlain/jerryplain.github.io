@@ -5,6 +5,12 @@ permalink: /experience/
 description: Where I have studied, researched and worked.
 nav: true
 nav_order: 2
+# epigraph: lyric lines under the heading, set like the Playlist page's;
+# add song: and artist: to credit it
+epigraph:
+  lines:
+    - The cold never lasts, my darling
+    - It just teaches the heart how to burn
 ---
 
 {% comment %}
@@ -13,6 +19,25 @@ skipped, heading and all.
 {% endcomment %}
 
 {% assign groups = "education|Education|fa-graduation-cap,research|Research Experience|fa-flask,work|Work Experience|fa-briefcase" | split: "," %}
+
+{% if page.epigraph %}
+  {% comment %} The lyric in italics, lines parted by a light slash, then the credit if there is one (styles shared with the Playlist page). {% endcomment %}
+  <p class="ss-epigraph" data-reveal>
+    <q class="ss-epigraph__quote">
+      {%- for line in page.epigraph.lines -%}
+        {{ line }}
+        {%- unless forloop.last -%}
+          <span class="ss-epigraph__sep"> / </span>
+        {%- endunless -%}
+      {%- endfor -%}
+    </q>
+    {%- if page.epigraph.song %}
+      <span class="ss-epigraph__credit"
+        >&mdash; <cite>{{ page.epigraph.song }}</cite>{% if page.epigraph.artist %}, {{ page.epigraph.artist }}{% endif -%}
+      </span>
+    {%- endif %}
+  </p>
+{% endif %}
 
 <div class="experience-page">
   {% for g in groups %}

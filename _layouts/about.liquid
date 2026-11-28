@@ -77,16 +77,20 @@ layout: default
   {% endif %}
 
   {% comment %}
-    Photography: one row of the photographs in the photography site's
-    Collection, read live from that site by photo-strip.js. Hidden until they
-    load, so a failed load leaves no empty section.
+    Photography: a strip of the photographs in the photography site's
+    Collection, read live from that site by photo-strip.js. When they run
+    past the column the strip scrolls sideways, with a slim bar underneath to
+    drag. Hidden until they load, so a failed load leaves no empty section.
   {% endcomment %}
   {% assign photo_site = 'https://jerryplain.github.io/photography/' %}
   <section class="pg-section" id="photography" hidden>
     <h2 class="pg-section__title" data-reveal>
       <a href="{{ photo_site }}">Photography</a>
     </h2>
-    <div class="pg-photos" data-reveal data-site="{{ photo_site }}" data-limit="6"></div>
+    <div class="pg-strip" data-reveal>
+      <div class="pg-photos" data-site="{{ photo_site }}"></div>
+      <div class="pg-track" aria-hidden="true" hidden><span class="pg-track__thumb"></span></div>
+    </div>
     <p class="pg-more" data-reveal>
       <a href="{{ photo_site }}collection/">See the collection <span aria-hidden="true">&rarr;</span></a>
     </p>
