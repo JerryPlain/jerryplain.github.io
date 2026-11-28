@@ -76,6 +76,23 @@ layout: default
     </section>
   {% endif %}
 
+  {% comment %}
+    Photography: one row of the photographs in the photography site's
+    Collection, read live from that site by photo-strip.js. Hidden until they
+    load, so a failed load leaves no empty section.
+  {% endcomment %}
+  {% assign photo_site = 'https://jerryplain.github.io/photography/' %}
+  <section class="pg-section" id="photography" hidden>
+    <h2 class="pg-section__title" data-reveal>
+      <a href="{{ photo_site }}">Photography</a>
+    </h2>
+    <div class="pg-photos" data-reveal data-site="{{ photo_site }}" data-limit="6"></div>
+    <p class="pg-more" data-reveal>
+      <a href="{{ photo_site }}collection/">See the collection <span aria-hidden="true">&rarr;</span></a>
+    </p>
+  </section>
+  <script src="{{ '/assets/js/photo-strip.js' | relative_url | bust_file_cache }}" defer></script>
+
   {% comment %} Visitor globe, last thing on the page above the footer {% endcomment %}
   {% include visitor_map.liquid %}
 </div>

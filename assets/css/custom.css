@@ -1321,6 +1321,102 @@ html[data-theme="dark"] .rc__links a {
   transform: translateX(3px);
 }
 
+/* Photography: one row of the photography site's Collection, built by
+   assets/js/photo-strip.js. Each frame grows in proportion to its photo's
+   aspect ratio (--r = width / height), so the row is one height and nothing
+   is cropped. On hover the frame lifts and the title and place rise in at
+   the foot. Phones get a strip to swipe through, low enough that the next
+   photo peeks in from the edge, captions always on. */
+.pg-photos {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.pg-photo {
+  position: relative;
+  flex: var(--r) 1 0;
+  min-width: 0;
+  aspect-ratio: var(--r);
+  overflow: hidden;
+  border-radius: 14px;
+  background: rgb(var(--pg-sky-rgb) / 0.25);
+  box-shadow: var(--pg-shadow-sm);
+  transition:
+    transform 0.35s var(--pg-ease),
+    box-shadow 0.35s var(--pg-ease);
+}
+.pg-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--pg-ease);
+}
+.pg-photo:hover,
+.pg-photo:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: var(--pg-shadow-hover);
+}
+.pg-photo:hover img,
+.pg-photo:focus-visible img {
+  transform: scale(1.03);
+}
+.pg-photo__cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 14px 12px;
+  background: linear-gradient(rgb(10 16 24 / 0), rgb(10 16 24 / 0.6));
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s var(--pg-ease);
+}
+.pg-photo:hover .pg-photo__cap,
+.pg-photo:focus-visible .pg-photo__cap {
+  opacity: 1;
+  transform: none;
+}
+/* main.css colours every span itself, so pin the caption's white here */
+.pg-photo__title,
+.pg-photo__where {
+  color: #fff;
+  line-height: 1.3;
+}
+.pg-photo__title {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.pg-photo__where {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+@media (max-width: 767.98px) {
+  .pg-photos {
+    margin: 0 -24px;
+    padding: 0 24px 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 24px;
+    scrollbar-width: none;
+  }
+  .pg-photos::-webkit-scrollbar {
+    display: none;
+  }
+  .pg-photo {
+    flex: 0 0 auto;
+    height: 200px;
+    width: calc(200px * var(--r));
+    scroll-snap-align: start;
+  }
+  .pg-photo__cap {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Phones and narrow tablets: the cards become a swipeable deck (scroll
    snap), each card stacked teaser-over-text, with dots underneath. */
 @media (max-width: 767.98px) {
