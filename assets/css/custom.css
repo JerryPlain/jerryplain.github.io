@@ -23,11 +23,11 @@
    `:root:root` outspecifies the theme's own `:root` block, which loads
    later; the dark block below outspecifies the theme's dark block too. */
 :root:root {
-  --pg-bg: #f4f6f8;
-  --pg-bg-rgb: 244 246 248;
+  --pg-bg: #f4f7fa;
+  --pg-bg-rgb: 244 247 250;
   --pg-card: rgb(255 255 255 / 0.72);
   --pg-card-hover: rgb(255 255 255 / 0.9);
-  --pg-card-flat: #fafbfc; /* the card as an opaque colour, for edge fades */
+  --pg-card-flat: #fafbfd; /* the card as an opaque colour, for edge fades */
   --pg-pill: rgb(255 255 255 / 0.8);
   --pg-border: rgb(255 255 255 / 0.6);
   --pg-border-hi: rgb(255 255 255 / 0.85);
@@ -43,13 +43,13 @@
   /* Baby blue in three strengths: --pg-sky is the colour itself (glow,
      selection, highlighter); --pg-accent-soft a step deeper so small glyphs
      and rules still register on paper; --pg-accent a denim deep enough to
-     read as text (4.6:1 on the paper). */
+     read as text (5.1:1 on the paper). */
   --pg-shade-rgb: 44 70 108; /* shadows: slate with a little blue in it */
-  --pg-sky-rgb: 184 215 242;
+  --pg-sky-rgb: 178 213 246;
   --pg-sky: rgb(var(--pg-sky-rgb));
-  --pg-accent-rgb: 64 111 158;
+  --pg-accent-rgb: 54 108 164;
   --pg-accent: rgb(var(--pg-accent-rgb));
-  --pg-accent-soft-rgb: 128 177 222;
+  --pg-accent-soft-rgb: 118 174 228;
   --pg-accent-soft: rgb(var(--pg-accent-soft-rgb));
   --pg-glow-rgb: var(--pg-sky-rgb);
   --pg-glow-a: 0.62;
@@ -68,31 +68,31 @@
   --fs-small: 0.875rem;
   --fs-micro: 0.75rem;
 
-  --global-bg-color: #f4f6f8;
+  --global-bg-color: #f4f7fa;
   --global-text-color: #1a2332;
   --global-text-color-light: #6b7a8d;
   --global-divider-color: rgb(var(--pg-shade-rgb) / 0.1);
   --global-card-bg-color: #ffffff;
-  --global-theme-color: #406f9e;
-  --global-hover-color: #406f9e;
+  --global-theme-color: #366ca4;
+  --global-hover-color: #366ca4;
   --global-footer-bg-color: transparent;
   --global-footer-text-color: #8b95a5;
   --global-footer-link-color: #6b7a8d;
-  --site-accent: #406f9e;
+  --site-accent: #366ca4;
   --site-heading-color: #1a2332;
   --site-font-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
   --site-font-sans: var(--site-font-serif);
 }
 
-/* Dark: a night-sky ink (#0f141a) under a faint blue glow, glass as a 4%
+/* Dark: a night-sky ink (#0e141c) under a faint blue glow, glass as a 4%
    white film, text in white at falling opacities. The theme's theme.js sets
    html[data-theme]; the navbar toggle cycles system → light → dark. */
 :root:root[data-theme="dark"] {
-  --pg-bg: #0f141a;
-  --pg-bg-rgb: 15 20 26;
+  --pg-bg: #0e141c;
+  --pg-bg-rgb: 14 20 28;
   --pg-card: rgb(255 255 255 / 0.04);
   --pg-card-hover: rgb(255 255 255 / 0.06);
-  --pg-card-flat: #171d25;
+  --pg-card-flat: #161d27;
   --pg-pill: rgb(255 255 255 / 0.06);
   --pg-border: rgb(255 255 255 / 0.07);
   --pg-border-hi: rgb(255 255 255 / 0.1);
@@ -106,27 +106,27 @@
   --pg-faint: rgb(255 255 255 / 0.32);
   --pg-rule: rgb(255 255 255 / 0.07);
   --pg-shade-rgb: 0 0 0;
-  --pg-sky-rgb: 169 205 238;
-  --pg-accent-rgb: 169 205 238; /* at night the baby blue itself reads as text */
-  --pg-accent-soft-rgb: 128 177 222;
-  --pg-glow-rgb: 70 125 185;
-  --pg-glow-a: 0.26;
+  --pg-sky-rgb: 162 204 244;
+  --pg-accent-rgb: 162 204 244; /* at night the baby blue itself reads as text */
+  --pg-accent-soft-rgb: 118 174 228;
+  --pg-glow-rgb: 62 120 192;
+  --pg-glow-a: 0.28;
   --pg-grain-opacity: 0.05;
   --pg-star-core-rgb: 236 244 252;
   --pg-star-halo-rgb: var(--pg-sky-rgb);
 
-  --global-bg-color: #0f141a;
+  --global-bg-color: #0e141c;
   --global-text-color: rgb(255 255 255 / 0.86);
   --global-text-color-light: rgb(255 255 255 / 0.45);
   --global-divider-color: rgb(255 255 255 / 0.08);
-  --global-card-bg-color: #171d25;
-  --global-code-bg-color: #19212a;
-  --global-theme-color: #a9cdee;
-  --global-hover-color: #a9cdee;
+  --global-card-bg-color: #161d27;
+  --global-code-bg-color: #18212c;
+  --global-theme-color: #a2ccf4;
+  --global-hover-color: #a2ccf4;
   --global-footer-bg-color: transparent;
   --global-footer-text-color: rgb(255 255 255 / 0.32);
   --global-footer-link-color: rgb(255 255 255 / 0.5);
-  --site-accent: #a9cdee;
+  --site-accent: #a2ccf4;
   --site-heading-color: rgb(255 255 255 / 0.9);
 }
 
@@ -1215,7 +1215,7 @@ html[data-theme="dark"] .chat-cta:hover {
 }
 .rc .rc__overlay .rc-self {
   font-weight: 700;
-  color: #bfdcf6;
+  color: #bcdbf6;
 }
 @media (hover: hover) {
   .rc:hover .rc__overlay {
