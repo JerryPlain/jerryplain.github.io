@@ -3,7 +3,7 @@
   posts, built from _data/favorites.yml. One tab per year (newest first,
   shown once there are two); each year is a quiet tracklist with covers
   (an optional song of the year sits beside it on a record sleeve), then
-  the shows as poster cards. The first year's blocks carry the ids #music
+  the shows as poster shelves, one per genre. The first year's blocks carry the ids #music
   and #shows, which the homepage links to.
 {% endcomment %}
 {% assign fav = site.data.favorites %}
@@ -303,38 +303,57 @@
           <h3 class="ss-label">
             Shows <span>{{ y.shows.size }}</span>
           </h3>
-          {% assign picked = y.shows | where: 'pick', true %}
-          {% assign rest = y.shows | where_exp: 's', 's.pick != true' %}
-          {% assign shows = picked | concat: rest %}
-          <ul class="ss-shows pg-card">
-            {% for s in shows %}
-              <li class="ss-show{% if s.pick %} ss-show--pick{% endif %}">
-                <div class="ss-poster{% unless s.poster %} ss-poster--type{% endunless %}" style="--tone: {{ s.tone | default: 210 }}">
-                  {% if s.poster %}
-                    <img src="{{ s.poster | relative_url }}" alt="{{ s.title }} poster" loading="lazy">
-                  {% else %}
-                    <span class="ss-poster__title">{{ s.title }}</span>
-                  {% endif %}
-                  {% if s.pick -%}
-                    <span class="ss-badge">Show of the year</span>
-                  {%- endif %}
-                </div>
-                <div class="ss-show__title">
-                  {% if s.url %}
-                    <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a>
-                  {% else %}
-                    {{ s.title }}
-                  {% endif %}
-                </div>
-                {% if s.detail %}
-                  <div class="ss-show__detail">{{ s.detail }}</div>
-                {% endif %}
-                {% if s.note %}
-                  <p class="ss-show__note">{{ s.note }}</p>
-                {% endif %}
-              </li>
+          {% comment %}
+            The shows shelved by style: one shelf per `show_genres` entry,
+            in that order, each keeping the data's order (newest first; a
+            show of the year leads its shelf). A show with no genre, or one
+            not listed, goes on a last "Other" shelf so none is dropped.
+          {% endcomment %}
+          {% assign shelf_keys = fav.show_genres | map: 'key' %}
+          <div class="ss-shelves pg-card">
+            {% for g in fav.show_genres %}
+              {% assign on_shelf = y.shows | where: 'genre', g.key %}
+              {% if on_shelf.size > 0 %}
+                {% assign picked = on_shelf | where: 'pick', true %}
+                {% assign rest = on_shelf | where_exp: 's', 's.pick != true' %}
+                {% assign on_shelf = picked | concat: rest %}
+                {% assign shelf_id = 'ss-shelf-' | append: y.year | append: '-' | append: g.key %}
+                <section class="ss-shelf" aria-labelledby="{{ shelf_id }}">
+                  <h4 class="ss-shelf__head" id="{{ shelf_id }}">
+                    <span class="ss-shelf__name">{{ g.name }}</span>
+                    <span class="ss-shelf__n">{{ on_shelf.size }}</span>
+                  </h4>
+                  <ul class="ss-shows">
+                    {% for s in on_shelf %}
+                      {% include songs_shows_show.liquid s=s %}
+                    {% endfor %}
+                  </ul>
+                </section>
+              {% endif %}
             {% endfor %}
-          </ul>
+            {% assign n_other = 0 %}
+            {% for s in y.shows %}
+              {% unless shelf_keys contains s.genre %}
+                {% assign n_other = n_other | plus: 1 %}
+              {% endunless %}
+            {% endfor %}
+            {% if n_other > 0 %}
+              {% assign shelf_id = 'ss-shelf-' | append: y.year | append: '-other' %}
+              <section class="ss-shelf" aria-labelledby="{{ shelf_id }}">
+                <h4 class="ss-shelf__head" id="{{ shelf_id }}">
+                  <span class="ss-shelf__name">Other</span>
+                  <span class="ss-shelf__n">{{ n_other }}</span>
+                </h4>
+                <ul class="ss-shows">
+                  {% for s in y.shows %}
+                    {% unless shelf_keys contains s.genre %}
+                      {% include songs_shows_show.liquid s=s %}
+                    {% endunless %}
+                  {% endfor %}
+                </ul>
+              </section>
+            {% endif %}
+          </div>
         </div>
       {% endif %}
     </section>

@@ -12,7 +12,9 @@
 #                        A click on the row offers both; neither is the default.
 #               note     one line
 #               pick     true for the song of the year, shown large on a record sleeve
-#   shows     title; optional: detail ("Season 2 · Apple TV+"), note, url,
+#   shows     newest at the top. title (the English name), detail ("中文名 ·
+#             network": every show carries both names), genre (a key from
+#             `show_genres`); optional: note, url,
 #             poster (a 2:3 image under assets/img/favorites/<year>/), tone (a hue),
 #             pick: true (the show of the year, listed first)
 #
@@ -55,6 +57,26 @@ genres:
     name: Pop
   - key: hiphop
     name: Hip-Hop
+
+# show_genres: the shows are shelved by these, in this order; each show's
+# `genre` is one of the keys (a show without one lands on a last "Other"
+# shelf, so nothing goes missing). Sorted by style rather than by TVmaze's
+# tags, which call nearly everything Drama: Dopesick sits with crime (the DEA
+# and the prosecutors against Purdue), Baby Reindeer with the thrillers,
+# Hacks and Douglas Is Cancelled with the power-and-media shows.
+show_genres:
+  - key: thriller
+    name: Thriller & Mystery
+  - key: crime
+    name: Crime
+  - key: darkcomedy
+    name: Dark Comedy
+  - key: power
+    name: Power & Media
+  - key: scifi
+    name: Sci-fi & Supernatural
+  - key: comfort
+    name: Comfort Comedy
 
 years:
   - year: 2026
@@ -140,97 +162,129 @@ years:
     shows:
       - title: Hacks
         detail: 绝望写手 · HBO Max
+        genre: power
         poster: /assets/img/favorites/2026/show-hacks.jpg
       - title: Furious
         detail: 狂怒追缉 · Hulu
+        genre: crime
         poster: /assets/img/favorites/2026/show-furious.jpg
       - title: The Affair Was Just the Beginning
         detail: 现在不是出轨的问题 · Coupang Play
+        genre: darkcomedy
         poster: /assets/img/favorites/2026/show-the-affair-was-just-the-beginning.jpg
       - title: All Her Fault
         detail: 都是她的错 · Peacock
+        genre: thriller
         poster: /assets/img/favorites/2026/show-all-her-fault.jpg
       - title: Douglas Is Cancelled
         detail: 道格拉斯被取消 · ITV
+        genre: power
         poster: /assets/img/favorites/2026/show-douglas-is-cancelled.jpg
       - title: Person of Interest
         detail: 疑犯追踪 · CBS
+        genre: crime
         poster: /assets/img/favorites/2026/show-person-of-interest.jpg
       - title: The Capture
         detail: 真相捕捉 · BBC One
+        genre: thriller
         poster: /assets/img/favorites/2026/show-the-capture.jpg
       - title: Slow Horses
         detail: 流人 · Apple TV
+        genre: thriller
         poster: /assets/img/favorites/2026/show-slow-horses.jpg
       - title: "Dopesick"
         detail: 成瘾剂量 · Hulu
+        genre: crime
         poster: /assets/img/favorites/2026/show-dopesick.jpg
       - title: "Dead to Me"
         detail: 麻木不仁 · Netflix
+        genre: darkcomedy
         poster: /assets/img/favorites/2026/show-dead-to-me.jpg
       - title: "Baby Reindeer"
         detail: 驯鹿宝贝 · Netflix
+        genre: thriller
         poster: /assets/img/favorites/2026/show-baby-reindeer.jpg
       - title: "Gilmore Girls"
         detail: 吉尔摩女孩 · The WB
+        genre: comfort
         poster: /assets/img/favorites/2026/show-gilmore-girls.jpg
       - title: "Beef"
         detail: 怒呛人生 · Netflix
+        genre: darkcomedy
         poster: /assets/img/favorites/2026/show-beef-s1.jpg
       - title: "House of Cards"
         detail: 纸牌屋 · Netflix
+        genre: power
         poster: /assets/img/favorites/2026/show-house-of-cards.jpg
       - title: "Money Heist"
         detail: 纸钞屋 · Netflix
+        genre: crime
         poster: /assets/img/favorites/2026/show-money-heist.jpg
       - title: "Big Little Lies"
         detail: 大小谎言 · HBO
+        genre: thriller
         poster: /assets/img/favorites/2026/show-big-little-lies.jpg
       - title: "Criminal Minds"
         detail: 犯罪心理 · CBS
+        genre: crime
         poster: /assets/img/favorites/2026/show-criminal-minds.jpg
       - title: "Succession"
         detail: 继承之战 · HBO
+        genre: power
         poster: /assets/img/favorites/2026/show-succession.jpg
       - title: "Breaking Bad"
         detail: 绝命毒师 · AMC
+        genre: crime
         poster: /assets/img/favorites/2026/show-breaking-bad.jpg
       - title: "The White Lotus"
         detail: 白莲花度假村 · HBO
+        genre: darkcomedy
         poster: /assets/img/favorites/2026/show-the-white-lotus.jpg
       - title: "The Morning Show"
         detail: 早间新闻 · Apple TV
+        genre: power
         poster: /assets/img/favorites/2026/show-the-morning-show.jpg
       - title: "Wednesday"
         detail: 星期三 · Netflix
+        genre: scifi
         poster: /assets/img/favorites/2026/show-wednesday.jpg
       - title: "Love, Death & Robots"
         detail: 爱，死亡和机器人 · Netflix
+        genre: scifi
         poster: /assets/img/favorites/2026/show-love-death-robots.jpg
       - title: "Devious Maids"
         detail: 蛇蝎女佣 · Lifetime
+        genre: darkcomedy
         poster: /assets/img/favorites/2026/show-devious-maids.jpg
       - title: "Why Women Kill"
         detail: 致命女人 · Paramount+
+        genre: darkcomedy
         poster: /assets/img/favorites/2026/show-why-women-kill.jpg
       - title: "Squid Game"
         detail: 鱿鱼游戏 · Netflix
+        genre: thriller
         poster: /assets/img/favorites/2026/show-squid-game.jpg
       - title: "Severance"
         detail: 人生切割术 · Apple TV
+        genre: scifi
         poster: /assets/img/favorites/2026/show-severance.jpg
       - title: "Young Sheldon"
         detail: 小谢尔顿 · CBS
+        genre: comfort
         poster: /assets/img/favorites/2026/show-young-sheldon.jpg
       - title: "The Big Bang Theory"
         detail: 生活大爆炸 · CBS
+        genre: comfort
         poster: /assets/img/favorites/2026/show-the-big-bang-theory.jpg
       - title: "Stranger Things"
         detail: 怪奇物语 · Netflix
+        genre: scifi
         poster: /assets/img/favorites/2026/show-stranger-things.jpg
       - title: "Friends"
         detail: 老友记 · NBC
+        genre: comfort
         poster: /assets/img/favorites/2026/show-friends.jpg
       - title: "Prison Break"
         detail: 越狱 · FOX
+        genre: crime
         poster: /assets/img/favorites/2026/show-prison-break.jpg

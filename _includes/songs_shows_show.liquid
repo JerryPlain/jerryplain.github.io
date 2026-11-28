@@ -1,0 +1,30 @@
+{% comment %}
+  One show on the Playlist & Watchlist shelves (songs_shows.liquid):
+  include.s is an entry of a year's `shows` in _data/favorites.yml.
+{% endcomment %}
+{% assign show = include.s %}
+<li class="ss-show{% if show.pick %} ss-show--pick{% endif %}">
+  <div class="ss-poster{% unless show.poster %} ss-poster--type{% endunless %}" style="--tone: {{ show.tone | default: 210 }}">
+    {% if show.poster %}
+      <img src="{{ show.poster | relative_url }}" alt="{{ show.title }} poster" loading="lazy">
+    {% else %}
+      <span class="ss-poster__title">{{ show.title }}</span>
+    {% endif %}
+    {% if show.pick -%}
+      <span class="ss-badge">Show of the year</span>
+    {%- endif %}
+  </div>
+  <div class="ss-show__title">
+    {% if show.url %}
+      <a href="{{ show.url }}" target="_blank" rel="noopener">{{ show.title }}</a>
+    {% else %}
+      {{ show.title }}
+    {% endif %}
+  </div>
+  {% if show.detail %}
+    <div class="ss-show__detail">{{ show.detail }}</div>
+  {% endif %}
+  {% if show.note %}
+    <p class="ss-show__note">{{ show.note }}</p>
+  {% endif %}
+</li>
