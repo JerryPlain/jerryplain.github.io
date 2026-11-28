@@ -20,8 +20,8 @@ skipped, heading and all.
 
 {% assign groups = "education|Education|fa-graduation-cap,research|Research Experience|fa-flask,work|Work Experience|fa-briefcase" | split: "," %}
 
+{% comment %} The epigraph: the lyric in italics, lines parted by a light slash, then the credit if there is one (styles shared with the Playlist page). {% endcomment %}
 {% if page.epigraph %}
-  {% comment %} The lyric in italics, lines parted by a light slash, then the credit if there is one (styles shared with the Playlist page). {% endcomment %}
   <p class="ss-epigraph" data-reveal>
     <q class="ss-epigraph__quote">
       {%- for line in page.epigraph.lines -%}
