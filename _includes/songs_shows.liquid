@@ -54,8 +54,10 @@
     <section
       class="ss-year"
       id="ss-{{ y.year }}"
-      role="tabpanel"
-      aria-labelledby="ss-tab-{{ y.year }}"
+      {% if fav.years.size > 1 %}
+        role="tabpanel"
+        aria-labelledby="ss-tab-{{ y.year }}"
+      {% endif %}
       {% unless forloop.first %}
         hidden
       {% endunless %}
