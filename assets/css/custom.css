@@ -1125,9 +1125,6 @@ html[data-theme="dark"] .chat-cta:hover {
   isolation: isolate; /* keeps the rounded clip while the teaser scales */
   transition: transform 0.35s var(--pg-ease);
 }
-.rc__media--video {
-  background: #000;
-}
 .rc:hover .rc__media {
   transform: scale(1.02);
 }
