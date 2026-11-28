@@ -5,12 +5,14 @@ permalink: /experience/
 description: Where I have studied, researched and worked.
 nav: true
 nav_order: 2
-# epigraph: lyric lines under the heading, set like the Playlist page's;
-# add song: and artist: to credit it
+# epigraph: lyric lines under the heading, set like the Playlist page's,
+# credited by song: and artist:
 epigraph:
   lines:
     - The cold never lasts, my darling
     - It just teaches the heart how to burn
+  song: Click Clack Symphony
+  artist: RAYE
 ---
 
 {% comment %}
