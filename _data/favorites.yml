@@ -160,6 +160,10 @@ years:
         cover: /assets/img/favorites/2026/i-just-dont-know-you-yet.jpg
         apple: https://music.apple.com/us/album/i-just-dont-know-you-yet/1822796543?i=1822796694
     shows:
+      - title: A Couple of Lies
+        detail: 换谎夫妻 · Netflix
+        genre: thriller
+        poster: /assets/img/favorites/2026/show-a-couple-of-lies.jpg
       - title: Hacks
         detail: 绝望写手 · HBO Max
         genre: power
