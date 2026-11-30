@@ -3,7 +3,7 @@
 # Logos live in assets/img/logos/ (transparent 200px squares).
 # `people_label` is the word before the names: Advisors / Mentor / ...
 # `lab_url` links the lab named after "at" in `role` ("Research Assistant at
-# AIR" → AIR), on the home page and on the Experience page.
+# AIR Lab" → AIR Lab), on the home page and on the Experience page.
 
 education:
   - organization: Technical University of Munich
@@ -66,7 +66,7 @@ research:
   - organization: Technical University of Munich
     url: https://www.tum.de/en/
     logo: tum.png
-    role: Research Assistant at AIR
+    role: Research Assistant at AIR Lab
     lab_url: https://www.ce.cit.tum.de/air/
     dates: Oct 2025 - Nov 2026
     people_label: Advisors
