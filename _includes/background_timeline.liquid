@@ -84,12 +84,18 @@
                 {% assign role_title = role_parts | first %}
                 {% assign role_unit = '' %}
                 {% if role_parts.size > 1 %}
-                  {% assign role_unit = entry.role | remove_first: role_title | remove_first: ' at ' | append: ', ' %}
+                  {% assign role_unit = entry.role | remove_first: role_title | remove_first: ' at ' %}
                 {% endif %}
                 <div class="tl__dates">{{ entry.dates }}</div>
                 <div class="tl__role">{{ role_title }}</div>
                 <div class="tl__org">
-                  {{ role_unit -}}
+                  {% if role_unit != '' -%}
+                    {%- if entry.lab_url -%}
+                      <a href="{{ entry.lab_url }}" target="_blank" rel="noopener">{{ role_unit }}</a>,
+                    {%- else -%}
+                      {{ role_unit }},
+                    {%- endif %}
+                  {% endif -%}
                   {%- if entry.url -%}
                     <a href="{{ entry.url }}" target="_blank" rel="noopener">{{ entry.organization }}</a>
                   {%- else -%}

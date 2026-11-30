@@ -33,7 +33,17 @@
             {% endif %}
           </div>
           {% if entry.role %}
-            <div class="experience__role">{{ entry.role }}</div>
+            {% assign role_parts = entry.role | split: ' at ' %}
+            {% if entry.lab_url and role_parts.size > 1 %}
+              {% assign role_title = role_parts | first %}
+              {% assign role_unit = entry.role | remove_first: role_title | remove_first: ' at ' %}
+              <div class="experience__role">
+                {{ role_title }} at
+                <a href="{{ entry.lab_url }}" target="_blank" rel="noopener">{{- role_unit -}}</a>
+              </div>
+            {% else %}
+              <div class="experience__role">{{ entry.role }}</div>
+            {% endif %}
           {% endif %}
           {% if entry.people and entry.people.size > 0 %}
             <div class="experience__note">
