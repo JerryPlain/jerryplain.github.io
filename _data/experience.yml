@@ -60,6 +60,8 @@ research:
         url: https://scholar.google.com/citations?user=T7BXBYkAAAAJ&hl=en
       - name: Volker Tresp
         url: https://www.dbs.ifi.lmu.de/~tresp/
+      - name: Nassir Navab
+        url: https://www.cs.cit.tum.de/camp/members/cv-nassir-navab/nassir-navab/
 
   - organization: Technical University of Munich
     url: https://www.tum.de/en/
@@ -73,8 +75,6 @@ research:
         url: https://www.ce.cit.tum.de/air/people/mohammadhossein-malmir-msc/
       - name: Alois Knoll
         url: https://www.ce.cit.tum.de/air/people/prof-dr-ing-habil-alois-knoll/
-      - name: Nassir Navab
-        url: https://www.cs.cit.tum.de/camp/members/cv-nassir-navab/nassir-navab/
 
 work:
   - organization: Huawei Munich Research Center
