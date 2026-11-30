@@ -868,7 +868,7 @@ html[data-theme="dark"] .pg-intro__bio a.pg-hobbies__link {
 .pg-intro__bio a,
 .chat-invite a:not(.chat-cta),
 .news-entry__text a,
-.post article a:where(:not(.quicklink, .thumbnail-hover-wrapper, .chat-cta, .rc a)) {
+.post article a:where(:not(.quicklink, .thumbnail-hover-wrapper, .chat-cta, .rc a, .song-credit__link)) {
   color: inherit;
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
@@ -881,13 +881,13 @@ html[data-theme="dark"] .pg-intro__bio a.pg-hobbies__link {
 html[data-theme="dark"] .pg-intro__bio a,
 html[data-theme="dark"] .chat-invite a:not(.chat-cta),
 html[data-theme="dark"] .news-entry__text a,
-html[data-theme="dark"] .post article a:where(:not(.quicklink, .thumbnail-hover-wrapper, .chat-cta, .rc a)) {
+html[data-theme="dark"] .post article a:where(:not(.quicklink, .thumbnail-hover-wrapper, .chat-cta, .rc a, .song-credit__link)) {
   text-decoration-color: rgb(255 255 255 / 0.25);
 }
 .pg-intro__bio a:hover,
 .chat-invite a:not(.chat-cta):hover,
 .news-entry__text a:hover,
-.post article a:where(:not(.quicklink, .thumbnail-hover-wrapper, .chat-cta, .rc a)):hover {
+.post article a:where(:not(.quicklink, .thumbnail-hover-wrapper, .chat-cta, .rc a, .song-credit__link)):hover {
   color: var(--pg-accent);
   text-decoration-color: currentColor;
 }
@@ -2325,6 +2325,109 @@ html[data-theme="dark"] .publications ol.bibliography li .rc div.bibtex.hidden.o
 }
 .ss-epigraph__credit cite {
   font-style: italic;
+}
+
+/* a lyric credit whose song opens Apple Music or Spotify
+   (_includes/song_credit.liquid): the title keeps the credit's faint type
+   with a dotted underline, and the chooser, the Playlist rows' pill, drops
+   in just below it */
+.song-credit {
+  position: relative;
+  display: inline-block;
+  color: inherit; /* the theme colours every span; keep the credit faint */
+}
+.song-credit__song {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-decoration-color: rgb(var(--pg-accent-soft-rgb) / 0.9);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+.song-credit__song cite {
+  font-style: italic;
+  color: inherit;
+}
+.song-credit__song:hover,
+.song-credit__song:focus-visible,
+.song-credit.is-open .song-credit__song {
+  color: var(--pg-accent);
+  text-decoration-color: currentColor;
+}
+.song-credit__on {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: -6px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--pg-rule);
+  border-radius: 999px;
+  background: var(--pg-card-flat);
+  box-shadow: var(--pg-shadow-sm);
+  font-style: normal;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(var(--sc-shift, 0px), -6px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s var(--pg-ease),
+    visibility 0s linear 0.3s;
+}
+.song-credit.is-open .song-credit__on {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(var(--sc-shift, 0px), 0);
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s var(--pg-ease),
+    visibility 0s;
+}
+a.song-credit__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--pg-ink);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+a.song-credit__link:hover,
+a.song-credit__link:focus-visible {
+  color: var(--pg-ink);
+  text-decoration: none;
+  background: rgb(var(--pg-sky-rgb) / 0.4);
+}
+html[data-theme="dark"] a.song-credit__link:hover,
+html[data-theme="dark"] a.song-credit__link:focus-visible {
+  background: rgb(var(--pg-sky-rgb) / 0.12);
+}
+.song-credit__link i,
+.song-credit__link span {
+  color: inherit;
+}
+.song-credit__link i {
+  font-size: 1.05em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .song-credit__on,
+  .song-credit.is-open .song-credit__on {
+    transition: none;
+  }
 }
 
 /* genres: level meters in the site's one blue. A tally on the left, parted

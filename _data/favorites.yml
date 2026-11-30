@@ -35,6 +35,7 @@ epigraph:
   song: seven
   artist: Taylor Swift
   album: folklore
+  apple: https://music.apple.com/us/album/seven/1524801260?i=1524801939
 
 # genres: the level meters at the top of each year count songs by their
 # `genre` key, biggest genre first (ties keep this order); all in the site's

@@ -29,8 +29,14 @@ layout: default
           <span class="pg-intro__quote">{{ page.subtitle | strip_html }}</span>
           {% if page.subtitle_source %}
             <span class="pg-intro__credit">
-              — <cite>{{ page.subtitle_source | strip_html }}</cite>
-              {%- if page.subtitle_source_by %}, {{ page.subtitle_source_by | strip_html }}{% endif %}
+              —
+              {%
+                include song_credit.liquid
+                song=page.subtitle_source
+                artist=page.subtitle_source_by
+                apple=page.subtitle_source_apple
+                spotify=page.subtitle_source_spotify
+              %}
             </span>
           {% endif %}
         </p>

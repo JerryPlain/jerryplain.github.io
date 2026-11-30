@@ -18,6 +18,8 @@ profile_photo: /assets/img/avatar/alps-chest-square.jpg
 # Credited under the tagline in small, faint type, so the quote reads as a quote
 subtitle_source: Sunset
 subtitle_source_by: Caroline Polachek
+# the song opens Apple Music or Spotify (_includes/song_credit.liquid)
+subtitle_source_apple: https://music.apple.com/us/album/sunset/1669095245?i=1669095781
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 

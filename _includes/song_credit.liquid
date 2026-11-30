@@ -1,0 +1,82 @@
+{% comment %}
+  A lyric's credit, "Song, Artist", where the song opens a small chooser,
+  Apple Music or Spotify, like the rows on the Playlist page (no default
+  service). Each goes to the track when `apple` / `spotify` is given, and to
+  a search for it otherwise. Used by the homepage motto and the epigraphs on
+  /experience/ and /playlist-and-watchlist/; the caller sets the dash.
+
+  include song_credit.liquid song=... artist=... apple=... spotify=...
+{% endcomment %}
+{%- assign sc_q = include.song | append: ' ' | append: include.artist -%}
+{%- if include.apple -%}
+  {%- assign sc_apple = include.apple -%}
+{%- else -%}
+  {%- assign sc_apple = sc_q | url_encode | prepend: 'https://music.apple.com/us/search?term=' -%}
+{%- endif -%}
+{%- if include.spotify -%}
+  {%- assign sc_spotify = include.spotify -%}
+{%- else -%}
+  {%- assign sc_spotify = sc_q | uri_escape | prepend: 'https://open.spotify.com/search/' -%}
+{%- endif -%}
+{%- assign sc_id = include.song | slugify | prepend: 'song-credit-' -%}
+<span class="song-credit" data-song-credit
+  ><button
+    type="button"
+    class="song-credit__song"
+    aria-expanded="false"
+    aria-controls="{{ sc_id }}"
+    aria-label="Listen to {{ include.song }} by {{ include.artist }}"
+  >
+    <cite>{{ include.song }}</cite>
+  </button>
+  {%- if include.artist %}, {{ include.artist }}{% endif -%}
+  <span class="song-credit__on" id="{{ sc_id }}" role="group" aria-label="Listen on">
+    <a class="song-credit__link" href="{{ sc_apple }}" target="_blank" rel="noopener"
+      ><i class="fa-brands fa-apple" aria-hidden="true"></i><span>Apple Music</span></a
+    >
+    <a class="song-credit__link" href="{{ sc_spotify }}" target="_blank" rel="noopener"
+      ><i class="fa-brands fa-spotify" aria-hidden="true"></i><span>Spotify</span></a
+    >
+  </span></span
+>
+{%- unless song_credit_js -%}
+  {%- assign song_credit_js = true -%}
+  <script>
+    // One chooser open at a time; the song again, a click elsewhere, Escape
+    // or tabbing out closes it. Nudged left when it would run off the screen.
+    (function () {
+      var open = null;
+      function set(el, on) {
+        var pill = el.querySelector('.song-credit__on');
+        el.classList.toggle('is-open', on);
+        el.querySelector('.song-credit__song').setAttribute('aria-expanded', on ? 'true' : 'false');
+        pill.style.removeProperty('--sc-shift');
+        if (on) {
+          var over = pill.getBoundingClientRect().right - (document.documentElement.clientWidth - 12);
+          if (over > 0) pill.style.setProperty('--sc-shift', -over + 'px');
+        }
+        open = on ? el : null;
+      }
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest && e.target.closest('.song-credit__song');
+        if (btn) {
+          var el = btn.closest('[data-song-credit]');
+          if (open && open !== el) set(open, false);
+          set(el, !el.classList.contains('is-open'));
+          return;
+        }
+        if (open && !open.contains(e.target)) set(open, false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && open) {
+          var el = open;
+          set(el, false);
+          el.querySelector('.song-credit__song').focus();
+        }
+      });
+      document.addEventListener('focusin', function (e) {
+        if (open && !open.contains(e.target)) set(open, false);
+      });
+    })();
+  </script>
+{%- endunless -%}

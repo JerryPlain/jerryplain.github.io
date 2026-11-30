@@ -6,13 +6,14 @@ description: Where I have studied, researched and worked.
 nav: true
 nav_order: 2
 # epigraph: lyric lines under the heading, set like the Playlist page's,
-# credited by song: and artist:
+# credited by song: and artist:; the song opens Apple Music (apple:) or Spotify
 epigraph:
   lines:
     - The cold never lasts, my darling
     - It just teaches the heart how to burn
   song: Click Clack Symphony
   artist: RAYE
+  apple: https://music.apple.com/us/album/click-clack-symphony-feat-hans-zimmer/1871085677?i=1871085694
 ---
 
 {% comment %}
@@ -35,8 +36,14 @@ skipped, heading and all.
     </q>
     {%- if page.epigraph.song %}
       <span class="ss-epigraph__credit"
-        >&mdash; <cite>{{ page.epigraph.song }}</cite>{% if page.epigraph.artist %}, {{ page.epigraph.artist }}{% endif -%}
-      </span>
+        >&mdash;
+        {% include song_credit.liquid
+          song=page.epigraph.song
+          artist=page.epigraph.artist
+          apple=page.epigraph.apple
+          spotify=page.epigraph.spotify
+        %}</span
+      >
     {%- endif %}
   </p>
 {% endif %}
