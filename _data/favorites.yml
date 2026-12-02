@@ -37,6 +37,52 @@ epigraph:
   album: folklore
   apple: https://music.apple.com/us/album/seven/1524801260?i=1524801939
 
+# all_time: the favourites of all time, above the years and outside the
+# genre meters: albums on record sleeves (the vinyl's label carries the
+# year), then songs as a short tracklist, both in the order given.
+#   albums  title, artist, year, cover (a square image under
+#           assets/img/favorites/all-time/, 600px), apple (the album on
+#           Apple Music; default: a search), spotify (default: a search)
+#   songs   the keys of a year's songs, plus album for the line under each
+#           (in italics); a song from one of the albums shares its cover
+# Covers and links from the iTunes Search API. The Best Day is Taylor’s
+# Version (Fearless, 2021); the 2008 original is
+# https://music.apple.com/us/album/the-best-day/1440924803?i=1440925128
+# Apple styles Lana Del Rey's song "The greatest", as on the record.
+all_time:
+  albums:
+    - title: Melodrama
+      artist: Lorde
+      year: 2017
+      cover: /assets/img/favorites/all-time/melodrama.jpg
+      apple: https://music.apple.com/us/album/melodrama/1429662346
+    - title: Norman Fucking Rockwell!
+      artist: Lana Del Rey
+      year: 2019
+      cover: /assets/img/favorites/all-time/norman-fucking-rockwell.jpg
+      apple: https://music.apple.com/us/album/norman-f-g-rockwell/1474669063
+    - title: folklore
+      artist: Taylor Swift
+      year: 2020
+      cover: /assets/img/favorites/all-time/folklore.jpg
+      apple: https://music.apple.com/us/album/folklore/1524801260
+  songs:
+    - title: The Best Day
+      artist: Taylor Swift
+      album: Fearless (Taylor’s Version)
+      cover: /assets/img/favorites/all-time/fearless-taylors-version.jpg
+      apple: https://music.apple.com/us/album/the-best-day-taylors-version/1552791073?i=1552791777
+    - title: seven
+      artist: Taylor Swift
+      album: folklore
+      cover: /assets/img/favorites/all-time/folklore.jpg
+      apple: https://music.apple.com/us/album/seven/1524801260?i=1524801939
+    - title: The greatest
+      artist: Lana Del Rey
+      album: Norman Fucking Rockwell!
+      cover: /assets/img/favorites/all-time/norman-fucking-rockwell.jpg
+      apple: https://music.apple.com/us/album/the-greatest/1474669063?i=1474669292
+
 # genres: the level meters at the top of each year count songs by their
 # `genre` key, biggest genre first (ties keep this order); all in the site's
 # blue, so a new genre needs only a key and a name. Classified from the Apple

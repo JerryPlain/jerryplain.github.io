@@ -1,0 +1,74 @@
+{% comment %}
+  One song row on the Playlist & Watchlist tracklists (songs_shows.liquid):
+  include.s is a song entry from _data/favorites.yml, include.n its number,
+  include.id the id of its chooser, include.top true for the first row of a
+  second column (it draws no rule above itself).
+
+  No default service: a click on the row opens a small chooser, Apple Music
+  or Spotify. Each goes to the song when the data has its link, and to a
+  search for it otherwise. An entry with `album` or `year` (the all-time
+  songs) gets a quiet line for them under the artist.
+{% endcomment %}
+{% assign tr = include.s %}
+{% assign tr_q = tr.title | append: ' ' | append: tr.artist %}
+{% if tr.apple %}
+  {% assign tr_apple = tr.apple %}
+{% else %}
+  {% assign tr_apple = tr_q | url_encode | prepend: 'https://music.apple.com/us/search?term=' %}
+{% endif %}
+{% if tr.spotify %}
+  {% assign tr_spotify = tr.spotify %}
+{% else %}
+  {% assign tr_spotify = tr_q | uri_escape | prepend: 'https://open.spotify.com/search/' %}
+{% endif %}
+<li
+  class="ss-track{% if include.top %} is-col-top{% endif %}"
+  {% if tr.genre %}
+    data-genre="{{ tr.genre }}"
+  {% endif %}
+>
+  <span class="ss-track__n">
+    {%- if include.n < 10 %}0{% endif -%}
+    {{- include.n -}}
+  </span>
+  <span class="ss-track__art" style="--tone: {{ tr.tone | default: 210 }}">
+    {% if tr.cover %}
+      <img src="{{ tr.cover | relative_url }}" alt="" loading="lazy" width="48" height="48">
+    {% else %}
+      <span aria-hidden="true">{{ tr.title | slice: 0 }}</span>
+    {% endif %}
+  </span>
+  <span class="ss-track__main">
+    <span class="ss-track__title">{{ tr.title }}</span>
+    <span class="ss-track__artist">{{ tr.artist }}</span>
+    {% if tr.album or tr.year -%}
+      <span class="ss-track__meta">
+        {%- if tr.album -%}
+          <cite>{{ tr.album }}</cite>
+        {%- endif -%}
+        {%- if tr.album and tr.year %} · {% endif -%}
+        {{- tr.year -}}
+      </span>
+    {%- endif %}
+    {% if tr.note -%}
+      <span class="ss-track__note">{{ tr.note }}</span>
+    {%- endif %}
+  </span>
+  <button
+    type="button"
+    class="ss-track__hit"
+    aria-expanded="false"
+    aria-controls="{{ include.id }}"
+    aria-label="Listen to {{ tr.title }} by {{ tr.artist }}"
+  >
+    <i class="fa-solid fa-headphones-simple" aria-hidden="true"></i>
+  </button>
+  <span class="ss-on" id="{{ include.id }}" role="group" aria-label="Listen on">
+    <a class="ss-on__link" href="{{ tr_apple }}" target="_blank" rel="noopener"
+      ><i class="fa-brands fa-apple" aria-hidden="true"></i><span>Apple Music</span></a
+    >
+    <a class="ss-on__link" href="{{ tr_spotify }}" target="_blank" rel="noopener"
+      ><i class="fa-brands fa-spotify" aria-hidden="true"></i><span>Spotify</span></a
+    >
+  </span>
+</li>

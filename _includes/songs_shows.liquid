@@ -1,6 +1,7 @@
 {% comment %}
   Playlist & Watchlist: a yearly list in the spirit of the year-end favourites
-  posts, built from _data/favorites.yml. One tab per year (newest first,
+  posts, built from _data/favorites.yml. First the favourites of all time
+  (albums on record sleeves, then songs), then one tab per year (newest first,
   shown once there are two); each year is a quiet tracklist with covers
   (an optional song of the year sits beside it on a record sleeve), then
   the shows as poster shelves, one per genre. The first year's blocks carry the ids #music
@@ -30,6 +31,105 @@
         -%}
       </span>
     </p>
+  {% endif %}
+
+  {% if fav.all_time %}
+    {% comment %}
+      All time: the favourites that outlast any one year, set apart above the
+      years under a title of their own. Albums sit on record sleeves (the
+      vinyl's label carries the year and slides out on hover), songs in the
+      tracklist's rows, three across. A click on either opens the same
+      Apple Music / Spotify chooser as the year's songs.
+    {% endcomment %}
+    {% assign at = fav.all_time %}
+    <section class="ss-alltime" id="all-time" aria-labelledby="ss-alltime-title">
+      <header class="ss-year__head">
+        <h2 class="ss-year__num" id="ss-alltime-title">All Time</h2>
+        {% if at.note %}
+          <p class="ss-year__note">{{ at.note }}</p>
+        {% endif %}
+      </header>
+
+      {% if at.albums and at.albums.size > 0 %}
+        <div class="ss-block" id="all-time-albums">
+          <h3 class="ss-label">
+            Albums <span>{{ at.albums.size }}</span>
+          </h3>
+          <ul class="ss-albums pg-card">
+            {% for a in at.albums %}
+              {% assign q = a.title | append: ' ' | append: a.artist %}
+              {% if a.apple %}
+                {% assign l_apple = a.apple %}
+              {% else %}
+                {% assign l_apple = q | url_encode | prepend: 'https://music.apple.com/us/search?term=' %}
+              {% endif %}
+              {% if a.spotify %}
+                {% assign l_spotify = a.spotify %}
+              {% else %}
+                {% assign l_spotify = q | uri_escape | prepend: 'https://open.spotify.com/search/' %}
+              {% endif %}
+              {% assign on_id = 'ss-on-album-' | append: forloop.index %}
+              <li class="ss-album">
+                <div class="ss-sleeve ss-album__sleeve" style="--tone: {{ a.tone | default: 210 }}">
+                  <div class="ss-vinyl" aria-hidden="true">
+                    <span>{{ a.year }}</span>
+                  </div>
+                  <div class="ss-cover">
+                    {% if a.cover %}
+                      <img src="{{ a.cover | relative_url }}" alt="" loading="lazy" width="600" height="600">
+                    {% else %}
+                      <span class="ss-cover__artist">{{ a.artist }}</span>
+                      <span class="ss-cover__title">{{ a.title }}</span>
+                    {% endif %}
+                  </div>
+                </div>
+                <div class="ss-album__body">
+                  <span class="ss-album__title">{{ a.title }}</span>
+                  <span class="ss-album__meta">
+                    {{- a.artist -}}
+                    {%- if a.year -%}
+                      <span aria-hidden="true"> · </span>{{ a.year -}}
+                    {%- endif -%}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  class="ss-album__hit"
+                  aria-expanded="false"
+                  aria-controls="{{ on_id }}"
+                  aria-label="Listen to {{ a.title }} by {{ a.artist }}"
+                ></button>
+                {% comment %} the chooser, over the foot of the cover (after the button, so Tab reaches it) {% endcomment %}
+                <span class="ss-album__over">
+                  <span class="ss-on ss-on--cover" id="{{ on_id }}" role="group" aria-label="Listen on">
+                    <a class="ss-on__link" href="{{ l_apple }}" target="_blank" rel="noopener"
+                      ><i class="fa-brands fa-apple" aria-hidden="true"></i><span>Apple Music</span></a
+                    >
+                    <a class="ss-on__link" href="{{ l_spotify }}" target="_blank" rel="noopener"
+                      ><i class="fa-brands fa-spotify" aria-hidden="true"></i><span>Spotify</span></a
+                    >
+                  </span>
+                </span>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% if at.songs and at.songs.size > 0 %}
+        <div class="ss-block" id="all-time-songs">
+          <h3 class="ss-label">
+            Songs <span>{{ at.songs.size }}</span>
+          </h3>
+          <ol class="ss-tracks ss-tracks--row pg-card">
+            {% for s in at.songs %}
+              {% assign on_id = 'ss-on-all-time-' | append: forloop.index %}
+              {% include songs_shows_track.liquid s=s n=forloop.index id=on_id %}
+            {% endfor %}
+          </ol>
+        </div>
+      {% endif %}
+    </section>
   {% endif %}
 
   {% if fav.years.size > 1 %}
@@ -220,70 +320,11 @@
                 style="--rows: {{ rows }}"
               {% endif %}
             >
-              {% assign n = 0 %}
               {% for s in listed %}
-                {% assign n = n | plus: 1 %}
-                {% comment %}
-                  No default service: a click on the row opens a small chooser,
-                  Apple Music or Spotify. Each goes to the song when the data
-                  has its link, and to a search for it otherwise.
-                {% endcomment %}
-                {% assign q = s.title | append: ' ' | append: s.artist %}
-                {% if s.apple %}
-                  {% assign l_apple = s.apple %}
-                {% else %}
-                  {% assign q_apple = q | url_encode %}
-                  {% assign l_apple = 'https://music.apple.com/us/search?term=' | append: q_apple %}
-                {% endif %}
-                {% if s.spotify %}
-                  {% assign l_spotify = s.spotify %}
-                {% else %}
-                  {% assign q_spotify = q | uri_escape %}
-                  {% assign l_spotify = 'https://open.spotify.com/search/' | append: q_spotify %}
-                {% endif %}
-                {% assign on_id = 'ss-on-' | append: y.year | append: '-' | append: n %}
-                <li
-                  class="ss-track{% if two_cols and n == col2 %} is-col-top{% endif %}"
-                  {% if s.genre %}
-                    data-genre="{{ s.genre }}"
-                  {% endif %}
-                >
-                  <span class="ss-track__n">
-                    {%- if n < 10 %}0{% endif -%}
-                    {{- n -}}
-                  </span>
-                  <span class="ss-track__art" style="--tone: {{ s.tone | default: 210 }}">
-                    {% if s.cover %}
-                      <img src="{{ s.cover | relative_url }}" alt="" loading="lazy" width="48" height="48">
-                    {% else %}
-                      <span aria-hidden="true">{{ s.title | slice: 0 }}</span>
-                    {% endif %}
-                  </span>
-                  <span class="ss-track__main">
-                    <span class="ss-track__title">{{ s.title }}</span>
-                    <span class="ss-track__artist">{{ s.artist }}</span>
-                    {% if s.note -%}
-                      <span class="ss-track__note">{{ s.note }}</span>
-                    {%- endif %}
-                  </span>
-                  <button
-                    type="button"
-                    class="ss-track__hit"
-                    aria-expanded="false"
-                    aria-controls="{{ on_id }}"
-                    aria-label="Listen to {{ s.title }} by {{ s.artist }}"
-                  >
-                    <i class="fa-solid fa-headphones-simple" aria-hidden="true"></i>
-                  </button>
-                  <span class="ss-on" id="{{ on_id }}" role="group" aria-label="Listen on">
-                    <a class="ss-on__link" href="{{ l_apple }}" target="_blank" rel="noopener"
-                      ><i class="fa-brands fa-apple" aria-hidden="true"></i><span>Apple Music</span></a
-                    >
-                    <a class="ss-on__link" href="{{ l_spotify }}" target="_blank" rel="noopener"
-                      ><i class="fa-brands fa-spotify" aria-hidden="true"></i><span>Spotify</span></a
-                    >
-                  </span>
-                </li>
+                {% assign on_id = 'ss-on-' | append: y.year | append: '-' | append: forloop.index %}
+                {% assign col_top = false %}
+                {% if two_cols and forloop.index == col2 %}{% assign col_top = true %}{% endif %}
+                {% include songs_shows_track.liquid s=s n=forloop.index id=on_id top=col_top %}
               {% endfor %}
             </ol>
           </div>
@@ -409,26 +450,29 @@
     window.addEventListener('hashchange', fromHash);
   })();
 
-  // Listen: a click on a song row opens its chooser (Apple Music or
-  // Spotify); one at a time. A second click, a click elsewhere, Escape or
-  // tabbing out of the row closes it.
+  // Listen: a click on a song row or an album sleeve opens its chooser
+  // (Apple Music or Spotify); one at a time. A second click, a click
+  // elsewhere, Escape or tabbing out of the row closes it.
   (function () {
     var open = null;
+    function hitOf(row) {
+      return row.querySelector('.ss-track__hit, .ss-album__hit');
+    }
     function set(row, on) {
-      if (on) {
+      var main = row.querySelector('.ss-track__main');
+      if (on && main) {
         // how far the chooser reaches over the title, so a long line fades
         // out before it instead of being cut (offsets ignore the slide-in)
-        var main = row.querySelector('.ss-track__main');
         var pill = row.querySelector('.ss-on');
         var cut = main.offsetLeft + main.offsetWidth - pill.offsetLeft;
         row.style.setProperty('--ss-cut', Math.max(cut, 0) + 'px');
       }
       row.classList.toggle('is-open', on);
-      row.querySelector('.ss-track__hit').setAttribute('aria-expanded', on ? 'true' : 'false');
+      hitOf(row).setAttribute('aria-expanded', on ? 'true' : 'false');
       open = on ? row : null;
     }
-    document.querySelectorAll('.ss-track').forEach(function (row) {
-      var hit = row.querySelector('.ss-track__hit');
+    document.querySelectorAll('.ss-track, .ss-album').forEach(function (row) {
+      var hit = hitOf(row);
       if (!hit) return;
       hit.addEventListener('click', function () {
         var was = open === row;
@@ -449,7 +493,7 @@
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && open) {
-        var hit = open.querySelector('.ss-track__hit');
+        var hit = hitOf(open);
         set(open, false);
         hit.focus();
       }
