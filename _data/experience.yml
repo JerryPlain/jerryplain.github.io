@@ -19,19 +19,6 @@ education:
     dates: Sep 2020 - Jul 2024
 
 research:
-  - organization: University of Cambridge
-    url: https://www.cam.ac.uk/
-    logo: cambridge.png
-    role: Research Assistant at Physical AI Lab
-    lab_url: https://physicalai.build/
-    dates: Aug 2026 - Present
-    people_label: Advisors
-    people:
-      - name: Zhengyang Ling
-        url: https://www.construction.cam.ac.uk/people/dr-zhengyang-ling
-      - name: Brian Sheil
-        url: https://www.construction.cam.ac.uk/people/dr-brian-sheil
-
   # - organization: Carnegie Mellon University
   #   url: https://www.cmu.edu/
   #   logo: cmu.png
