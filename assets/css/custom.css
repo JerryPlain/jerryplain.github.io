@@ -376,9 +376,11 @@ body > .container[role="main"] {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: rgb(var(--pg-bg-rgb) / 0.72);
-  -webkit-backdrop-filter: blur(16px) saturate(1.3);
-  backdrop-filter: blur(16px) saturate(1.3);
+  /* 0.86: dark clips and photos scrolling under the bar stay a faint haze
+     rather than a grey smudge (it was 0.72) */
+  background: rgb(var(--pg-bg-rgb) / 0.86);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
   border-bottom: 1px solid rgb(255 255 255 / 0.55);
   box-shadow: 0 1px 0 rgb(var(--pg-shade-rgb) / 0.05);
 }
@@ -1082,7 +1084,8 @@ html[data-theme="dark"] .chat-cta:hover {
 /* Research cards (markup: _layouts/research_card.liquid). The teaser on the
    left with a role pill; on hover the card lifts, the teaser swells a
    little and the author list rises over its lower edge. */
-.research ol.bibliography {
+.research ol.bibliography,
+.rc-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 32px;
@@ -1090,7 +1093,8 @@ html[data-theme="dark"] .chat-cta:hover {
   margin: 0;
   padding: 0;
 }
-.research ol.bibliography > li {
+.research ol.bibliography > li,
+.rc-list > li {
   margin: 0;
   padding: 0;
   border: 0;
@@ -1124,6 +1128,9 @@ html[data-theme="dark"] .chat-cta:hover {
   cursor: zoom-in;
   isolation: isolate; /* keeps the rounded clip while the teaser scales */
   transition: transform 0.35s var(--pg-ease);
+}
+.rc__media--video {
+  background: #000;
 }
 .rc:hover .rc__media {
   transform: scale(1.02);
@@ -1253,6 +1260,194 @@ html[data-theme="dark"] .chat-cta:hover {
   .rc__authors {
     display: block;
   }
+}
+/* Open-source projects (markup: _includes/project_card.liquid): the same
+   card, a looping clip for the teaser. The clip plays only while it is on
+   screen (assets/js/pub-figure.js), which also runs a hairline of sky
+   along its foot with the loop, brightest at its head. In place of the
+   authors, the highlights rise over the clip: one line each, the number
+   in the overlay's baby blue. */
+.rc__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: 2px;
+  background: linear-gradient(90deg, rgb(var(--pg-sky-rgb) / 0), rgb(var(--pg-sky-rgb) / 0.95));
+  box-shadow: 0 0 6px rgb(var(--pg-sky-rgb) / 0.55);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+.rc__overlay-facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.rc__overlay-facts li {
+  margin: 0;
+}
+.rc__overlay-facts strong,
+.rc__facts strong {
+  white-space: nowrap;
+}
+.rc .rc__overlay-facts strong {
+  font-weight: 700;
+  color: #bcdbf6;
+}
+/* the highlights in the body are for touch screens, like the author line */
+.rc__facts {
+  display: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+}
+.rc__facts li {
+  margin: 0;
+  color: var(--pg-muted);
+}
+.rc__facts strong {
+  font-weight: 600;
+  color: var(--pg-ink);
+}
+@media (hover: none) {
+  .rc__facts {
+    display: block;
+  }
+}
+/* Star: the outline star fills on hover; the live count (gh-stars.js) sits
+   in a small sky badge, hidden until it has loaded */
+.rc__links .rc__star-on {
+  display: none;
+}
+.rc__links .rc__star:hover .rc__star-off {
+  display: none;
+}
+.rc__links .rc__star:hover .rc__star-on {
+  display: inline-block;
+}
+.rc__links .rc__star-count {
+  margin-left: 2px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgb(var(--pg-sky-rgb) / 0.3);
+  font-size: 0.8125rem;
+  line-height: 1.35rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--pg-accent);
+}
+html[data-theme="dark"] .rc__links .rc__star-count {
+  background: rgb(var(--pg-sky-rgb) / 0.12);
+}
+.rc__links .rc__star-count[hidden] {
+  display: none;
+}
+/* Takeaways: a link-styled button; its panel unfolds under the links like
+   the Abstract panel on /publications/, the findings as short points */
+.rc__links .rc__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: #4b5563;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+html[data-theme="dark"] .rc__links .rc__more {
+  color: rgb(255 255 255 / 0.55);
+}
+.rc__links .rc__more:hover,
+.rc__links .rc__more[aria-expanded="true"] {
+  color: var(--pg-accent);
+}
+.rc__links .rc__more * {
+  color: inherit;
+}
+.rc:has(.rc__panel:not([hidden])) {
+  align-items: flex-start;
+}
+.rc__panel {
+  margin-top: 1rem;
+  padding: 14px 18px;
+  border: 1px solid var(--pg-rule);
+  border-radius: 14px;
+  background: rgb(var(--pg-sky-rgb) / 0.12);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s var(--pg-ease);
+}
+html[data-theme="dark"] .rc__panel {
+  background: rgb(0 0 0 / 0.18);
+}
+.rc__panel.is-open {
+  opacity: 1;
+  transform: none;
+}
+.rc__panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rc__panel li {
+  position: relative;
+  margin: 0;
+  padding-left: 16px;
+  font-size: var(--fs-small);
+  line-height: 1.7;
+  text-wrap: pretty;
+  color: var(--pg-text);
+}
+.rc__panel li + li {
+  margin-top: 6px;
+}
+.rc__panel li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.68em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--pg-accent-soft);
+}
+@media (max-width: 767.98px) {
+  .rc__links .rc__more {
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--pg-pill);
+    border: 1px solid var(--pg-border);
+    font-size: 0.8125rem;
+  }
+}
+/* the closing ask under the projects: one quiet line, its star in sky */
+.pg-star-ask {
+  margin: 28px 0 0;
+  text-align: center;
+  font-size: var(--fs-meta);
+  font-style: italic;
+  color: var(--pg-muted);
+}
+.pg-star-ask i {
+  margin: 0 1px;
+  font-size: 0.85em;
+  font-style: normal;
+  color: var(--pg-accent-soft);
+}
+.pg-star-ask + .pg-more {
+  margin-top: 20px;
+}
+.projects-page .pg-star-ask {
+  margin-top: 40px;
 }
 .rc__links {
   display: flex;
@@ -1476,7 +1671,8 @@ html[data-theme="dark"] .rc__links a {
 /* Phones and narrow tablets: the cards become a swipeable deck (scroll
    snap), each card stacked teaser-over-text, with dots underneath. */
 @media (max-width: 767.98px) {
-  .research ol.bibliography {
+  .research ol.bibliography,
+  .research ol.rc-list {
     display: flex;
     align-items: flex-start; /* each card keeps its own height */
     gap: 14px;
@@ -1488,10 +1684,12 @@ html[data-theme="dark"] .rc__links a {
     overscroll-behavior-x: contain;
     scrollbar-width: none;
   }
-  .research ol.bibliography::-webkit-scrollbar {
+  .research ol.bibliography::-webkit-scrollbar,
+  .research ol.rc-list::-webkit-scrollbar {
     display: none;
   }
-  .research ol.bibliography > li {
+  .research ol.bibliography > li,
+  .research ol.rc-list > li {
     flex: 0 0 calc(100% - 28px);
     scroll-snap-align: center;
   }
@@ -1537,7 +1735,8 @@ html[data-theme="dark"] .rc__links a {
     color: var(--pg-accent);
     font-size: 0.8125rem;
   }
-  .rc__authors {
+  .rc__authors,
+  .rc__facts {
     display: block;
   }
   .rc__links {
@@ -1999,6 +2198,7 @@ html[data-theme="dark"] .tl__label {
 
 /* Section headings on /publications/, /experience/ and /news/ */
 div.publications h2.bibliography,
+.projects-page h2.rc-year,
 h2.exp-section {
   display: flex;
   align-items: center;
@@ -2015,6 +2215,7 @@ h2.exp-section {
   color: var(--pg-ink);
 }
 div.publications h2.bibliography:first-of-type,
+.projects-page h2.rc-year:first-child,
 section:first-child > h2.exp-section {
   margin-top: 0.5rem;
 }
@@ -2170,7 +2371,8 @@ h2.exp-section i {
 /* Phones stack teaser over text in a centred column, where the text would
    shrink-wrap to the widest unbroken line, the BibTeX: hold it to the card */
 @media (max-width: 767.98px) {
-  .publications .rc__body {
+  .publications .rc__body,
+  .projects-page .rc__body {
     align-self: stretch;
   }
 }
