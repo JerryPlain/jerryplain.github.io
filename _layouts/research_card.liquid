@@ -12,7 +12,9 @@
 
   Fields read from papers.bib: preview / preview_full / preview_poster,
   role ("Co-First Author"), venue + venue_year, tldr, website, pdf / doi /
-  url / arxiv, code, poster (URL or a file in assets/pdf/), video,
+  url / arxiv, code (with a live GitHub star count when it is a GitHub
+  repository, _includes/gh_star.liquid), poster (URL or a file in
+  assets/pdf/), video,
   author_note; with panels, abstract and bibtex_show.
 {% endcomment %}
 
@@ -149,6 +151,7 @@
       {%- endif -%}
       {%- if entry.code -%}
         <a href="{{ entry.code }}"><i class="fa-solid fa-code" aria-hidden="true"></i>Code</a>
+        {%- include gh_star.liquid url=entry.code -%}
       {%- endif -%}
       {%- if entry.poster -%}
         {%- if entry.poster contains '://' -%}

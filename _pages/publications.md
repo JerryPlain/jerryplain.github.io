@@ -19,3 +19,5 @@ paper_panels: true
 {% bibliography --template research_card %}
 
 </div>
+
+<script src="{{ '/assets/js/projects.js' | relative_url | bust_file_cache }}" defer></script>

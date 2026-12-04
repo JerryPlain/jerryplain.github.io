@@ -74,15 +74,7 @@
     <div class="rc__links">
       {%- if p.code -%}
         <a href="{{ p.code }}"><i class="fa-solid fa-code" aria-hidden="true"></i>Code</a>
-        {%- if p.code contains 'github.com/' -%}
-          {%- assign gh_repo = p.code | split: 'github.com/' | last | remove: '.git' -%}
-          <a class="rc__star" href="{{ p.code }}" data-gh-repo="{{ gh_repo }}" title="Find it useful? Star it on GitHub">
-            <i class="fa-regular fa-star rc__star-off" aria-hidden="true"></i><i class="fa-solid fa-star rc__star-on" aria-hidden="true"></i>Star<span
-              class="rc__star-count"
-              hidden
-            ></span>
-          </a>
-        {%- endif -%}
+        {%- include gh_star.liquid url=p.code -%}
       {%- endif -%}
       {%- if p.demo -%}
         <a href="{{ p.demo }}"><i class="fa-solid fa-display" aria-hidden="true"></i>Demo</a>

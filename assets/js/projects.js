@@ -1,16 +1,18 @@
-// The open-source project cards (_includes/project_card.liquid):
+// The project and paper cards (_includes/project_card.liquid,
+// _layouts/research_card.liquid):
 //   1. the Takeaways and Cite buttons unfold their panel under the links,
 //      one at a time per card, and Copy puts the BibTeX on the clipboard;
-//   2. every link with data-gh-repo="owner/name" gets the repository's live
-//      stargazer count in its .rc__star-count badge, from the public GitHub
-//      API. One request per owner (/users/<owner>/repos, about 5 kB) brings
-//      every count at once: on page load, every 90 s while the page is open,
-//      and when the tab comes back into view. GitHub allows a visitor 60
-//      requests an hour without a token, and counts even unchanged (304)
-//      answers, so the pace stays under that, and a "limit reached" answer
-//      pauses the polling until GitHub's reset time. The last known count
-//      shows at once from localStorage and stays if GitHub cannot be reached;
-//      a count that goes up pops briefly.
+//   2. every Star link with data-gh-repo="owner/name" (_includes/gh_star.liquid)
+//      gets the repository's live star count in its badge. One GitHub search
+//      request (repo:a/b repo:c/d ...) brings every count on the page at once:
+//      on page load, every 60 s while the page is open, and when the tab comes
+//      back into view. Search has its own quota (10 requests a minute without
+//      a token), so this stays clear of the 60-an-hour core limit; a "limit
+//      reached" answer pauses the polling until GitHub's reset time, and if
+//      search refuses the query the counts are asked repository by
+//      repository instead. The last known count shows at once from
+//      localStorage; a count of zero shows no badge, and a count that goes up
+//      pops briefly.
 (function () {
   function set(btn, open) {
     var panel = document.getElementById(btn.getAttribute("aria-controls"));
@@ -50,8 +52,8 @@
 (function () {
   var links = document.querySelectorAll("[data-gh-repo]");
   if (!links.length) return;
-  var EVERY = 90 * 1000; // poll interval while the page is open
-  var FRESH = 20 * 1000; // a count this recent is not asked for again
+  var EVERY = 60 * 1000; // poll interval while the page is open
+  var FRESH = 20 * 1000; // counts this recent are not asked for again
   var pausedUntil = 0;
 
   function format(n) {
@@ -62,10 +64,14 @@
     var badge = link.querySelector(".rc__star-count");
     if (!badge || typeof n !== "number") return;
     var before = badge.hidden ? null : Number(badge.getAttribute("data-n"));
+    link.setAttribute("aria-label", "Star on GitHub, " + n + (n === 1 ? " star" : " stars"));
+    if (n === 0) {
+      badge.hidden = true;
+      return;
+    }
     badge.textContent = format(n);
     badge.setAttribute("data-n", n);
     badge.hidden = false;
-    link.setAttribute("aria-label", "Star on GitHub, " + n + (n === 1 ? " star" : " stars"));
     if (before !== null && n > before) {
       badge.classList.remove("is-bumped");
       void badge.offsetWidth; // restart the animation
@@ -82,14 +88,15 @@
   }
 
   var byRepo = {};
-  var owners = {};
   links.forEach(function (link) {
-    var repo = link.getAttribute("data-gh-repo");
+    var repo = link.getAttribute("data-gh-repo").toLowerCase();
     (byRepo[repo] = byRepo[repo] || []).push(link);
-    owners[repo.split("/")[0]] = true;
   });
+  var repos = Object.keys(byRepo);
 
   function apply(repo, n) {
+    repo = repo.toLowerCase();
+    if (!byRepo[repo] || typeof n !== "number") return;
     try {
       localStorage.setItem("gh-stars:" + repo, JSON.stringify({ n: n, t: Date.now() }));
     } catch (e) {}
@@ -98,39 +105,61 @@
     });
   }
 
+  function limited(r) {
+    if (r.status !== 403 && r.status !== 429) return false;
+    var reset = Number(r.headers.get("X-RateLimit-Reset"));
+    pausedUntil = reset ? reset * 1000 : Date.now() + 15 * 60 * 1000;
+    return true;
+  }
+
+  // one repository at a time, if search will not take the query
+  function oneByOne() {
+    repos.forEach(function (repo) {
+      fetch("https://api.github.com/repos/" + repo, { cache: "no-store" })
+        .then(function (r) {
+          return limited(r) || !r.ok ? null : r.json();
+        })
+        .then(function (d) {
+          if (d) apply(repo, d.stargazers_count);
+        })
+        .catch(function () {});
+    });
+  }
+
   function load(force) {
     if (Date.now() < pausedUntil) return;
-    var repos = Object.keys(byRepo);
-    var newest = Math.min.apply(
+    var oldest = Math.max.apply(
       null,
       repos.map(function (r) {
         var c = read(r);
         return c ? Date.now() - c.t : Infinity;
       })
     );
-    if (!force && newest < FRESH) return;
-    Object.keys(owners).forEach(function (owner) {
-      fetch("https://api.github.com/users/" + owner + "/repos?per_page=100", { cache: "no-store" })
-        .then(function (r) {
-          if (r.status === 403 || r.status === 429) {
-            var reset = Number(r.headers.get("X-RateLimit-Reset"));
-            pausedUntil = reset ? reset * 1000 : Date.now() + 15 * 60 * 1000;
-            return null;
-          }
-          return r.ok ? r.json() : null;
-        })
-        .then(function (list) {
-          if (!Array.isArray(list)) return;
-          list.forEach(function (d) {
-            var repo = owner + "/" + d.name;
-            if (byRepo[repo] && typeof d.stargazers_count === "number") apply(repo, d.stargazers_count);
-          });
-        })
-        .catch(function () {});
-    });
+    if (!force && oldest < FRESH) return;
+    var q = repos
+      .map(function (r) {
+        return "repo:" + r;
+      })
+      .join(" ");
+    fetch("https://api.github.com/search/repositories?per_page=100&q=" + encodeURIComponent(q), { cache: "no-store" })
+      .then(function (r) {
+        if (limited(r)) return null;
+        if (r.status === 422) {
+          oneByOne();
+          return null;
+        }
+        return r.ok ? r.json() : null;
+      })
+      .then(function (d) {
+        if (!d || !Array.isArray(d.items)) return;
+        d.items.forEach(function (it) {
+          apply(it.full_name, it.stargazers_count);
+        });
+      })
+      .catch(function () {});
   }
 
-  Object.keys(byRepo).forEach(function (repo) {
+  repos.forEach(function (repo) {
     var cached = read(repo);
     if (cached)
       byRepo[repo].forEach(function (l) {

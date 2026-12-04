@@ -1,0 +1,15 @@
+{% comment %}
+  A Star link with the repository's live star count, for any card whose
+  code is on GitHub (project cards and research cards); the count is
+  filled in by assets/js/projects.js. Pass the code URL as `url`.
+{% endcomment %}
+{%- if include.url contains 'github.com/' -%}
+  {%- assign gh_repo = include.url | split: 'github.com/' | last | remove: '.git' | split: '/' -%}
+  {%- assign gh_repo = gh_repo[0] | append: '/' | append: gh_repo[1] -%}
+  <a class="rc__star" href="{{ include.url }}" data-gh-repo="{{ gh_repo }}" title="Find it useful? Star it on GitHub">
+    <i class="fa-regular fa-star rc__star-off" aria-hidden="true"></i><i class="fa-solid fa-star rc__star-on" aria-hidden="true"></i>Star<span
+      class="rc__star-count"
+      hidden
+    ></span>
+  </a>
+{%- endif -%}
