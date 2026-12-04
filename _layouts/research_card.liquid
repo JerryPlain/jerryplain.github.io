@@ -7,17 +7,16 @@
   links. Rendered by jekyll-scholar through
   `{% bibliography --template research_card %}`, for the selected papers on
   the home page (_layouts/about.liquid) and for every paper on
-  /publications/. A page that sets `paper_panels: true` in its front matter
-  (the publications page) also gets an Abstract link, which unfolds its
-  panel under the links (assets/js/common.js).
+  /publications/.
 
   Fields read from papers.bib: preview / preview_full / preview_poster,
   role ("Co-First Author"), venue + venue_year, tldr, website, pdf / doi /
   url / arxiv, code (with a live GitHub star count when it is a GitHub
   repository, _includes/gh_star.liquid), poster (URL or a file in
-  assets/pdf/), video,
-  author_note; with panels, abstract. The Cite button shows the paper's
-  arXiv BibTeX from _data/arxiv_bibtex.json.
+  assets/pdf/), video. The Cite button shows the paper's arXiv BibTeX from
+  _data/arxiv_bibtex.json. author_note and abstract are not shown: the
+  role pill on the teaser says the first, the TL;DR stands in for the
+  second.
 {% endcomment %}
 
 {% comment %} Title target and the "Paper" link: the same rules as _layouts/bib.liquid {% endcomment %}
@@ -125,12 +124,7 @@
       {% endif %}
     </h3>
     <p class="rc__authors">{{ authors_html | strip }}</p>
-    <div class="rc__meta">
-      <span class="rc__venue">{{ venue_line | strip }}</span>
-      {% if entry.author_note %}
-        <span class="rc__note">{{ entry.author_note }}</span>
-      {% endif %}
-    </div>
+    <div class="rc__venue">{{ venue_line | strip }}</div>
     {% if entry.tldr %}
       <p class="rc__tldr">TL;DR: {{ entry.tldr }}</p>
     {% endif %}
@@ -165,9 +159,6 @@
       {%- if entry.video and entry.video contains '://' -%}
         <a href="{{ entry.video }}"><i class="fa-regular fa-circle-play" aria-hidden="true"></i>Video</a>
       {%- endif -%}
-      {%- if page.paper_panels and entry.abstract -%}
-        <a class="abstract" role="button" href="#"><i class="fa-solid fa-align-left" aria-hidden="true"></i>Abstract</a>
-      {%- endif -%}
       {%- if entry.code -%}
         <a href="{{ entry.code }}"><i class="fa-solid fa-code" aria-hidden="true"></i>Code</a>
       {%- endif -%}
@@ -183,11 +174,6 @@
     {% assign rc_links = rc_links | strip %}
     {% if rc_links != '' %}
       <div class="rc__links">{{ rc_links }}</div>
-    {% endif %}
-    {% if page.paper_panels and entry.abstract %}
-      <div class="abstract hidden">
-        <p>{{ entry.abstract }}</p>
-      </div>
     {% endif %}
     {% if arxiv_bib %}
       <div class="rc__panel rc__panel--cite" id="{{ entry.key }}-cite" hidden>
