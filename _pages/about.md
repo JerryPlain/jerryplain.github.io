@@ -21,14 +21,14 @@ subtitle_source_by: Caroline Polachek
 
 # A song at the foot of the page (_includes/song_player.liquid): a little record beside the
 # visitor globe that plays the 30-second Apple Music preview on a click, never on its own.
-# preview, apple and cover come from the iTunes Search API (Cold Little Heart, the Radio Edit;
-# the cover is the Love & Hate album's, saved in assets/img/music/).
+# preview, apple and cover come from the iTunes Search API (Happiness is a butterfly,
+# from Norman Fucking Rockwell!); the cover is saved in assets/img/music/.
 song_player:
-  song: Cold Little Heart
-  artist: Michael Kiwanuka
-  preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/45/83/cf/4583cf09-873b-a3dc-8c41-ac91e01522b9/mzaf_4502172267984895180.plus.aac.p.m4a
-  apple: https://music.apple.com/us/album/cold-little-heart-radio-edit/1444861725?i=1444861736
-  cover: /assets/img/music/cold-little-heart.jpg
+  song: Happiness is a butterfly
+  artist: Lana Del Rey
+  preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/35/a7/1d/35a71d3f-e086-d51d-7063-835f19f1beae/mzaf_18187205917829236026.plus.aac.p.m4a
+  apple: https://music.apple.com/us/album/happiness-is-a-butterfly/1474669063?i=1474669295
+  cover: /assets/img/music/happiness-is-a-butterfly.jpg
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 
