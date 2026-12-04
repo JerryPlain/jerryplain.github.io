@@ -18,8 +18,9 @@
 #
 # The clips are cut from each repository's docs/assets/trailer.mp4, the
 # picture area only (y 132-948 of the 1920x1080 frame, cropped to 8:5): no
-# title bar, captions or closing title, and no labels under DeepUS-Sim's
-# ultrasound panels. Every clip is text-free.
+# title bar, captions or closing title. The one text kept is the row of
+# labels under DeepUS-Sim's four ultrasound panels, re-set in Source Serif 4
+# (the site's serif) in place of the trailer's own.
 
 - key: ainexgym
   year: 2026
