@@ -129,13 +129,17 @@ layout: default
   </section>
   <script src="{{ '/assets/js/photo-strip.js' | relative_url | bust_file_cache }}" defer></script>
 
-  {% comment %} Visitor globe, last thing on the page above the footer {% endcomment %}
-  {% include visitor_map.liquid %}
-
-  {% comment %} A song at the very end: a little record, played only on a click {% endcomment %}
-  {% if page.song_player %}
-    {% include song_player.liquid %}
-  {% endif %}
+  {% comment %}
+    The finale: the visitor globe alone at the foot of the page, and the
+    little record (song_player.liquid) beside it on the right, level with
+    the globe; on narrow screens the record sits above the globe instead.
+  {% endcomment %}
+  <div class="pg-finale">
+    {% if page.song_player %}
+      {% include song_player.liquid %}
+    {% endif %}
+    {% include visitor_map.liquid %}
+  </div>
 </div>
 
 {% comment %}
