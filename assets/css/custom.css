@@ -1380,6 +1380,10 @@ html[data-theme="dark"] .rc__links .rc__star-count {
 html[data-theme="dark"] .rc__links .rc__more {
   color: rgb(255 255 255 / 0.55);
 }
+html[data-theme="dark"] .rc__links .rc__more:hover,
+html[data-theme="dark"] .rc__links .rc__more[aria-expanded="true"] {
+  color: var(--pg-accent);
+}
 .rc__links .rc__more:hover,
 .rc__links .rc__more[aria-expanded="true"] {
   color: var(--pg-accent);
@@ -1444,6 +1448,58 @@ html[data-theme="dark"] .rc__panel {
     border: 1px solid var(--pg-border);
     font-size: 0.8125rem;
   }
+}
+/* Cite: the BibTeX entry in the panel, a Copy pill in its corner */
+.rc__panel--cite {
+  position: relative;
+}
+.rc__cite-note {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--pg-text);
+}
+.rc__cite-note i {
+  font-size: 0.85em;
+  color: var(--pg-accent-soft);
+}
+.rc__cite-note a {
+  color: var(--pg-accent);
+}
+.rc .rc__panel pre {
+  margin: 10px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rc .rc__panel pre code {
+  padding: 0;
+  background: none;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--pg-body);
+}
+.rc__copy {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  padding: 2px 10px;
+  border: 1px solid var(--pg-border);
+  border-radius: 999px;
+  background: var(--pg-pill);
+  font: inherit;
+  font-size: var(--fs-micro);
+  color: var(--pg-text);
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.rc__copy:hover {
+  color: var(--pg-accent);
+  border-color: rgb(var(--pg-sky-rgb));
 }
 /* the closing ask under the projects: one quiet line, its star in sky */
 .pg-star-ask {
