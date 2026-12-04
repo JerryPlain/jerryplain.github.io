@@ -1237,8 +1237,7 @@ html[data-theme="dark"] .chat-cta:hover {
 }
 /* The authors, always shown under the title (title, authors, venue, as in a
    reference): the names quiet and evenly wrapped, my own in ink on a soft
-   baby-blue highlighter stroke so the author position reads at a glance.
-   The venue and the equal-contribution note share the line under them. */
+   baby-blue highlighter stroke so the author position reads at a glance. */
 .rc__authors {
   margin: 0 0 0.45rem;
   font-size: var(--fs-small);
@@ -1260,26 +1259,6 @@ html[data-theme="dark"] .chat-cta:hover {
 }
 html[data-theme="dark"] .rc__authors .rc-self {
   background: linear-gradient(transparent 64%, rgb(var(--pg-sky-rgb) / 0.2) 64%, rgb(var(--pg-sky-rgb) / 0.2) 92%, transparent 92%);
-}
-.rc__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 10px;
-  row-gap: 2px;
-  margin: 0 0 0.95rem;
-}
-.rc__meta .rc__venue {
-  margin: 0;
-}
-.rc__note {
-  font-size: 0.78rem;
-  color: var(--pg-faint);
-}
-.rc__note::before {
-  content: "·";
-  margin-right: 10px;
-  color: rgb(var(--pg-accent-soft-rgb) / 0.8);
 }
 /* Open-source projects (markup: _includes/project_card.liquid): the same
    card, a looping clip for the teaser. The clip plays only while it is on
@@ -1829,15 +1808,6 @@ html[data-theme="dark"] .rc__links a {
   }
   .rc__facts {
     display: block;
-  }
-  /* On a phone the venue pill and the note stack, the note without its dot */
-  .rc__meta {
-    flex-direction: column;
-    align-items: flex-start;
-    row-gap: 5px;
-  }
-  .rc__note::before {
-    content: none;
   }
   .rc__links {
     margin-top: 0.85rem;
@@ -2810,48 +2780,6 @@ h2.exp-section i {
   .projects-page .rc__body {
     align-self: stretch;
   }
-}
-/* The theme's panel rules load later and are one step more specific than
-   a plain `.publications ol.bibliography …` (they drew a black border and
-   a magenta code tint), hence the `li .rc` */
-.publications ol.bibliography li .rc .hidden:not(.open) {
-  border-color: transparent !important;
-}
-.publications ol.bibliography li .rc .hidden.open {
-  margin-top: 1rem;
-}
-.publications ol.bibliography li .rc div.abstract.hidden.open,
-.publications ol.bibliography li .rc div.bibtex.hidden.open {
-  border: 1px solid var(--pg-rule);
-  border-radius: 14px;
-  background: rgb(var(--pg-sky-rgb) / 0.12);
-}
-html[data-theme="dark"] .publications ol.bibliography li .rc div.abstract.hidden.open,
-html[data-theme="dark"] .publications ol.bibliography li .rc div.bibtex.hidden.open {
-  background: rgb(0 0 0 / 0.18);
-}
-.publications ol.bibliography li .rc .hidden p {
-  margin: 0;
-  padding: 14px 18px;
-  font-size: var(--fs-small);
-  line-height: 1.75;
-  text-align: left;
-  text-wrap: pretty;
-  color: var(--pg-text);
-}
-.publications ol.bibliography li .rc .bibtex figure {
-  max-width: 100%;
-  margin: 0;
-  overflow-x: auto;
-}
-.publications ol.bibliography li .rc .bibtex pre {
-  margin: 0;
-  padding: 14px 18px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  font-size: 0.8125rem;
-  line-height: 1.6;
 }
 /* The filter box above the list */
 #bibsearch,
