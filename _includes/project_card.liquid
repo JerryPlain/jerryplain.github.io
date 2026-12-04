@@ -127,12 +127,11 @@
       <div class="rc__panel rc__panel--cite" id="{{ p.key }}-cite" hidden>
         <p class="rc__cite-note">If you use {{ name_part }} or build on its ideas, please cite it:</p>
         <button type="button" class="rc__copy" data-copy="{{ p.key }}-bib">Copy</button>
-        <pre id="{{ p.key }}-bib"><code>@misc{{ lb }}zhou{{ p.year }}{{ key_part }},
+        <pre id="{{ p.key }}-bib"><code>@software{{ lb }}zhou{{ p.year }}{{ key_part }},
   author = {{ lb }}{{ site.last_name }}, {{ site.first_name }}{{ rb }},
   title = {{ lb }}{{ lb }}{{ name_part }}{{ rb }}: {{ rest_part }}{{ rb }},
+  url = {{ lb }}{{ p.code }}{{ rb }},
   year = {{ lb }}{{ p.year }}{{ rb }},
-  howpublished = {{ lb }}\url{{ lb }}{{ p.code }}{{ rb }}{{ rb }},
-  note = {{ lb }}GitHub repository{{ rb }}
 {{ rb }}</code></pre>
         <p class="rc__cite-note">
           If you cite it, a <i class="fa-solid fa-star" role="img" aria-label="star"></i> on <a href="{{ p.code }}">GitHub</a> would be much
