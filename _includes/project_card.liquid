@@ -72,10 +72,6 @@
       </ul>
     {% endif %}
     <div class="rc__links">
-      {%- if p.code -%}
-        <a href="{{ p.code }}"><i class="fa-solid fa-code" aria-hidden="true"></i>Code</a>
-        {%- include gh_star.liquid url=p.code -%}
-      {%- endif -%}
       {%- if p.demo -%}
         <a href="{{ p.demo }}"><i class="fa-solid fa-display" aria-hidden="true"></i>Demo</a>
       {%- endif -%}
@@ -90,6 +86,7 @@
         </button>
       {%- endif -%}
       {%- if p.code -%}
+        <a href="{{ p.code }}"><i class="fa-solid fa-code" aria-hidden="true"></i>Code</a>
         <button
           type="button"
           class="rc__more"
@@ -98,6 +95,7 @@
         >
           <i class="fa-solid fa-quote-right" aria-hidden="true"></i>Cite
         </button>
+        {%- include gh_star.liquid url=p.code -%}
       {%- endif -%}
     </div>
     {% if p.takeaways %}

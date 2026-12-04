@@ -15,7 +15,8 @@
   url / arxiv, code (with a live GitHub star count when it is a GitHub
   repository, _includes/gh_star.liquid), poster (URL or a file in
   assets/pdf/), video,
-  author_note; with panels, abstract and bibtex_show.
+  author_note; with panels, abstract. The Cite button shows the paper's
+  arXiv BibTeX from _data/arxiv_bibtex.json.
 {% endcomment %}
 
 {% comment %} Title target and the "Paper" link: the same rules as _layouts/bib.liquid {% endcomment %}
@@ -139,6 +140,16 @@
         <span class="rc__authors-note">{{ entry.author_note }}</span>
       {% endif %}
     </p>
+    {% comment %}
+      Links: the paper's own first, then Code, Cite and Star, the star count
+      last where it stands out. Cite shows the BibTeX entry exactly as arXiv
+      exports it (arxiv.org/bibtex/<id>), kept unchanged in
+      _data/arxiv_bibtex.json.
+    {% endcomment %}
+    {% assign arxiv_bib = null %}
+    {% if entry.arxiv %}
+      {% assign arxiv_bib = site.data.arxiv_bibtex[entry.arxiv] %}
+    {% endif %}
     {% capture rc_links %}
       {%- if entry.website -%}
         <a href="{{ entry.website }}"><i class="fa-solid fa-globe" aria-hidden="true"></i>Website</a>
@@ -148,10 +159,6 @@
       {%- endif -%}
       {%- if entry.arxiv and paper_url != entry.arxiv -%}
         <a href="https://arxiv.org/abs/{{ entry.arxiv }}"><i class="ai ai-arxiv" aria-hidden="true"></i>arXiv</a>
-      {%- endif -%}
-      {%- if entry.code -%}
-        <a href="{{ entry.code }}"><i class="fa-solid fa-code" aria-hidden="true"></i>Code</a>
-        {%- include gh_star.liquid url=entry.code -%}
       {%- endif -%}
       {%- if entry.poster -%}
         {%- if entry.poster contains '://' -%}
@@ -167,27 +174,35 @@
       {%- if page.paper_panels and entry.abstract -%}
         <a class="abstract" role="button" href="#"><i class="fa-solid fa-align-left" aria-hidden="true"></i>Abstract</a>
       {%- endif -%}
-      {%- if page.paper_panels and entry.bibtex_show -%}
-        <a class="bibtex" role="button" href="#"><i class="fa-solid fa-quote-right" aria-hidden="true"></i>BibTeX</a>
+      {%- if entry.code -%}
+        <a href="{{ entry.code }}"><i class="fa-solid fa-code" aria-hidden="true"></i>Code</a>
+      {%- endif -%}
+      {%- if arxiv_bib -%}
+        <button type="button" class="rc__more" aria-expanded="false" aria-controls="{{ entry.key }}-cite">
+          <i class="fa-solid fa-quote-right" aria-hidden="true"></i>Cite
+        </button>
+      {%- endif -%}
+      {%- if entry.code -%}
+        {%- include gh_star.liquid url=entry.code -%}
       {%- endif -%}
     {% endcapture %}
     {% assign rc_links = rc_links | strip %}
     {% if rc_links != '' %}
       <div class="rc__links">{{ rc_links }}</div>
     {% endif %}
-    {% if page.paper_panels %}
-      {% if entry.abstract %}
-        <div class="abstract hidden">
-          <p>{{ entry.abstract }}</p>
-        </div>
-      {% endif %}
-      {% if entry.bibtex_show %}
-        <div class="bibtex hidden">
-          {% highlight bibtex %}
-          {{- entry.bibtex | hideCustomBibtex -}}
-        {% endhighlight %}
-        </div>
-      {% endif %}
+    {% if page.paper_panels and entry.abstract %}
+      <div class="abstract hidden">
+        <p>{{ entry.abstract }}</p>
+      </div>
+    {% endif %}
+    {% if arxiv_bib %}
+      <div class="rc__panel rc__panel--cite" id="{{ entry.key }}-cite" hidden>
+        <p class="rc__cite-note">
+          BibTeX from <a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv:{{ entry.arxiv }}</a>:
+        </p>
+        <button type="button" class="rc__copy" data-copy="{{ entry.key }}-bib">Copy</button>
+        <pre id="{{ entry.key }}-bib"><code>{{ arxiv_bib | escape }}</code></pre>
+      </div>
     {% endif %}
   </div>
 </article>
