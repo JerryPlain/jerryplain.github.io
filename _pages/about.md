@@ -21,14 +21,14 @@ subtitle_source_by: Caroline Polachek
 
 # A song at the foot of the page (_includes/song_player.liquid): a little record beside the
 # visitor globe that plays the 30-second Apple Music preview on a click, never on its own.
-# preview, apple and cover come from the iTunes Search API (False God, from Lover); the cover
+# preview, apple and cover come from the iTunes Search API (Cold Little Heart, from Love & Hate); the cover
 # is saved in assets/img/music/.
 song_player:
-  song: False God
-  artist: Taylor Swift
-  preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d5/3e/67/d53e6714-03cb-7365-9351-c280e8abac35/mzaf_10316874145459051650.plus.aac.p.m4a
-  apple: https://music.apple.com/us/album/false-god/1468058165?i=1468058701
-  cover: /assets/img/music/false-god.jpg
+  song: Cold Little Heart
+  artist: Michael Kiwanuka
+  preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2e/3a/48/2e3a4814-1fd2-c92e-cf05-d55717c7e339/mzaf_10627100711625513087.plus.aac.p.m4a
+  apple: https://music.apple.com/us/album/cold-little-heart/1440832200?i=1440832486
+  cover: /assets/img/music/cold-little-heart.jpg
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 
