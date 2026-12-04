@@ -131,6 +131,11 @@ layout: default
 
   {% comment %} Visitor globe, last thing on the page above the footer {% endcomment %}
   {% include visitor_map.liquid %}
+
+  {% comment %} A song at the very end: a little record, played only on a click {% endcomment %}
+  {% if page.song_player %}
+    {% include song_player.liquid %}
+  {% endif %}
 </div>
 
 {% comment %}
