@@ -2192,6 +2192,22 @@ html[data-theme="dark"] .tl__label {
   margin: 3rem 0 0;
   text-align: center;
 }
+/* beside the globe on wide screens: right-aligned with the cards above,
+   level with the globe's visitor bar ("1 live · visitors"), whose middle is
+   11 px above the foot of the 300 px globe at the bottom of .pg-finale; the
+   pill is 64 px tall. Narrower, the record sits above the globe */
+.pg-finale {
+  position: relative;
+}
+@media (min-width: 1100px) {
+  .pg-finale .pg-player {
+    position: absolute;
+    right: 0;
+    bottom: calc(11px - 32px);
+    z-index: 2;
+    margin: 0;
+  }
+}
 .pg-player__pill {
   position: relative;
   display: inline-flex;
