@@ -16,8 +16,10 @@
 #   clip_hd     the same loop at 1472x920, opened when the clip is clicked
 #   poster      a still of the loop, in assets/img/projects/
 #
-# The clips are cut from each repository's docs/assets/trailer.mp4: the
-# title bar and the closing title are cropped away, the captions kept.
+# The clips are cut from each repository's docs/assets/trailer.mp4, the
+# picture area only (y 132-948 of the 1920x1080 frame, cropped to 8:5): no
+# title bar, captions or closing title, and no labels under DeepUS-Sim's
+# ultrasound panels. Every clip is text-free.
 
 - key: ainexgym
   year: 2026
