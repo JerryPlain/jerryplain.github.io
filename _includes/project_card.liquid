@@ -1,9 +1,8 @@
 {% comment %}
   One open-source project as a research card (the markup and styles of
   _layouts/research_card.liquid): a looping clip on the left with the area
-  pill, the highlights rising over its lower edge on hover; the title, the
-  tagline where a paper has its venue, the TL;DR and the links on the
-  right; next to Code, a Star link with the repository's live star count,
+  pill; the title, the tagline where a paper has its venue, the TL;DR and
+  the links on the right; next to Code, a Star link with the repository's live star count,
   a Takeaways button that unfolds the key findings under the links, and a
   Cite button with the BibTeX entry (assets/js/projects.js). Clicking the clip opens the same loop in HD (assets/js/pub-figure.js),
   picked up where the card was. Data: _data/open_source.yml, passed in as
@@ -16,12 +15,6 @@
 {% if p.clip_hd %}
   {% assign zoom_src = p.clip_hd | prepend: '/assets/video/projects/' | relative_url %}
 {% endif %}
-
-{% capture facts_html %}
-  {%- for h in p.highlights -%}
-    <li>{{ h }}</li>
-  {%- endfor -%}
-{% endcapture %}
 
 <article class="rc rc--project" id="{{ p.key }}">
   <div class="rc__media rc__media--video thumbnail-hover-wrapper">
@@ -43,17 +36,6 @@
       <span class="rc__role">{{ p.area }}</span>
     {% endif %}
     <span class="rc__progress" aria-hidden="true"></span>
-    {% if p.highlights %}
-      <div class="rc__overlay" aria-hidden="true">
-        <div class="rc__overlay-label">Highlights</div>
-        <ul class="rc__overlay-facts">
-          {{ facts_html | strip }}
-        </ul>
-        {% if p.note %}
-          <div class="rc__overlay-note">{{ p.note }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
   </div>
 
   <div class="rc__body">
@@ -65,11 +47,6 @@
     {% endif %}
     {% if p.tldr %}
       <p class="rc__tldr">TL;DR: {{ p.tldr }}</p>
-    {% endif %}
-    {% if p.highlights %}
-      <ul class="rc__facts">
-        {{ facts_html | strip }}
-      </ul>
     {% endif %}
     <div class="rc__links">
       {%- if p.demo -%}

@@ -11,10 +11,6 @@
 #               short enough for one line in the phone pill (~36 characters)
 #   tldr        what was done and how, after "TL;DR:" (like a paper's)
 #   takeaways   the key findings as short points, behind the Takeaways button
-#   highlights  short lines with the numbers; they rise over the clip on
-#               hover (under the TL;DR on touch screens). HTML allowed:
-#               <strong> marks the number.
-#   note        optional small line under the highlights
 #   code / demo links
 #   clip        the card's loop, in assets/video/projects/ (960x600)
 #   clip_hd     the same loop at 1472x920, opened when the clip is clicked
@@ -38,11 +34,6 @@
     - "A joint is a spring, not a switch: with stiff PD gains the motors sat at their torque limit 57% of the time; softer gains bring that down to 10%."
     - "A policy only learns the commands it is given: the first one never saw a turn command, so it could not turn. Asking for turns took turn tracking from −3% to 76%."
     - "Randomising friction, mass, motors and pushes is what stops the falls: from 56% of robots to none."
-  highlights:
-    - "heading error after 20 s <strong>122.5° → 2.1°</strong>"
-    - "falls under pushes and low friction <strong>56% → 0%</strong>"
-    - "cost of transport <strong>15.7 → 5.8</strong>"
-  note: v1 → v2, v2 averaged over three seeds
   code: https://github.com/JerryPlain/AiNexGym
   demo: https://jerryplain.github.io/AiNexGym/
   clip: ainexgym.mp4
@@ -65,11 +56,6 @@
     - "Tilting the probe at real contact points gives new views (236 of them) that stay inside the CT and close to how the probe was really held."
     - "Making the images look real is the bottleneck: a classifier tells every renderer apart from real ultrasound. The learned one misses the darkening with depth, the physics one misses the texture."
     - "So the generated images do not improve segmentation yet; a renderer that passes these realism checks is the next step."
-  highlights:
-    - "<strong>15</strong> robot sweeps, <strong>6,309</strong> frames, one CBCT"
-    - "seating the probe on the skin removes a <strong>10 cm</strong> placement error"
-    - "<strong>236</strong> new labelled views from tilting the probe"
-  note: phantom study, Franka FR3
   code: https://github.com/JerryPlain/DeepUS-Sim
   demo: https://jerryplain.github.io/DeepUS-Sim/
   clip: deepus-sim.mp4
@@ -91,11 +77,6 @@
     - "What made the difference is correcting the offset: plain MPC inherits the model's gain error as a steady 13–17 mm offset, and an offset-free MPC removes it."
     - "Policies trained only on the twin carry over: PPO stays within about 1 mm of a tuned PID on the simulator."
     - "Sampling-based MPC (MPPI) lands between PID and offset-free MPC, at half the compute."
-  highlights:
-    - "tip tracking with a vision twin <strong>0.84 mm</strong> RMSE"
-    - "<strong>18</strong> twins recover the stiffness ratio within <strong>0.3–13%</strong>"
-    - "<strong>8</strong> controllers: PID, MPC, MPPI, PPO, SAC"
-  note: simulated three-finger gripper, SoMo / PyBullet
   code: https://github.com/JerryPlain/SoftTwinBench
   demo: https://jerryplain.github.io/SoftTwinBench/
   clip: softtwinbench.mp4

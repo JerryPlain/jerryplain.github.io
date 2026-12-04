@@ -594,7 +594,6 @@ footer.sticky-bottom a:hover {
 .quicklink *,
 .pg-more a *,
 .chat-cta *,
-.rc__overlay *,
 .rc__authors .rc-name,
 .rc__links a * {
   color: inherit;
@@ -1181,51 +1180,8 @@ html[data-theme="dark"] .chat-cta:hover {
   box-shadow: 0 2px 10px rgb(0 0 0 / 0.18);
   pointer-events: none;
 }
-.rc__overlay {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 2;
-  padding: 16px 18px;
-  background: rgb(12 12 14 / 0.86);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: #fff;
-  opacity: 0;
-  transform: translateY(10px);
-  transition:
-    opacity 0.3s ease,
-    transform 0.4s var(--pg-ease);
-  pointer-events: none;
-}
-.rc__overlay-label {
-  margin-bottom: 4px;
-  font-size: var(--fs-small);
-  font-weight: 600;
-}
-.rc__overlay-names {
-  font-size: 0.8125rem;
-  line-height: 1.6;
-}
-.rc__overlay-names sup,
 .rc__authors sup {
   font-size: 0.7em;
-}
-.rc__overlay-note {
-  margin-top: 2px;
-  font-size: var(--fs-micro);
-  color: rgb(255 255 255 / 0.65);
-}
-.rc .rc__overlay .rc-self {
-  font-weight: 700;
-  color: #bcdbf6;
-}
-@media (hover: hover) {
-  .rc:hover .rc__overlay {
-    opacity: 1;
-    transform: none;
-  }
 }
 .rc__body {
   flex: 1 1 auto;
@@ -1283,9 +1239,7 @@ html[data-theme="dark"] .chat-cta:hover {
 /* Open-source projects (markup: _includes/project_card.liquid): the same
    card, a looping clip for the teaser. The clip plays only while it is on
    screen (assets/js/pub-figure.js), which also runs a hairline of sky
-   along its foot with the loop, brightest at its head. In place of the
-   authors, the highlights rise over the clip: one line each, the number
-   in the overlay's baby blue. */
+   along its foot with the loop, brightest at its head. */
 .rc__progress {
   position: absolute;
   left: 0;
@@ -1298,46 +1252,6 @@ html[data-theme="dark"] .chat-cta:hover {
   transform: scaleX(0);
   transform-origin: left center;
   pointer-events: none;
-}
-.rc__overlay-facts {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.8125rem;
-  line-height: 1.6;
-}
-.rc__overlay-facts li {
-  margin: 0;
-}
-.rc__overlay-facts strong,
-.rc__facts strong {
-  white-space: nowrap;
-}
-.rc .rc__overlay-facts strong {
-  font-weight: 700;
-  color: #bcdbf6;
-}
-/* the highlights in the body are for touch screens, like the author line */
-.rc__facts {
-  display: none;
-  margin: 0.6rem 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--fs-small);
-  line-height: 1.6;
-}
-.rc__facts li {
-  margin: 0;
-  color: var(--pg-muted);
-}
-.rc__facts strong {
-  font-weight: 600;
-  color: var(--pg-ink);
-}
-@media (hover: none) {
-  .rc__facts {
-    display: block;
-  }
 }
 /* Star: the outline star fills on hover; the live count (gh-stars.js) sits
    in a small sky badge, hidden until it has loaded */
@@ -1825,9 +1739,6 @@ html[data-theme="dark"] .rc__links a {
     border: 1px solid rgb(var(--pg-accent-soft-rgb) / 0.25);
     color: var(--pg-accent);
     font-size: 0.8125rem;
-  }
-  .rc__facts {
-    display: block;
   }
   .rc__links {
     margin-top: 0.85rem;
