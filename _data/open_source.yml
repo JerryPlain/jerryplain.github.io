@@ -1,0 +1,101 @@
+# Open-source projects: the "Open-Source Projects" section on the home page
+# (entries with `selected: true`) and every entry on /projects/, newest
+# first within a year. Each one renders as a research card
+# (_includes/project_card.liquid), with a looping clip where a paper has
+# its teaser.
+#
+#   title       the card title (links to `demo` if there is one, else `code`)
+#   area        the pill on the clip
+#   tagline     the blue line under the title, where a paper has its venue
+#   tldr        what was done and how, after "TL;DR:" (like a paper's)
+#   takeaways   the key findings as short points, behind the Takeaways button
+#   highlights  short lines with the numbers; they rise over the clip on
+#               hover (under the TL;DR on touch screens). HTML allowed:
+#               <strong> marks the number.
+#   note        optional small line under the highlights
+#   code / demo links
+#   clip        the card's loop, in assets/video/projects/ (960x600)
+#   clip_hd     the same loop at 1472x920, opened when the clip is clicked
+#   poster      a still of the loop, in assets/img/projects/
+#
+# The clips are cut from each repository's docs/assets/trailer.mp4: the
+# title bar and the closing title are cropped away, the captions kept.
+
+- key: ainexgym
+  year: 2026
+  selected: true
+  title: "AiNexGym: Reinforcement Learning for Humanoid Locomotion"
+  area: Humanoid Locomotion
+  tagline: Genesis · PPO · Domain Randomization
+  tldr: >-
+    AiNexGym trains a 40 cm humanoid to walk with PPO in Genesis, traces the first policy's walk in
+    circles to ten fixable problems, and measures what each fix is worth with ablations.
+  takeaways:
+    - "The RL algorithm was not the problem: the first policy failed because of the simulated robot, its motors and how the task was posed."
+    - "Simulate the robot that exists: hidden hip parts collided and the knees could bend backwards. Fixing both made the knees bend forward again."
+    - "A joint is a spring, not a switch: with stiff PD gains the motors sat at their torque limit 57% of the time; softer gains bring that down to 10%."
+    - "A policy only learns the commands it is given: the first one never saw a turn command, so it could not turn. Asking for turns took turn tracking from −3% to 76%."
+    - "Randomising friction, mass, motors and pushes is what stops the falls: from 56% of robots to none."
+  highlights:
+    - "heading error after 20 s <strong>122.5° → 2.1°</strong>"
+    - "falls under pushes and low friction <strong>56% → 0%</strong>"
+    - "cost of transport <strong>15.7 → 5.8</strong>"
+  note: v1 → v2, v2 averaged over three seeds
+  code: https://github.com/JerryPlain/AiNexGym
+  demo: https://jerryplain.github.io/AiNexGym/
+  clip: ainexgym.mp4
+  clip_hd: ainexgym-hd.mp4
+  poster: ainexgym.jpg
+
+- key: deepus-sim
+  year: 2026
+  selected: true
+  title: "DeepUS-Sim: Robotic Ultrasound Simulation from CBCT"
+  area: Robotic Ultrasound
+  tagline: Real → Sim → Real · Genesis
+  tldr: >-
+    DeepUS-Sim registers robot-collected ultrasound sweeps to the CBCT of a phantom, renders new
+    labelled ultrasound views from the CT with physics-based and learned renderers, and tests whether
+    they help liver segmentation on real scans.
+  takeaways:
+    - "Real ultrasound can be lined up with the CT pixel for pixel, so every frame gets its organ labels for free."
+    - "One simple constraint fixed a 10 cm error: the probe has to sit on the skin, so the registration puts it there."
+    - "Tilting the probe at real contact points gives new views (236 of them) that stay inside the CT and close to how the probe was really held."
+    - "Making the images look real is the bottleneck: a classifier tells every renderer apart from real ultrasound. The learned one misses the darkening with depth, the physics one misses the texture."
+    - "So the generated images do not improve segmentation yet; a renderer that passes these realism checks is the next step."
+  highlights:
+    - "<strong>15</strong> robot sweeps, <strong>6,309</strong> frames, one CBCT"
+    - "seating the probe on the skin removes a <strong>10 cm</strong> placement error"
+    - "<strong>236</strong> new labelled views from tilting the probe"
+  note: phantom study, Franka FR3
+  code: https://github.com/JerryPlain/DeepUS-Sim
+  demo: https://jerryplain.github.io/DeepUS-Sim/
+  clip: deepus-sim.mp4
+  clip_hd: deepus-sim-hd.mp4
+  poster: deepus-sim.jpg
+
+- key: softtwinbench
+  year: 2026
+  selected: true
+  title: "SoftTwinBench: Vision-Identified Physics Twins for Soft Robot Control"
+  area: Soft Robotics
+  tagline: System Identification · MPC · RL
+  tldr: >-
+    SoftTwinBench identifies physics twins of a soft three-finger gripper from camera images and
+    benchmarks eight controllers that use them, from PID and MPC to PPO and SAC, on the simulator.
+  takeaways:
+    - "Cameras alone are enough to build a usable model of each soft finger: all 18 twins recover the design stiffness ratio within 0.3–13%."
+    - "A model that fits worse can control better: the camera-tracked twin had the worst fit but gave the best tracking of the benchmark, 0.84 mm."
+    - "What made the difference is correcting the offset: plain MPC inherits the model's gain error as a steady 13–17 mm offset, and an offset-free MPC removes it."
+    - "Policies trained only on the twin carry over: PPO stays within about 1 mm of a tuned PID on the simulator."
+    - "Sampling-based MPC (MPPI) lands between PID and offset-free MPC, at half the compute."
+  highlights:
+    - "tip tracking with a vision twin <strong>0.84 mm</strong> RMSE"
+    - "<strong>18</strong> twins recover the stiffness ratio within <strong>0.3–13%</strong>"
+    - "<strong>8</strong> controllers: PID, MPC, MPPI, PPO, SAC"
+  note: simulated three-finger gripper, SoMo / PyBullet
+  code: https://github.com/JerryPlain/SoftTwinBench
+  demo: https://jerryplain.github.io/SoftTwinBench/
+  clip: softtwinbench.mp4
+  clip_hd: softtwinbench-hd.mp4
+  poster: softtwinbench.jpg

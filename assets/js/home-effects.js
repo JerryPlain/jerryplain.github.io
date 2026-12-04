@@ -3,7 +3,7 @@
      2. the news card: exactly five rows tall, scrolls for the rest
      3. the Background timeline: tabs, and on wide screens a horizontal
         axis with one coloured bar per entry and the cards pinned to it
-     4. the research deck on phones: dots that follow the swipe
+     4. the research and project decks on phones: dots that follow the swipe
    Everything here is an enhancement; without it the page reads top to
    bottom as plain cards. */
 (function () {
@@ -29,8 +29,10 @@
       var prev = el.previousElementSibling;
       add(el, prev && prev.classList.contains("pg-section__title") ? 100 : 0);
     });
-    root.querySelectorAll(".research ol.bibliography > li").forEach(function (li, i) {
-      add(li, (i % 3) * 80);
+    root.querySelectorAll(".research > ol").forEach(function (list) {
+      Array.prototype.forEach.call(list.children, function (li, i) {
+        add(li, (i % 3) * 80);
+      });
     });
     var io = new IntersectionObserver(
       function (entries) {
@@ -553,9 +555,10 @@
     relayout();
   }
 
-  /* ===== 4. Research deck on phones: dots follow the swipe ===== */
-  var deck = root.querySelector(".research ol.bibliography");
-  if (deck && deck.children.length > 1) {
+  /* ===== 4. Research and project decks on phones: dots follow the swipe ===== */
+  root.querySelectorAll(".research > ol").forEach(function (deck) {
+    if (deck.children.length < 2) return;
+    var noun = deck.classList.contains("rc-list") ? "project" : "paper";
     var cards = Array.prototype.slice.call(deck.children);
     var bar = document.createElement("div");
     bar.className = "rc-deck";
@@ -568,7 +571,7 @@
       var b = document.createElement("button");
       b.type = "button";
       b.className = "rc-deck__dot" + (i === 0 ? " is-active" : "");
-      b.setAttribute("aria-label", "Show paper " + (i + 1) + " of " + cards.length);
+      b.setAttribute("aria-label", "Show " + noun + " " + (i + 1) + " of " + cards.length);
       b.addEventListener("click", function () {
         deck.scrollTo({ left: card.offsetLeft - (deck.clientWidth - card.offsetWidth) / 2, behavior: reduced ? "auto" : "smooth" });
       });
@@ -597,5 +600,5 @@
       hint.style.opacity = "0";
     };
     deck.addEventListener("scroll", onScroll, { passive: true });
-  }
+  });
 })();

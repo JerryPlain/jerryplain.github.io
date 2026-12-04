@@ -2,17 +2,35 @@
 // Clicking a publication teaser (.thumbnail-hover-wrapper .preview, which
 // carries the full figure in data-zoom-src) opens the figure centred in a
 // white card over a blurred page. Click anywhere or press Escape to close.
-// Video teasers (real-robot clips) open as a looping video instead, play
-// only while on screen, and stay paused for readers who prefer reduced
-// motion; the hover card picks up the clip where the plate is.
+// Video teasers (real-robot clips, the open-source project loops) open as a
+// looping video instead, picked up where the card was, and hand their place
+// back to the card on close. On the cards they play only while on screen and
+// stay paused for readers who prefer reduced motion; clips marked
+// data-autoplay (with preload="none") load only once they come into view.
+// A clip with a .rc__progress hairline beside it runs that line with the
+// loop. The hover card picks up the clip where the plate is.
 (function () {
   var box = null;
+  var from = null; // the card clip the open lightbox was started from
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function play(v) {
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
 
   function close() {
     if (!box) return;
     var el = box;
     box = null;
+    var shown = el.querySelector("video");
+    if (from && shown) {
+      try {
+        from.currentTime = shown.currentTime;
+      } catch (err) {}
+      if (!reduceMotion && from.dataset.visible !== "0") play(from);
+    }
+    from = null;
     el.classList.remove("is-open");
     document.documentElement.classList.remove("pub-lightbox-open");
     setTimeout(function () {
@@ -71,6 +89,10 @@
     e.preventDefault();
     var isVideo = teaser.tagName === "VIDEO";
     open(src, teaser.getAttribute("alt") || teaser.getAttribute("aria-label"), isVideo, isVideo ? teaser.currentTime : 0);
+    if (isVideo) {
+      from = teaser;
+      teaser.pause();
+    }
   });
 
   document.addEventListener("keydown", function (e) {
@@ -78,18 +100,34 @@
   });
 
   function setupVideos() {
-    var teasers = document.querySelectorAll("ol.bibliography video.preview");
+    var teasers = document.querySelectorAll("ol.bibliography video.preview, .rc video.preview");
     if (!teasers.length) return;
 
-    function play(v) {
-      var p = v.play();
-      if (p && p.catch) p.catch(function () {});
+    /* the progress hairlines: one frame loop for every clip that has one,
+       running only while one of them plays */
+    var bars = [];
+    var raf = 0;
+    function tick() {
+      var any = false;
+      bars.forEach(function (v) {
+        if (v.duration) v._bar.style.transform = "scaleX(" + Math.min(1, v.currentTime / v.duration) + ")";
+        if (!v.paused) any = true;
+      });
+      raf = any ? requestAnimationFrame(tick) : 0;
     }
 
     teasers.forEach(function (v) {
       if (reduceMotion) {
         v.removeAttribute("autoplay");
         v.pause();
+      }
+      var bar = v.parentNode.querySelector(".rc__progress");
+      if (bar) {
+        v._bar = bar;
+        bars.push(v);
+        v.addEventListener("playing", function () {
+          if (!raf) raf = requestAnimationFrame(tick);
+        });
       }
       var wrap = v.closest(".thumbnail-hover-wrapper");
       var hover = wrap && wrap.querySelector(".thumbnail-hover-overlay video");
@@ -106,12 +144,20 @@
       });
     });
 
-    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    if (reduceMotion) return;
+    if (!("IntersectionObserver" in window)) {
+      teasers.forEach(function (v) {
+        if (v.hasAttribute("data-autoplay")) play(v);
+      });
+      return;
+    }
     var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (en) {
-          if (en.isIntersecting) play(en.target);
-          else en.target.pause();
+          var v = en.target;
+          v.dataset.visible = en.isIntersecting ? "1" : "0";
+          if (en.isIntersecting && v !== from) play(v);
+          else v.pause();
         });
       },
       { threshold: 0.15 }

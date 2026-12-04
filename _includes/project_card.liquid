@@ -1,0 +1,111 @@
+{% comment %}
+  One open-source project as a research card (the markup and styles of
+  _layouts/research_card.liquid): a looping clip on the left with the area
+  pill, the highlights rising over its lower edge on hover; the title, the
+  tagline where a paper has its venue, the TL;DR and the links on the
+  right; next to Code, a Star link with the repository's live star count,
+  and a Takeaways button that unfolds the key findings under the links
+  (assets/js/projects.js). Clicking the clip opens the same loop in HD (assets/js/pub-figure.js),
+  picked up where the card was. Data: _data/open_source.yml, passed in as
+  `project`.
+{% endcomment %}
+{% assign p = include.project %}
+{% assign title_url = p.demo | default: p.code %}
+{% assign clip_src = p.clip | prepend: '/assets/video/projects/' | relative_url %}
+{% assign zoom_src = clip_src %}
+{% if p.clip_hd %}
+  {% assign zoom_src = p.clip_hd | prepend: '/assets/video/projects/' | relative_url %}
+{% endif %}
+
+{% capture facts_html %}
+  {%- for h in p.highlights -%}
+    <li>{{ h }}</li>
+  {%- endfor -%}
+{% endcapture %}
+
+<article class="rc rc--project" id="{{ p.key }}">
+  <div class="rc__media rc__media--video thumbnail-hover-wrapper">
+    <video
+      class="preview rc__visual"
+      src="{{ clip_src }}"
+      data-zoom-src="{{ zoom_src }}"
+      {% if p.poster %}
+        poster="{{ p.poster | prepend: '/assets/img/projects/' | relative_url }}"
+      {% endif %}
+      data-autoplay
+      loop
+      muted
+      playsinline
+      preload="none"
+      aria-label="{{ p.title | escape }}"
+    ></video>
+    {% if p.area %}
+      <span class="rc__role">{{ p.area }}</span>
+    {% endif %}
+    <span class="rc__progress" aria-hidden="true"></span>
+    {% if p.highlights %}
+      <div class="rc__overlay" aria-hidden="true">
+        <div class="rc__overlay-label">Highlights</div>
+        <ul class="rc__overlay-facts">
+          {{ facts_html | strip }}
+        </ul>
+        {% if p.note %}
+          <div class="rc__overlay-note">{{ p.note }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="rc__body">
+    <h3 class="rc__title">
+      <a href="{{ title_url }}">{{ p.title }}</a>
+    </h3>
+    {% if p.tagline %}
+      <div class="rc__venue">{{ p.tagline }}</div>
+    {% endif %}
+    {% if p.tldr %}
+      <p class="rc__tldr">TL;DR: {{ p.tldr }}</p>
+    {% endif %}
+    {% if p.highlights %}
+      <ul class="rc__facts">
+        {{ facts_html | strip }}
+      </ul>
+    {% endif %}
+    <div class="rc__links">
+      {%- if p.code -%}
+        <a href="{{ p.code }}"><i class="fa-solid fa-code" aria-hidden="true"></i>Code</a>
+        {%- if p.code contains 'github.com/' -%}
+          {%- assign gh_repo = p.code | split: 'github.com/' | last | remove: '.git' -%}
+          <a class="rc__star" href="{{ p.code }}" data-gh-repo="{{ gh_repo }}" title="Find it useful? Star it on GitHub">
+            <i class="fa-regular fa-star rc__star-off" aria-hidden="true"></i><i class="fa-solid fa-star rc__star-on" aria-hidden="true"></i>Star<span
+              class="rc__star-count"
+              hidden
+            ></span>
+          </a>
+        {%- endif -%}
+      {%- endif -%}
+      {%- if p.demo -%}
+        <a href="{{ p.demo }}"><i class="fa-solid fa-display" aria-hidden="true"></i>Demo</a>
+      {%- endif -%}
+      {%- if p.takeaways -%}
+        <button
+          type="button"
+          class="rc__more"
+          aria-expanded="false"
+          aria-controls="{{ p.key }}-takeaways"
+        >
+          <i class="fa-regular fa-lightbulb" aria-hidden="true"></i>Takeaways
+        </button>
+      {%- endif -%}
+    </div>
+    {% if p.takeaways %}
+      <div class="rc__panel" id="{{ p.key }}-takeaways" hidden>
+        <ul>
+          {% for t in p.takeaways %}
+            <li>{{ t }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+</article>

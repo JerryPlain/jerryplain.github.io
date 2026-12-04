@@ -73,6 +73,32 @@ layout: default
     </section>
   {% endif %}
 
+  {% comment %}
+    Open-source projects: research cards with a looping clip
+    (_includes/project_card.liquid), the selected ones from
+    _data/open_source.yml; every one is on /projects/.
+  {% endcomment %}
+  {% assign oss = site.data.open_source | where: 'selected', true %}
+  {% if oss.size > 0 %}
+    <section class="pg-section" id="projects">
+      <h2 class="pg-section__title" data-reveal>
+        <a href="{{ '/projects/' | relative_url }}">Open-Source Projects</a>
+      </h2>
+      <div class="research">
+        <ol class="rc-list">
+          {% for p in oss %}
+            <li>{% include project_card.liquid project=p %}</li>
+          {% endfor %}
+        </ol>
+      </div>
+      {% include star_ask.liquid %}
+      <p class="pg-more" data-reveal>
+        <a href="{{ '/projects/' | relative_url }}">All projects <span aria-hidden="true">&rarr;</span></a>
+      </p>
+    </section>
+    <script src="{{ '/assets/js/projects.js' | relative_url | bust_file_cache }}" defer></script>
+  {% endif %}
+
   {% if site.data.experience %}
     <section class="pg-section" id="background">
       <h2 class="pg-section__title" data-reveal>
