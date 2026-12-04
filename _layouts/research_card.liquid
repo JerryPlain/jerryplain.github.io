@@ -2,13 +2,14 @@
 ---
 {% comment %}
   One research card (after wenlixiao.com): the teaser on the left with a
-  role pill in its corner, and the author list sliding up over it on hover;
-  the title, venue, a one-line TL;DR and icon links on the right. Rendered
-  by jekyll-scholar through `{% bibliography --template research_card %}`,
-  for the selected papers on the home page (_layouts/about.liquid) and for
-  every paper on /publications/. A page that sets `paper_panels: true` in
-  its front matter (the publications page) also gets Abstract and BibTeX
-  links, which unfold their panels under the links (assets/js/common.js).
+  role pill in its corner; on the right the title, the authors (always
+  shown, my own name highlighted), the venue, a one-line TL;DR and icon
+  links. Rendered by jekyll-scholar through
+  `{% bibliography --template research_card %}`, for the selected papers on
+  the home page (_layouts/about.liquid) and for every paper on
+  /publications/. A page that sets `paper_panels: true` in its front matter
+  (the publications page) also gets an Abstract link, which unfolds its
+  panel under the links (assets/js/common.js).
 
   Fields read from papers.bib: preview / preview_full / preview_poster,
   role ("Co-First Author"), venue + venue_year, tldr, website, pdf / doi /
@@ -48,7 +49,7 @@
   {% assign venue_line = venue_year %}
 {% endif %}
 
-{% comment %} The author list, my own name marked; used in the hover overlay and, on touch screens, under the TL;DR {% endcomment %}
+{% comment %} The author list, my own name marked; always shown, under the title {% endcomment %}
 {% capture authors_html %}
   {%- for author in entry.author_array -%}
     {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
@@ -113,13 +114,6 @@
     {% if entry.role %}
       <span class="rc__role">{{ entry.role }}</span>
     {% endif %}
-    <div class="rc__overlay" aria-hidden="true">
-      <div class="rc__overlay-label">Authors</div>
-      <div class="rc__overlay-names">{{ authors_html | strip }}</div>
-      {% if entry.author_note %}
-        <div class="rc__overlay-note">{{ entry.author_note }}</div>
-      {% endif %}
-    </div>
   </div>
 
   <div class="rc__body">
@@ -130,16 +124,16 @@
         {{ entry.title }}
       {% endif %}
     </h3>
-    <div class="rc__venue">{{ venue_line | strip }}</div>
+    <p class="rc__authors">{{ authors_html | strip }}</p>
+    <div class="rc__meta">
+      <span class="rc__venue">{{ venue_line | strip }}</span>
+      {% if entry.author_note %}
+        <span class="rc__note">{{ entry.author_note }}</span>
+      {% endif %}
+    </div>
     {% if entry.tldr %}
       <p class="rc__tldr">TL;DR: {{ entry.tldr }}</p>
     {% endif %}
-    <p class="rc__authors">
-      {{ authors_html | strip }}
-      {% if entry.author_note %}
-        <span class="rc__authors-note">{{ entry.author_note }}</span>
-      {% endif %}
-    </p>
     {% comment %}
       Links: the paper's own first, then Code, Cite and Star, the star count
       last where it stands out. Cite shows the BibTeX entry exactly as arXiv
