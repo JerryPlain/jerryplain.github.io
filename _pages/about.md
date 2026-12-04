@@ -21,14 +21,14 @@ subtitle_source_by: Caroline Polachek
 
 # A song at the foot of the page (_includes/song_player.liquid): a little record beside the
 # visitor globe that plays the 30-second Apple Music preview on a click, never on its own.
-# preview, apple and cover come from the iTunes Search API (the folklore deluxe edition's
-# "the lakes (bonus track)"); the cover is saved in assets/img/music/.
+# preview, apple and cover come from the iTunes Search API (False God, from Lover); the cover
+# is saved in assets/img/music/.
 song_player:
-  song: the lakes
+  song: False God
   artist: Taylor Swift
-  preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/16/a4/9e16a43f-598b-ecd7-10e9-7a768c7bf4b5/mzaf_13643279992956512311.plus.aac.p.m4a
-  apple: https://music.apple.com/us/album/the-lakes-bonus-track/1528112358?i=1528112564
-  cover: /assets/img/music/the-lakes.jpg
+  preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d5/3e/67/d53e6714-03cb-7365-9351-c280e8abac35/mzaf_10316874145459051650.plus.aac.p.m4a
+  apple: https://music.apple.com/us/album/false-god/1468058165?i=1468058701
+  cover: /assets/img/music/false-god.jpg
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 
