@@ -1182,11 +1182,7 @@ html[data-theme="dark"] .chat-cta:hover {
   font-size: var(--fs-small);
   font-weight: 600;
 }
-.rc__overlay-names {
-  font-size: 0.8125rem;
-  line-height: 1.6;
-}
-.rc__overlay-names sup,
+
 .rc__authors sup {
   font-size: 0.7em;
 }
@@ -1210,7 +1206,7 @@ html[data-theme="dark"] .chat-cta:hover {
   min-width: 0;
 }
 .rc__title {
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.6rem;
   font-family: var(--site-font-serif);
   font-size: var(--fs-title);
   font-weight: 700;
@@ -1227,7 +1223,7 @@ html[data-theme="dark"] .chat-cta:hover {
   color: var(--pg-accent);
 }
 .rc__venue {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.95rem;
   font-size: var(--fs-meta);
   line-height: 1.5;
   color: var(--pg-accent);
@@ -1239,27 +1235,51 @@ html[data-theme="dark"] .chat-cta:hover {
   line-height: 1.65;
   color: var(--pg-text);
 }
-/* The author line in the body is for touch screens, where there is no
-   hover to raise the overlay */
+/* The authors, always shown under the title (title, authors, venue, as in a
+   reference): the names quiet and evenly wrapped, my own in ink on a soft
+   baby-blue highlighter stroke so the author position reads at a glance.
+   The venue and the equal-contribution note share the line under them. */
 .rc__authors {
-  display: none;
-  margin: 0.6rem 0 0;
+  margin: 0 0 0.45rem;
   font-size: var(--fs-small);
-  line-height: 1.6;
+  line-height: 1.7;
+  text-wrap: pretty;
   color: var(--pg-muted);
 }
+/* A name never breaks across two lines */
+.rc__authors .rc-name,
 .rc__authors .rc-self {
-  color: var(--pg-ink);
+  white-space: nowrap;
 }
-.rc__authors-note {
-  display: block;
-  font-size: 0.75rem;
+.rc__authors .rc-self {
+  font-weight: 600;
+  color: var(--pg-ink);
+  background: linear-gradient(transparent 64%, rgb(var(--pg-sky-rgb) / 0.5) 64%, rgb(var(--pg-sky-rgb) / 0.5) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+html[data-theme="dark"] .rc__authors .rc-self {
+  background: linear-gradient(transparent 64%, rgb(var(--pg-sky-rgb) / 0.2) 64%, rgb(var(--pg-sky-rgb) / 0.2) 92%, transparent 92%);
+}
+.rc__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  row-gap: 2px;
+  margin: 0 0 0.95rem;
+}
+.rc__meta .rc__venue {
+  margin: 0;
+}
+.rc__note {
+  font-size: 0.78rem;
   color: var(--pg-faint);
 }
-@media (hover: none) {
-  .rc__authors {
-    display: block;
-  }
+.rc__note::before {
+  content: "·";
+  margin-right: 10px;
+  color: rgb(var(--pg-accent-soft-rgb) / 0.8);
 }
 /* Open-source projects (markup: _includes/project_card.liquid): the same
    card, a looping clip for the teaser. The clip plays only while it is on
@@ -1807,9 +1827,17 @@ html[data-theme="dark"] .rc__links a {
     color: var(--pg-accent);
     font-size: 0.8125rem;
   }
-  .rc__authors,
   .rc__facts {
     display: block;
+  }
+  /* On a phone the venue pill and the note stack, the note without its dot */
+  .rc__meta {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 5px;
+  }
+  .rc__note::before {
+    content: none;
   }
   .rc__links {
     margin-top: 0.85rem;
