@@ -1369,6 +1369,22 @@ html[data-theme="dark"] .rc__links .rc__star-count {
 .rc__links .rc__star-count[hidden] {
   display: none;
 }
+/* a new star: the badge pops once */
+.rc__links .rc__star-count.is-bumped {
+  animation: rc-star-pop 0.7s var(--pg-ease);
+}
+@keyframes rc-star-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.3);
+    background: rgb(var(--pg-sky-rgb) / 0.75);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
 /* Takeaways: a link-styled button; its panel unfolds under the links like
    the Abstract panel on /publications/, the findings as short points */
 .rc__links .rc__more {
