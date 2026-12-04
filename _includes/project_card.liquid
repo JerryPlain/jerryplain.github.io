@@ -10,10 +10,11 @@
 {% endcomment %}
 {% assign p = include.project %}
 {% assign title_url = p.demo | default: p.code %}
-{% assign clip_src = p.clip | prepend: '/assets/video/projects/' | relative_url %}
+{% comment %} Content-hashed URLs (?v=md5), so a re-cut clip or poster reaches browsers that cached the old one {% endcomment %}
+{% assign clip_src = p.clip | prepend: '/assets/video/projects/' | relative_url | bust_file_cache %}
 {% assign zoom_src = clip_src %}
 {% if p.clip_hd %}
-  {% assign zoom_src = p.clip_hd | prepend: '/assets/video/projects/' | relative_url %}
+  {% assign zoom_src = p.clip_hd | prepend: '/assets/video/projects/' | relative_url | bust_file_cache %}
 {% endif %}
 
 <article class="rc rc--project" id="{{ p.key }}">
@@ -23,7 +24,7 @@
       src="{{ clip_src }}"
       data-zoom-src="{{ zoom_src }}"
       {% if p.poster %}
-        poster="{{ p.poster | prepend: '/assets/img/projects/' | relative_url }}"
+        poster="{{ p.poster | prepend: '/assets/img/projects/' | relative_url | bust_file_cache }}"
       {% endif %}
       data-autoplay
       loop
