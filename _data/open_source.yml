@@ -77,7 +77,7 @@
 - key: softtwinbench
   year: 2026
   selected: true
-  title: "SoftTwinBench: Vision-Identified Physics Twins for Soft Robot Control"
+  title: "SoftTwinBench: Benchmarking Vision-Identified Physics Twins for Soft Robot Control"
   area: Soft Robotics
   tagline: System Identification · MPC · RL
   tldr: >-
