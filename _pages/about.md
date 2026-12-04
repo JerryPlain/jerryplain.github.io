@@ -18,11 +18,9 @@ profile_photo: /assets/img/avatar/alps-chest-square.jpg
 # Credited under the tagline in small, faint type, so the quote reads as a quote
 subtitle_source: Sunset
 subtitle_source_by: Caroline Polachek
-# the song opens Apple Music or Spotify (_includes/song_credit.liquid)
-subtitle_source_apple: https://music.apple.com/us/album/sunset/1669095245?i=1669095781
 
-# A song at the foot of the page (_includes/song_player.liquid): a little record that plays the
-# 30-second Apple Music preview on a click, never on its own. preview comes from the iTunes
+# A song at the foot of the page (_includes/song_player.liquid): a little record beside the
+# visitor globe that plays the 30-second Apple Music preview on a click, never on its own. preview comes from the iTunes
 # Search API (previewUrl of the folklore track); apple and cover are the ones the Playlist page
 # uses for seven (_data/favorites.yml).
 song_player:
@@ -31,13 +29,6 @@ song_player:
   preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/78/ae/8e/78ae8e99-c693-00e1-d33f-2a6f36d87ca5/mzaf_6569834507473379711.plus.aac.p.m4a
   apple: https://music.apple.com/us/album/seven/1524801260?i=1524801939
   cover: /assets/img/favorites/all-time/folklore.jpg
-  # the whole song: Taylor Swift's official lyric video on her YouTube channel, played in a
-  # small card that unfolds over the record on a click (the preview above is the fallback)
-  youtube: pEY-GPsru_E
-  # where the video starts, in whole seconds (YouTube's start parameter): 2:32, a beat before
-  # the last chorus, "Pack your dolls and a sweater / We'll move to India forever / ... / Our
-  # love lasts so long" (2:33), then on to the end (timings from LRCLIB's synced lyrics)
-  youtube_start: 152
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 

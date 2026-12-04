@@ -21,14 +21,8 @@
         {%- endfor -%}
       </q>
       <span class="ss-epigraph__credit"
-        >&mdash;
-        {%
-          include song_credit.liquid
-          song=fav.epigraph.song
-          artist=fav.epigraph.artist
-          apple=fav.epigraph.apple
-          spotify=fav.epigraph.spotify
-        -%}
+        >&mdash; <cite>{{ fav.epigraph.song }}</cite>
+        {%- if fav.epigraph.artist %}, {{ fav.epigraph.artist }}{% endif -%}
       </span>
     </p>
   {% endif %}

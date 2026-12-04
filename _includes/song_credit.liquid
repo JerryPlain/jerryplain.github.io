@@ -2,8 +2,9 @@
   A lyric's credit, "Song, Artist", where the song opens a small chooser,
   Apple Music or Spotify, like the rows on the Playlist page (no default
   service). Each goes to the track when `apple` / `spotify` is given, and to
-  a search for it otherwise. Used by the homepage motto and the epigraphs on
-  /experience/ and /playlist-and-watchlist/; the caller sets the dash.
+  a search for it otherwise. Used by the little record's title on the home
+  page (song_player.liquid); the lyric credits (homepage motto, epigraphs)
+  are plain text.
 
   include song_credit.liquid song=... artist=... apple=... spotify=...
   (hide_artist=true: the song alone; the caller sets the artist itself)

@@ -1,27 +1,19 @@
 {% comment %}
-  A song at the foot of the home page: a little record that plays when
-  clicked, never on its own. With `youtube` set, a small card with the
-  official video slides into the bottom-right corner of the window and the
-  whole song plays, also while the visitor scrolls, until the record or
-  the card's close button is clicked; otherwise (or if YouTube cannot load)
-  the 30-second preview plays. The cover spins, the
-  baby-blue bars move, a ring around the record fills with the preview and
-  a stardust glint now and then drifts up from it; the title opens the
-  Apple Music / Spotify chooser (song_credit.liquid). The preview streams
-  from Apple Music (the iTunes Search API's previewUrl); nothing is hosted
-  here but the cover. Behaviour: assets/js/song-player.js; styles: "Home:
-  the little record" in custom.css. Configured by `song_player` in
-  _pages/about.md.
+  A song at the foot of the home page, beside the visitor globe: a little
+  record that plays the song's 30-second Apple Music preview when clicked,
+  never on its own. The cover spins, the baby-blue bars move, a ring around
+  the record fills with the preview and a stardust glint now and then drifts
+  up from it; the title opens the Apple Music / Spotify chooser
+  (song_credit.liquid). The preview streams from Apple Music (the iTunes
+  Search API's previewUrl); nothing is hosted here but the cover. Behaviour:
+  assets/js/song-player.js; styles: "Home: the little record" in
+  custom.css. Configured by `song_player` in _pages/about.md.
 {% endcomment %}
 {% assign sp = page.song_player %}
 <section
   class="pg-player"
   data-reveal
   hidden
-  {% if sp.youtube %}
-    data-youtube="{{ sp.youtube }}"
-    data-youtube-start="{{ sp.youtube_start | default: 0 }}"
-  {% endif %}
 >
   <div class="pg-player__pill">
     <span class="pg-player__sky" aria-hidden="true"></span>
@@ -29,7 +21,7 @@
       type="button"
       class="pg-player__disc"
       aria-pressed="false"
-      aria-label="Play {{ sp.song }} by {{ sp.artist }}"
+      aria-label="Play a 30-second preview of {{ sp.song }} by {{ sp.artist }}"
       data-song="{{ sp.song }} by {{ sp.artist }}"
     >
       <svg class="pg-player__ring" viewBox="0 0 52 52" aria-hidden="true">
@@ -61,20 +53,6 @@
       <span class="pg-player__artist">{{ sp.artist }}</span>
     </span>
   </div>
-  {% if sp.youtube %}
-    <div class="pg-player__screen" aria-hidden="true" role="region" aria-label="{{ sp.song }}, official video">
-      <div class="pg-player__frame"><div class="pg-player__yt"></div></div>
-      <div class="pg-player__screen-bar">
-        <p class="pg-player__screen-note">
-          Official lyric video ·
-          <a href="https://www.youtube.com/watch?v={{ sp.youtube }}" target="_blank" rel="noopener">YouTube</a>
-        </p>
-        <button type="button" class="pg-player__close" aria-label="Stop and close the video">
-          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-        </button>
-      </div>
-    </div>
-  {% endif %}
   <audio class="pg-player__audio" preload="none" src="{{ sp.preview }}"></audio>
 </section>
 <script src="{{ '/assets/js/song-player.js' | relative_url | bust_file_cache }}" defer></script>

@@ -2485,135 +2485,6 @@ html[data-theme="dark"] .tl__label {
   }
 }
 
-/* the video card: a small frosted screen that slides into the bottom-right
-   corner of the window when the whole song plays, above the back-to-top
-   button, and stays there while the visitor scrolls (YouTube's player must
-   stay visible, 200 px at least); it slides away when the song stops */
-.pg-player__screen {
-  position: fixed;
-  right: 24px;
-  bottom: 92px;
-  z-index: 1040;
-  width: 384px;
-  padding: 8px 8px 4px;
-  border-radius: 20px;
-  background: var(--pg-card-hover);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--pg-border-hi);
-  box-shadow:
-    0 0 0 4px rgb(var(--pg-sky-rgb) / 0.14),
-    var(--pg-shadow-hover);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translate(12px, 24px) scale(0.94);
-  transform-origin: 100% 100%;
-  transition:
-    opacity 0.4s ease,
-    transform 0.55s var(--pg-ease),
-    visibility 0s linear 0.55s;
-}
-html[data-theme="dark"] .pg-player__screen {
-  background: rgb(22 29 39 / 0.92);
-}
-.pg-player__screen.is-open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: none;
-  transition-delay: 0s;
-}
-@media (max-width: 575.98px) {
-  .pg-player__screen {
-    right: 16px;
-    left: 16px;
-    bottom: 84px;
-    width: auto;
-  }
-}
-.pg-player__frame {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  min-height: 200px;
-  overflow: hidden;
-  border-radius: 13px;
-  background: #05080d;
-}
-/* the player YouTube puts in place of .pg-player__yt (written without the
-   tag name, which PurgeCSS cannot see in the built pages) */
-.pg-player__frame > * {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-/* while YouTube loads: a soft sky shimmer across the dark frame */
-.pg-player__screen.is-loading .pg-player__frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(100deg, transparent 30%, rgb(var(--pg-sky-rgb) / 0.16) 50%, transparent 70%);
-  background-size: 220% 100%;
-  animation: pg-player-shimmer 1.3s linear infinite;
-}
-@keyframes pg-player-shimmer {
-  from {
-    background-position: 120% 0;
-  }
-  to {
-    background-position: -120% 0;
-  }
-}
-.pg-player__screen-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 4px 2px 0 4px;
-}
-.pg-player__close {
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  border: 1px solid var(--pg-border);
-  border-radius: 50%;
-  background: var(--pg-pill);
-  font-size: 12px;
-  line-height: 1;
-  color: var(--pg-muted);
-  cursor: pointer;
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
-}
-.pg-player__close:hover,
-.pg-player__close:focus-visible {
-  color: var(--pg-accent);
-  border-color: rgb(var(--pg-sky-rgb));
-  transform: rotate(90deg);
-}
-.pg-player__close i {
-  color: inherit;
-}
-.pg-player__screen-note {
-  margin: 0;
-  font-size: var(--fs-micro);
-  text-align: left;
-  color: var(--pg-faint);
-}
-.pg-player__screen-note a {
-  color: var(--pg-muted);
-}
-@media (prefers-reduced-motion: reduce) {
-  .pg-player__screen {
-    transition: opacity 0.2s ease;
-    transform: none;
-  }
-}
-
 /* stardust glints drifting up from the record while it plays */
 .pg-player__sky {
   position: absolute;
@@ -3038,8 +2909,8 @@ html[data-theme="dark"] .publications ol.bibliography li .rc div.bibtex.hidden.o
    /experience/, from that page's front matter) */
 .ss-epigraph {
   margin: -6px 0 52px;
-  font-size: var(--fs-lead);
-  line-height: 1.6;
+  font-size: var(--fs-body);
+  line-height: 1.5;
   color: var(--pg-muted);
 }
 .ss-epigraph__quote {
@@ -3053,7 +2924,7 @@ html[data-theme="dark"] .publications ol.bibliography li .rc div.bibtex.hidden.o
   color: rgb(var(--pg-accent-soft-rgb) / 0.8);
 }
 .ss-epigraph__credit {
-  margin-left: 0.5em;
+  margin-left: 0.4em;
   font-size: var(--fs-small);
   white-space: nowrap;
   color: var(--pg-faint);
