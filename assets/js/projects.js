@@ -1,5 +1,6 @@
 // The open-source project cards (_includes/project_card.liquid):
-//   1. the Takeaways button unfolds the key findings under the links;
+//   1. the Takeaways and Cite buttons unfold their panel under the links,
+//      one at a time per card, and Copy puts the BibTeX on the clipboard;
 //   2. every link with data-gh-repo="owner/name" gets the repository's live
 //      stargazer count in its .rc__star-count badge, from the public GitHub
 //      API. One request per owner (/users/<owner>/repos, about 5 kB) brings
@@ -11,15 +12,36 @@
 //      shows at once from localStorage and stays if GitHub cannot be reached;
 //      a count that goes up pops briefly.
 (function () {
-  document.querySelectorAll(".rc__more[aria-controls]").forEach(function (btn) {
+  function set(btn, open) {
     var panel = document.getElementById(btn.getAttribute("aria-controls"));
     if (!panel) return;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    panel.hidden = !open;
+    requestAnimationFrame(function () {
+      panel.classList.toggle("is-open", open);
+    });
+  }
+  document.querySelectorAll(".rc__more[aria-controls]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var open = btn.getAttribute("aria-expanded") !== "true";
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      panel.hidden = !open;
-      requestAnimationFrame(function () {
-        panel.classList.toggle("is-open", open);
+      // one panel at a time in a card: Takeaways or Cite
+      var card = btn.closest(".rc");
+      if (open && card)
+        card.querySelectorAll(".rc__more[aria-expanded='true']").forEach(function (other) {
+          if (other !== btn) set(other, false);
+        });
+      set(btn, open);
+    });
+  });
+  document.querySelectorAll(".rc__copy[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var src = document.getElementById(btn.getAttribute("data-copy"));
+      if (!src || !navigator.clipboard) return;
+      navigator.clipboard.writeText(src.textContent.trim()).then(function () {
+        btn.textContent = "Copied";
+        setTimeout(function () {
+          btn.textContent = "Copy";
+        }, 1600);
       });
     });
   });

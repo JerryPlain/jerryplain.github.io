@@ -4,8 +4,8 @@
   pill, the highlights rising over its lower edge on hover; the title, the
   tagline where a paper has its venue, the TL;DR and the links on the
   right; next to Code, a Star link with the repository's live star count,
-  and a Takeaways button that unfolds the key findings under the links
-  (assets/js/projects.js). Clicking the clip opens the same loop in HD (assets/js/pub-figure.js),
+  a Takeaways button that unfolds the key findings under the links, and a
+  Cite button with the BibTeX entry (assets/js/projects.js). Clicking the clip opens the same loop in HD (assets/js/pub-figure.js),
   picked up where the card was. Data: _data/open_source.yml, passed in as
   `project`.
 {% endcomment %}
@@ -97,6 +97,16 @@
           <i class="fa-regular fa-lightbulb" aria-hidden="true"></i>Takeaways
         </button>
       {%- endif -%}
+      {%- if p.code -%}
+        <button
+          type="button"
+          class="rc__more"
+          aria-expanded="false"
+          aria-controls="{{ p.key }}-cite"
+        >
+          <i class="fa-solid fa-quote-right" aria-hidden="true"></i>Cite
+        </button>
+      {%- endif -%}
     </div>
     {% if p.takeaways %}
       <div class="rc__panel" id="{{ p.key }}-takeaways" hidden>
@@ -105,6 +115,29 @@
             <li>{{ t }}</li>
           {% endfor %}
         </ul>
+      </div>
+    {% endif %}
+    {% if p.code %}
+      {% comment %} The same BibTeX entry as the repository's README and CITATION.cff {% endcomment %}
+      {% assign name_part = p.title | split: ': ' | first %}
+      {% assign rest_part = p.title | remove_first: name_part | remove_first: ': ' %}
+      {% assign key_part = p.key | remove: '-' %}
+      {% assign lb = '{' %}
+      {% assign rb = '}' %}
+      <div class="rc__panel rc__panel--cite" id="{{ p.key }}-cite" hidden>
+        <p class="rc__cite-note">If you use {{ name_part }} or build on its ideas, please cite it:</p>
+        <button type="button" class="rc__copy" data-copy="{{ p.key }}-bib">Copy</button>
+        <pre id="{{ p.key }}-bib"><code>@misc{{ lb }}zhou{{ p.year }}{{ key_part }},
+  author = {{ lb }}{{ site.last_name }}, {{ site.first_name }}{{ rb }},
+  title = {{ lb }}{{ lb }}{{ name_part }}{{ rb }}: {{ rest_part }}{{ rb }},
+  year = {{ lb }}{{ p.year }}{{ rb }},
+  howpublished = {{ lb }}\url{{ lb }}{{ p.code }}{{ rb }}{{ rb }},
+  note = {{ lb }}GitHub repository{{ rb }}
+{{ rb }}</code></pre>
+        <p class="rc__cite-note">
+          If you cite it, a <i class="fa-solid fa-star" role="img" aria-label="star"></i> on <a href="{{ p.code }}">GitHub</a> would be much
+          appreciated.
+        </p>
       </div>
     {% endif %}
   </div>
