@@ -1236,8 +1236,8 @@ html[data-theme="dark"] .chat-cta:hover {
   color: var(--pg-text);
 }
 /* The authors, always shown under the title (title, authors, venue, as in a
-   reference): the names quiet and evenly wrapped, my own in ink on a soft
-   baby-blue highlighter stroke so the author position reads at a glance. */
+   reference): the names quiet and evenly wrapped, my own in bold ink so the
+   author position reads at a glance. */
 .rc__authors {
   margin: 0 0 0.45rem;
   font-size: var(--fs-small);
@@ -1253,12 +1253,6 @@ html[data-theme="dark"] .chat-cta:hover {
 .rc__authors .rc-self {
   font-weight: 600;
   color: var(--pg-ink);
-  background: linear-gradient(transparent 64%, rgb(var(--pg-sky-rgb) / 0.5) 64%, rgb(var(--pg-sky-rgb) / 0.5) 92%, transparent 92%);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-html[data-theme="dark"] .rc__authors .rc-self {
-  background: linear-gradient(transparent 64%, rgb(var(--pg-sky-rgb) / 0.2) 64%, rgb(var(--pg-sky-rgb) / 0.2) 92%, transparent 92%);
 }
 /* Open-source projects (markup: _includes/project_card.liquid): the same
    card, a looping clip for the teaser. The clip plays only while it is on
