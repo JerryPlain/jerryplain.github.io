@@ -20,15 +20,15 @@ subtitle_source: Sunset
 subtitle_source_by: Caroline Polachek
 
 # A song at the foot of the page (_includes/song_player.liquid): a little record beside the
-# visitor globe that plays the 30-second Apple Music preview on a click, never on its own. preview comes from the iTunes
-# Search API (previewUrl of the folklore track); apple and cover are the ones the Playlist page
-# uses for seven (_data/favorites.yml).
+# visitor globe that plays the 30-second Apple Music preview on a click, never on its own.
+# preview, apple and cover come from the iTunes Search API (the folklore deluxe edition's
+# "the lakes (bonus track)"); the cover is saved in assets/img/music/.
 song_player:
-  song: seven
+  song: the lakes
   artist: Taylor Swift
-  preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/78/ae/8e/78ae8e99-c693-00e1-d33f-2a6f36d87ca5/mzaf_6569834507473379711.plus.aac.p.m4a
-  apple: https://music.apple.com/us/album/seven/1524801260?i=1524801939
-  cover: /assets/img/favorites/all-time/folklore.jpg
+  preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/16/a4/9e16a43f-598b-ecd7-10e9-7a768c7bf4b5/mzaf_13643279992956512311.plus.aac.p.m4a
+  apple: https://music.apple.com/us/album/the-lakes-bonus-track/1528112358?i=1528112564
+  cover: /assets/img/music/the-lakes.jpg
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 
