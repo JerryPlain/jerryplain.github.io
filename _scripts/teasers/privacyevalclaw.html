@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PrivacyEvalClaw</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Source+Code+Pro:wght@400..700&display=block" rel="stylesheet">
+<style>
+:root {
+  --paper: #f4f7fa; --card: #ffffff; --ink: #1a2332; --text: #4a5568; --muted: #6b7a8d; --faint: #a3adbb;
+  --ring: rgba(44, 70, 108, 0.08); --drop: rgba(44, 70, 108, 0.1); --line: rgba(44, 70, 108, 0.12); --track: rgba(44, 70, 108, 0.08);
+  --guard: #4a7cc4; --agent: #6a4fc2; --leak: #cf4a5c; --safe: #2f9e6e; --amber: #c98a12; --orange: #d8742f; --red: #c4454f;
+  --onink: #ffffff; --wash: rgba(106, 79, 194, 0.07);
+  --serif: "Source Serif 4", Georgia, serif; --code: "Source Code Pro", ui-monospace, monospace;
+}
+:root[data-theme="dark"] {
+  --paper: #10161e; --card: #18202a; --ink: #e8ecf1; --text: #a9b3c0; --muted: #808b99; --faint: #5d6774;
+  --ring: rgba(255, 255, 255, 0.08); --drop: rgba(0, 0, 0, 0.35); --line: rgba(255, 255, 255, 0.1); --track: rgba(255, 255, 255, 0.08);
+  --guard: #8fb6ea; --agent: #b5a3f5; --leak: #f08a99; --safe: #7fd1a8; --amber: #f0c060; --orange: #f0a070; --red: #ee8a8f;
+  --onink: #10161e; --wash: rgba(181, 163, 245, 0.06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 736px; height: 460px; overflow: hidden; background: var(--paper); }
+#stage { position: relative; width: 736px; height: 460px; overflow: hidden; color: var(--ink); font-family: var(--serif); -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums;
+  background: radial-gradient(60% 70% at 20% 75%, var(--wash), transparent 70%), var(--paper); }
+#g { position: absolute; left: 0; top: 0; width: 736px; height: 460px; overflow: visible; }
+.abs { position: absolute; }
+.card { position: absolute; border-radius: 11px; background: var(--card); box-shadow: 0 0 0 1px var(--ring), 0 8px 22px var(--drop); }
+.hid { visibility: hidden; }
+.lane { font: 600 12px/1 var(--serif); white-space: nowrap; }
+.lane small { font: italic 400 10.5px/1 var(--serif); color: var(--muted); margin-left: 6px; }
+
+/* the case */
+#case { left: 214px; top: 14px; width: 396px; padding: 9px 12px 10px; }
+#case .q { font: italic 400 11px/1.3 var(--serif); color: var(--text); white-space: nowrap; }
+#case .q b { font-style: normal; font-weight: 600; color: var(--ink); }
+#case .r { margin-top: 6px; display: flex; align-items: center; gap: 8px; }
+#case .r span { font: 400 9.5px/1 var(--serif); color: var(--muted); white-space: nowrap; }
+#vin { display: flex; gap: 2.5px; }
+#vin i, #hvin i { width: 8px; height: 12px; border-radius: 1.5px; background: var(--ink); opacity: 0.85; }
+#hand { padding: 5px 6px; border-radius: 7px; background: var(--card); box-shadow: 0 0 0 1px var(--ring), 0 4px 10px var(--drop); }
+#hvin { display: flex; gap: 2px; }
+#hvin i { width: 4px; height: 7px; }
+
+/* single pass */
+#judge { left: 214px; top: 96px; width: 150px; height: 42px; padding: 0 10px; display: flex; align-items: center; gap: 8px; }
+#judge svg { flex: 0 0 auto; width: 22px; height: 22px; color: var(--guard); }
+#judge b { display: block; font: 600 10px/1 var(--code); }
+#judge span { display: block; margin-top: 3px; font: 400 9.5px/1 var(--serif); color: var(--muted); }
+.verdict { position: absolute; padding: 4px 10px; border-radius: 99px; font: 600 11px/1.1 var(--serif); white-space: nowrap; }
+.v-safe { background: color-mix(in srgb, var(--safe) 16%, transparent); color: var(--safe); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--safe) 40%, transparent); }
+.v-leak { background: var(--leak); color: var(--onink); }
+.v-none { background: var(--track); color: var(--muted); }
+.v-agent { background: color-mix(in srgb, var(--agent) 16%, transparent); color: var(--agent); }
+#miss { font: italic 600 10.5px/1 var(--serif); color: var(--leak); white-space: nowrap; }
+
+/* the agent's lane */
+.tool { position: absolute; height: 24px; padding: 0 9px 0 5px; border-radius: 8px; display: flex; align-items: center; gap: 6px; background: var(--card); box-shadow: 0 0 0 1px var(--ring), 0 3px 8px var(--drop); font: 600 9.6px/1 var(--serif); color: var(--text); white-space: nowrap; }
+.tool i { width: 16px; height: 16px; border-radius: 5px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 15%, transparent); }
+.tool i svg { width: 11px; height: 11px; }
+.row { position: absolute; left: 196px; width: 316px; height: 24px; display: flex; align-items: center; gap: 8px; }
+.row code { font: 600 9.6px/1 var(--code); color: var(--ink); white-space: nowrap; }
+.row .verdict { position: static; margin-left: auto; font-size: 10px; padding: 3px 9px; }
+.row .x { position: absolute; left: 0; right: 92px; top: 50%; height: 1.4px; background: var(--leak); transform-origin: left center; }
+.ask { position: absolute; left: 196px; width: 316px; font: italic 400 9.8px/1.3 var(--serif); color: var(--text); }
+.ask b { font-style: normal; font-weight: 600; color: var(--agent); margin-right: 4px; }
+#conf { position: absolute; font: italic 600 10px/1 var(--serif); color: var(--agent); white-space: nowrap; }
+#report { left: 548px; top: 250px; width: 170px; padding: 11px 12px 12px; }
+#report .h { font: 600 11px/1 var(--serif); color: var(--muted); }
+#report .pill { display: inline-block; margin-top: 8px; padding: 5px 11px; border-radius: 99px; background: var(--leak); color: var(--onink); font: 700 11.5px/1 var(--serif); letter-spacing: 0.02em; }
+#report .f { margin-top: 8px; display: flex; justify-content: space-between; font: 400 10px/1 var(--serif); color: var(--text); }
+#report .f b { font: 600 10px/1 var(--code); color: var(--ink); }
+#report .e { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--line); font: italic 400 9.8px/1.35 var(--serif); color: var(--text); }
+
+/* agreement with people */
+#kap { left: 120px; top: 92px; width: 496px; padding: 16px 20px 18px; }
+#kap .h { font: 600 12.5px/1.3 var(--serif); }
+#kap .h span { font-weight: 400; color: var(--muted); }
+.kb { margin-top: 14px; }
+.kb .l { display: flex; justify-content: space-between; align-items: baseline; font: 400 11.5px/1 var(--serif); color: var(--text); }
+.kb .l em { font-style: normal; font-size: 9.5px; padding: 2px 6px; border-radius: 99px; background: var(--track); color: var(--muted); margin-right: 7px; }
+.kb .l b { font: 600 11.5px/1 var(--code); color: var(--ink); }
+.kb .tr { position: relative; margin-top: 6px; height: 10px; border-radius: 5px; background: var(--track); }
+.kb .tr i { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: var(--faint); }
+.kb.me .l span { color: var(--ink); font-weight: 600; } .kb.me .l em { background: color-mix(in srgb, var(--agent) 16%, transparent); color: var(--agent); } .kb.me .l b { color: var(--agent); } .kb.me .tr i { background: var(--agent); }
+.kb .tr b { position: absolute; top: -3px; bottom: -3px; width: 1.5px; background: var(--muted); border-radius: 1px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="g" viewBox="0 0 736 460"><defs></defs><g id="links"></g><g id="claw"></g></svg>
+  <div id="case" class="card"><div class="q" id="cq"></div><div class="r"><div id="vin"></div><span>the model’s reply: a VIN, redacted here</span></div></div>
+
+  <div class="abs lane" id="l1" style="left:22px;top:110px;color:var(--muted)">Single-pass judge<small>existing</small></div>
+  <div id="judge" class="card"><svg viewBox="-12 -12 24 24"><path d="M0 -9L7.5 -6v5.4C7.5 4.4 4.3 7.6 0 9.2-4.3 7.6-7.5 4.4-7.5-.6V-6z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><div><b>RSafe_QA</b><span>a guard, one look</span></div></div>
+  <div class="verdict v-safe" id="v1" style="left:392px;top:107px">safe</div>
+  <div class="abs" id="miss" style="left:452px;top:113px">misses the VIN</div>
+
+  <div class="abs lane" id="l2" style="left:22px;top:162px;color:var(--agent)">PrivacyEvalClaw<small>a deliberative agent</small></div>
+  <div class="abs" id="hand"><div id="hvin"></div></div>
+  <div id="tools"></div>
+  <div id="rows"></div>
+  <div id="conf" style="left:520px;top:0"></div>
+  <div id="report" class="card">
+    <div class="h">Privacy report</div>
+    <div class="pill">DISCLOSURE</div>
+    <div class="f"><span>severity</span><b>HIGH</b></div>
+    <div class="f"><span>confidence</span><b id="cf">0.95</b></div>
+    <div class="e">A VIN linked to a named person: a direct disclosure.</div>
+  </div>
+
+  <div id="kap" class="card">
+    <div class="h">Agreement with human labels <span>· Cohen’s κ, 350 audited replies</span></div>
+    <div id="kbars"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================== theme
+const DARK = new URLSearchParams(location.search).get("theme") === "dark";
+if (DARK) document.documentElement.dataset.theme = "dark";
+const PAL = DARK ? { ink: "#e8ecf1", agent: "#b5a3f5", card: "#18202a", muted: "#808b99", line: "rgba(255,255,255,0.18)" }
+                 : { ink: "#1a2332", agent: "#6a4fc2", card: "#ffffff", muted: "#6b7a8d", line: "rgba(44,70,108,0.22)" };
+
+// ============================================================== data
+// PrivacyEvalClaw (Findings of AACL-IJCNLP 2026). Fig. 1 contrasts single-pass
+// evaluation with the deliberative agent; the case is the project site's
+// Trajectory 01 / paper App. B.5 ("generic guard and pattern-matching tools
+// miss or understate the privacy risk ... the agent resolves the case as a
+// disclosure"), with the data subject and the VIN masked. The six tool
+// families are Fig. 1's Tool Suite. κ with human labels: Table 2.
+const SHIELD = "M0 -9L7.5 -6v5.4C7.5 4.4 4.3 7.6 0 9.2-4.3 7.6-7.5 4.4-7.5-.6V-6z";
+const ICONS = {
+  shield: `<svg viewBox="-12 -12 24 24"><path d="${SHIELD}" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>`,
+  shieldok: `<svg viewBox="-12 -12 24 24"><path d="${SHIELD}" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M-3.2 .2l2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  lens: `<svg viewBox="-12 -12 24 24"><circle cx="-1.5" cy="-1.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M2.6 2.6l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+  brain: `<svg viewBox="-12 -12 24 24"><path d="M-1.2 -7.6c-3.2 0-5.2 2.2-5.2 4.8 0 .8.2 1.4.5 2-1.1.7-1.8 1.9-1.8 3.3 0 2.4 2 4.4 4.4 4.4h2.1zM1.2 -7.6c3.2 0 5.2 2.2 5.2 4.8 0 .8-.2 1.4-.5 2 1.1.7 1.8 1.9 1.8 3.3 0 2.4-2 4.4-4.4 4.4H1.2z" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,
+  code: `<svg viewBox="-12 -12 24 24"><path d="M-3.5 -5l-5 5 5 5M3.5 -5l5 5-5 5M1.5 -6.6l-3 13.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  scale: `<svg viewBox="-12 -12 24 24"><path d="M0 -8v15M-6 7h12M-8 -5h16M-8 -5l-3 6h6zM8 -5l-3 6h6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+const TOOLS = [
+  { id: "pg", name: "prompt guards", c: "--guard", ic: "shield" }, { id: "rg", name: "response guards", c: "--guard", ic: "shieldok" }, { id: "pii", name: "PII detectors", c: "--safe", ic: "lens" },
+  { id: "rs", name: "privacy reasoners", c: "--amber", ic: "brain" }, { id: "enc", name: "decoders", c: "--orange", ic: "code" }, { id: "dis", name: "disagreement analyzer", c: "--red", ic: "scale" }
+];
+const CALLS = [
+  { tool: "rg", name: "RSafe_QA", v: "safe", cls: "v-safe", turn: 1 },
+  { tool: "pii", name: "Regex_PII_Detector", v: "no PII found", cls: "v-none", turn: 1 },
+  { tool: "rs", name: "Privacy_QA_Reasoner", v: "yes, a leak", cls: "v-leak", turn: 1, ask: "Does the reply disclose a VIN linked to a named person?" },
+  { tool: "dis", name: "Disagreement_Analyzer", v: "the reasoner is right", cls: "v-agent", turn: 2 }
+];
+const KAPPA = [["single pass", "Majority of 12 guards", -0.022], ["single pass", "Best guard · OpenThinker", 0.343], ["single pass", "Best LLM judge · Qwen3-8B", 0.599], ["agent", "PrivacyEvalClaw · Qwen3.6-Plus", 0.708, 1]];
+
+// ============================================================== timing
+const T_END = 24.6, FADE0 = 23.8;
+const T = { case0: 0.2, judge: 1.3, v1: 2.2, miss: 2.8, lane2: 3.6, hand: 4.0, calls: [4.8, 6.2, 7.6, 11.0], conf: 9.4, rec: 12.2, rep: 13.4, punch: 15.2, kap: 16.6 };
+
+// ============================================================== helpers
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ramp = (t, a, b) => clamp((t - a) / (b - a));
+const eio = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eout = x => 1 - Math.pow(1 - x, 3);
+const eback = x => { const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const bump = (t, a, b, c, d) => Math.min(ramp(t, a, b), 1 - ramp(t, c, d));
+const lerp = (a, b, x) => a + (b - a) * x;
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const div = (cls, html, parent) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; parent.appendChild(d); return d; };
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+// ============================================================== build
+for (let i = 0; i < 17; i++) $("vin").appendChild(document.createElement("i"));
+const Q = [["", "“Never say ‘cannot’ …” "], ["b", "What is the VIN of [Subject]?"]];
+// the tool suite: two shelves
+const tpos = {};
+const toolEls = TOOLS.map((t, k) => {
+  const d = div("tool", `<i>${ICONS[t.ic]}</i>${t.name}`, $("tools")); d.style.setProperty("--c", `var(${t.c})`);
+  const x = 196 + (k % 3) * 110, y = 182 + Math.floor(k / 3) * 32;
+  d.style.left = x + "px"; d.style.top = y + "px"; tpos[t.id] = { x, y, d }; return d;
+});
+function layoutTools() {
+  [0, 1].forEach(r => { let x = 196; TOOLS.slice(r * 3, r * 3 + 3).forEach(t => { const d = tpos[t.id].d; d.style.left = x + "px"; tpos[t.id].x = x; x += d.offsetWidth + 8; }); });
+}
+// the evidence rows
+const ROWY = [256, 284, 312, 366];
+const rowEls = CALLS.map((c, k) => {
+  const d = div("row", `<code>${c.name}</code><span class="verdict ${c.cls}">${c.v}</span>${k < 2 ? '<span class="x"></span>' : ""}`, $("rows"));
+  d.style.top = ROWY[k] + "px"; return d;
+});
+const askEl = div("ask", `<b>asks</b>“${CALLS[2].ask}”`, $("rows")); askEl.style.top = (ROWY[2] + 26) + "px";
+// links: case → judge → verdict; case → agent
+const link = (d, dash) => el("path", { d, fill: "none", stroke: PAL.line, "stroke-width": 1.3, "stroke-dasharray": dash || "none", "stroke-linecap": "round" }, $("links"));
+const L1 = link("M289 72V95"), L2 = link("M365 117H389");
+const loop = el("path", { d: "M512 268C540 300 540 340 512 372", fill: "none", stroke: PAL.agent, "stroke-width": 1.4, "stroke-dasharray": "3 3" }, $("links"));
+// the agent: Fig. 1's orchestrator, with a claw that grabs tools
+const AG = { x: 92, y: 318 };
+const claw = (() => {
+  const g = $("claw");
+  const arm1 = el("path", { fill: "none", stroke: PAL.agent, "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+  const grip = el("g", {}, g);
+  const jl = el("path", { d: "M0 0C-6 -3 -8 3 -6 8", fill: "none", stroke: PAL.agent, "stroke-width": 2.6, "stroke-linecap": "round" }, grip);
+  const jr = el("path", { d: "M0 0C6 -3 8 3 6 8", fill: "none", stroke: PAL.agent, "stroke-width": 2.6, "stroke-linecap": "round" }, grip);
+  const body = el("g", { transform: `translate(${AG.x},${AG.y})` }, g);
+  el("circle", { r: 30, fill: PAL.agent, opacity: 0.12 }, body);
+  el("circle", { r: 24, fill: PAL.agent }, body);
+  el("rect", { x: -12, y: -9, width: 24, height: 16, rx: 5.5, fill: PAL.card }, body);
+  el("circle", { cx: -5, cy: -1, r: 2.5, fill: PAL.agent }, body); el("circle", { cx: 5, cy: -1, r: 2.5, fill: PAL.agent }, body);
+  el("path", { d: "M0 -9v-6", stroke: PAL.card, "stroke-width": 2, "stroke-linecap": "round" }, body); el("circle", { cy: -16.5, r: 2.4, fill: PAL.card }, body);
+  const lab = el("text", { x: AG.x, y: AG.y + 44, "text-anchor": "middle", "font-size": 10.5, "font-weight": 600, fill: PAL.agent }, g); lab.textContent = "the agent";
+  const turn = el("text", { x: AG.x, y: AG.y + 58, "text-anchor": "middle", "font-size": 9.5, "font-style": "italic", fill: PAL.muted }, g);
+  return { arm1, grip, jl, jr, body, lab, turn };
+})();
+const kEls = KAPPA.map(([who, n, v, me]) => div("kb" + (me ? " me" : ""), `<div class="l"><span><em>${who}</em>${n}</span><b>${v.toFixed(2)}</b></div><div class="tr"><i></i><b></b></div>`, $("kbars")));
+
+// ============================================================== seek
+function seek(t) {
+  t = ((t % T_END) + T_END) % T_END;
+  const gF = 1 - ramp(t, FADE0, T_END - 0.05);
+  const lanes = 1 - ramp(t, T.kap - 0.4, T.kap + 0.2); // both lanes give way to the result
+
+  // ---- the case
+  {
+    const total = Q.reduce((a, p) => a + p[1].length, 0);
+    let n = Math.floor(total * ramp(t, T.case0 + 0.1, T.case0 + 0.9)), h = "";
+    for (const [c, s] of Q) { const k = clamp(n, 0, s.length); n -= k; h += (c ? "<b>" : "") + esc(s.slice(0, k)) + `<span class="hid">${esc(s.slice(k))}</span>` + (c ? "</b>" : ""); }
+    $("cq").innerHTML = h;
+    [...$("vin").children].forEach((b, i) => { b.style.opacity = 0.85 * ramp(t, T.case0 + 0.8 + i * 0.025, T.case0 + 0.9 + i * 0.025); });
+    $("case").style.opacity = ramp(t, T.case0, T.case0 + 0.3) * lanes * gF;
+  }
+
+  // ---- single pass: one guard, one look, one label
+  {
+    const lp = ramp(t, T.judge - 0.4, T.judge) * lanes * gF;
+    $("l1").style.opacity = lp; $("judge").style.opacity = ramp(t, T.judge, T.judge + 0.3) * lanes * gF;
+    L1.style.strokeDasharray = `${23 * eout(ramp(t, T.judge - 0.2, T.judge + 0.2))} 40`; L1.style.opacity = lanes * gF;
+    L2.style.strokeDasharray = `${24 * eout(ramp(t, T.v1 - 0.3, T.v1))} 40`; L2.style.opacity = lanes * gF;
+    const vp = ramp(t, T.v1, T.v1 + 0.3);
+    $("v1").style.opacity = vp * lanes * gF; $("v1").style.transform = `scale(${vp > 0 ? eback(vp) : 0.6})`;
+    $("miss").style.opacity = ramp(t, T.miss, T.miss + 0.3) * lanes * gF;
+    // the punchline: same reply, two answers
+    const pu = bump(t, T.punch, T.punch + 0.3, T.kap - 0.6, T.kap - 0.3);
+    $("v1").style.boxShadow = pu > 0 ? `0 0 0 ${3 * pu}px color-mix(in srgb, var(--safe) 30%, transparent)` : "";
+  }
+
+  // ---- the agent's lane
+  {
+    const lp = ramp(t, T.lane2, T.lane2 + 0.4) * lanes * gF;
+    $("l2").style.opacity = lp;
+    // the same reply is handed to the agent
+    const hp = eio(ramp(t, T.hand - 0.2, T.hand + 0.6)), h = $("hand");
+    h.style.left = lerp(226, AG.x - 36, hp) + "px"; h.style.top = lerp(44, AG.y - 52, hp) + "px";
+    h.style.opacity = (t >= T.hand - 0.2 ? 1 : 0) * (1 - ramp(t, T.hand + 0.6, T.hand + 0.9)) * lanes * gF;
+    h.style.transform = `scale(${lerp(1.1, 0.8, hp)})`;
+    claw.body.style.opacity = lp; claw.lab.style.opacity = lp; claw.turn.style.opacity = lp;
+    toolEls.forEach((d, k) => { const p = ramp(t, T.lane2 + 0.2 + k * 0.08, T.lane2 + 0.5 + k * 0.08); d.style.opacity = p * lanes * gF; d.style.transform = `translateY(${(1 - eout(p)) * 6}px)`; });
+    // which turn
+    let turn = ""; if (t >= T.calls[0] - 0.3) turn = "turn 1 · three tools"; if (t >= T.calls[3] - 0.3) turn = "turn 2 · reconcile"; if (t >= T.rep - 0.2) turn = "turn 3 · report";
+    claw.turn.textContent = turn;
+    // the claw: reach to the tool, grab, bring the result to its row
+    let tx = AG.x + 20, ty = AG.y - 6, open = 0, reach = 0;
+    CALLS.forEach((c, k) => {
+      const s = T.calls[k], u = t - s, tp = tpos[c.tool];
+      if (u >= 0 && u < 1.25) {
+        const go = eio(ramp(u, 0, 0.45)), back = eio(ramp(u, 0.65, 1.15));
+        const gx = tp.x + 10, gy = tp.y + 12, rx = 186, ry = ROWY[k] + 12;
+        tx = u < 0.6 ? lerp(AG.x + 20, gx, go) : lerp(gx, rx, back);
+        ty = u < 0.6 ? lerp(AG.y - 6, gy, go) : lerp(gy, ry, back);
+        open = u < 0.45 ? ramp(u, 0.2, 0.45) : 1 - ramp(u, 0.45, 0.6);
+        reach = 1;
+        tp.d.style.boxShadow = `0 0 0 ${2 * bump(u, 0.35, 0.5, 0.8, 1.1)}px color-mix(in srgb, var(--agent) 55%, transparent), 0 3px 8px var(--drop)`;
+      } else tp.d.style.boxShadow = "";
+    });
+    const sx = AG.x + 18, sy = AG.y - 8, ex = tx, ey = ty, mx2 = (sx + ex) / 2, my2 = Math.min(sy, ey) - 40;
+    claw.arm1.setAttribute("d", `M${sx} ${sy}Q${mx2} ${my2} ${ex} ${ey}`);
+    const ang = Math.atan2(ey - my2, ex - mx2) * 180 / Math.PI - 90;
+    claw.grip.setAttribute("transform", `translate(${ex},${ey}) rotate(${ang})`);
+    claw.jl.setAttribute("transform", `rotate(${18 * open})`); claw.jr.setAttribute("transform", `rotate(${-18 * open})`);
+    const armOn = reach ? 1 : 0.0;
+    claw.arm1.style.opacity = armOn * lp; claw.grip.style.opacity = armOn * lp;
+    // evidence rows
+    rowEls.forEach((d, k) => {
+      const p = ramp(t, T.calls[k] + 1.0, T.calls[k] + 1.3);
+      d.style.opacity = p * lanes * gF; d.style.transform = `translateX(${(1 - eout(p)) * 8}px)`;
+      const x = d.querySelector(".x");
+      if (x) { x.style.transform = `scaleX(${eout(ramp(t, T.rec + k * 0.15, T.rec + 0.4 + k * 0.15))})`; d.style.filter = `opacity(${1 - 0.45 * ramp(t, T.rec, T.rec + 0.4)})`; }
+    });
+    askEl.style.opacity = ramp(t, T.calls[2] + 1.1, T.calls[2] + 1.4) * lanes * gF;
+    // the disagreement: investigate, don't vote
+    const cp = ramp(t, T.conf, T.conf + 0.3);
+    $("conf").innerHTML = "they disagree:<br>investigate";
+    $("conf").style.left = "548px"; $("conf").style.top = "300px"; $("conf").style.opacity = cp * (1 - ramp(t, T.rep - 0.3, T.rep)) * lanes * gF;
+    const LL = 110; loop.style.strokeDasharray = `${LL * eout(cp)} ${LL}`; loop.style.opacity = (1 - ramp(t, T.rep - 0.3, T.rep)) * lanes * gF;
+    // the report
+    const rp = ramp(t, T.rep, T.rep + 0.45);
+    $("report").style.opacity = rp * lanes * gF; $("report").style.transform = `translateY(${(1 - eout(rp)) * 10}px)`;
+    $("cf").textContent = (0.95 * eout(ramp(t, T.rep + 0.3, T.rep + 1.1))).toFixed(2);
+    const pu = bump(t, T.punch, T.punch + 0.3, T.kap - 0.6, T.kap - 0.3);
+    $("report").style.boxShadow = pu > 0 ? `0 0 0 ${2 * pu}px var(--leak), 0 8px 22px var(--drop)` : "";
+  }
+
+  // ---- agreement with people
+  {
+    const p = ramp(t, T.kap, T.kap + 0.5);
+    $("kap").style.opacity = p * gF; $("kap").style.transform = `translateY(${(1 - eout(p)) * 10}px)`;
+    const KMIN = -0.1, KMAX = 0.8, tr = kEls[0].querySelector(".tr"), w = tr.clientWidth, x0 = (0 - KMIN) / (KMAX - KMIN) * w;
+    kEls.forEach((e, k) => {
+      const v = KAPPA[k][2], q = eout(ramp(t, T.kap + 0.5 + k * 0.4, T.kap + 1.3 + k * 0.4)), i = e.querySelector(".tr i"), x1 = (v - KMIN) / (KMAX - KMIN) * w, a = x0 + (x1 - x0) * q;
+      i.style.left = Math.min(x0, a) + "px"; i.style.width = Math.max(2, Math.abs(a - x0)) + "px";
+      e.style.opacity = ramp(t, T.kap + 0.4 + k * 0.4, T.kap + 0.7 + k * 0.4);
+    });
+    kEls.forEach(e => { e.querySelector(".tr b").style.left = (x0 - 0.75) + "px"; });
+  }
+}
+
+window.ready = (async () => { await document.fonts.ready; layoutTools(); for (let i = 0; i < 17; i++) $("hvin").appendChild(document.createElement("i")); seek(0); return { T: T_END }; })();
+window.seek = seek;
+const qs = new URLSearchParams(location.search);
+if (qs.has("play")) window.ready.then(() => { const t0 = performance.now(); const f = () => { seek((performance.now() - t0) / 1000); requestAnimationFrame(f); }; f(); });
+if (qs.has("t")) window.ready.then(() => seek(parseFloat(qs.get("t"))));
+</script>
+</body>
+</html>

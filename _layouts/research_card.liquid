@@ -9,7 +9,12 @@
   the home page (_layouts/about.liquid) and for every paper on
   /publications/.
 
-  Fields read from papers.bib: preview / preview_full / preview_poster,
+  Fields read from papers.bib: preview / preview_full / preview_poster
+  (a .mp4 preview loops like a project clip: it plays only while on screen,
+  shows preview_poster until then, runs the sky hairline, and opens
+  preview_full, its HD cut, in the lightbox; preview_dark,
+  preview_full_dark and preview_poster_dark are the same clip cut for the
+  night theme, and CSS shows the one that matches the page),
   role ("Co-First Author"), venue + venue_year, tldr, website, pdf / doi /
   url / arxiv, code (with a live GitHub star count when it is a GitHub
   repository, _includes/gh_star.liquid), poster (URL or a file in
@@ -81,25 +86,47 @@
 {% assign preview_is_video = false %}
 {% if preview_src contains '.mp4' or preview_src contains '.webm' %}
   {% assign preview_is_video = true %}
+  {% comment %} Content-hashed URLs (?v=md5), so a re-cut clip or poster reaches browsers that cached the old one {% endcomment %}
+  {% unless entry.preview contains '://' %}
+    {% assign preview_src = preview_src | bust_file_cache %}
+    {% assign zoom_src = zoom_src | bust_file_cache %}
+  {% endunless %}
 {% endif %}
 
 <article class="rc" id="{{ entry.key }}">
-  <div class="rc__media thumbnail-hover-wrapper{% if preview_is_video %} rc__media--video{% endif %}">
+  <div class="rc__media thumbnail-hover-wrapper{% if preview_is_video %} rc__media--video{% endif %}{% if preview_is_video and entry.preview_dark %} rc__media--themed{% endif %}">
     {% if preview_is_video %}
       <video
-        class="preview rc__visual"
+        class="preview rc__visual{% if entry.preview_dark %} rc__visual--day{% endif %}"
         src="{{ preview_src }}"
         data-zoom-src="{{ zoom_src }}"
         {% if entry.preview_poster %}
-          poster="{{ entry.preview_poster | prepend: '/assets/img/publication_preview/' | relative_url }}"
+          poster="{{ entry.preview_poster | prepend: '/assets/img/publication_preview/' | relative_url | bust_file_cache }}"
         {% endif %}
-        autoplay
+        data-autoplay
         loop
         muted
         playsinline
-        preload="metadata"
-        aria-label="{{ entry.title | strip_html | escape }}"
+        preload="none"
+        aria-label="{{ entry.preview_alt | default: entry.title | strip_html | escape }}"
       ></video>
+      {% if entry.preview_dark %}
+        {% assign night_dir = '/assets/img/publication_preview/' %}
+        <video
+          class="preview rc__visual rc__visual--night"
+          src="{{ entry.preview_dark | prepend: night_dir | relative_url | bust_file_cache }}"
+          data-zoom-src="{{ entry.preview_full_dark | default: entry.preview_dark | prepend: night_dir | relative_url | bust_file_cache }}"
+          {% if entry.preview_poster_dark %}
+            poster="{{ entry.preview_poster_dark | prepend: night_dir | relative_url | bust_file_cache }}"
+          {% endif %}
+          data-autoplay
+          loop
+          muted
+          playsinline
+          preload="none"
+          aria-label="{{ entry.preview_alt | default: entry.title | strip_html | escape }}"
+        ></video>
+      {% endif %}
     {% elsif preview_src != '' %}
       <img
         class="preview rc__visual"
@@ -112,6 +139,9 @@
     {% endif %}
     {% if entry.role %}
       <span class="rc__role">{{ entry.role }}</span>
+    {% endif %}
+    {% if preview_is_video %}
+      <span class="rc__progress" aria-hidden="true"></span>
     {% endif %}
   </div>
 

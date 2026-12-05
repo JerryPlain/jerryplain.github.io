@@ -1153,6 +1153,28 @@ html[data-theme="dark"] .chat-cta:hover {
 .rc__media--video {
   background: #000;
 }
+/* Paper teasers cut twice, on the page's day paper and on its night navy
+   (_layouts/research_card.liquid): the card shows the cut that matches the
+   theme, and a theme switch swaps them. The hidden clip is never played, so
+   its video never loads. The switch is !important because layout rules
+   would otherwise outrank it: .rc__visual sets display further down, and
+   on /publications/ main.css has ".publications ol.bibliography li
+   .preview { display: inline-block }", which showed both cuts there. */
+.rc__media--themed {
+  background: #f4f7fa;
+}
+.rc__visual--night {
+  display: none !important;
+}
+:root[data-theme="dark"] .rc__media--themed {
+  background: #10161e;
+}
+:root[data-theme="dark"] .rc__visual--day {
+  display: none !important;
+}
+:root[data-theme="dark"] .rc__visual--night {
+  display: block !important;
+}
 .rc:hover .rc__media {
   transform: scale(1.02);
 }
@@ -4123,6 +4145,151 @@ html[data-theme="dark"] .ss a.ss-on__link:focus-visible {
 }
 .pub-lightbox__card video {
   background: #000;
+}
+/* The lightbox clip's player (assets/js/pub-figure.js): click the clip to
+   pause it, and a slim bar holds play/pause, a track to scrub and the time.
+   The bar shows on hover, while paused, and always on touch screens. */
+.pub-lightbox__card--video {
+  position: relative;
+  cursor: default;
+}
+.pub-player {
+  position: relative;
+}
+.pub-player video {
+  cursor: pointer;
+}
+.pub-player__big {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 0 4px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(10 12 16 / 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s var(--pg-ease);
+}
+.pub-player__big svg {
+  width: 30px;
+  height: 30px;
+}
+.pub-player.is-paused .pub-player__big {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.pub-player__bar {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 999px;
+  background: rgb(10 12 16 / 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.pub-player:hover .pub-player__bar,
+.pub-player:focus-within .pub-player__bar,
+.pub-player.is-paused .pub-player__bar {
+  opacity: 1;
+}
+@media (hover: none) {
+  .pub-player__bar {
+    opacity: 1;
+  }
+}
+.pub-player__btn {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.pub-player__btn svg {
+  width: 18px;
+  height: 18px;
+}
+.pub-player__track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.28);
+  cursor: pointer;
+  touch-action: none;
+}
+.pub-player__track::before {
+  content: "";
+  position: absolute;
+  inset: -10px 0;
+}
+.pub-player__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: rgb(var(--pg-sky-rgb));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.pub-player__time {
+  flex: 0 0 auto;
+  min-width: 78px;
+  font: 500 0.8125rem/1 var(--site-font-serif);
+  font-variant-numeric: tabular-nums lining-nums;
+  text-align: right;
+  color: rgb(255 255 255 / 0.88);
+}
+.pub-lightbox__close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--pg-border);
+  border-radius: 50%;
+  background: var(--pg-card-flat);
+  color: var(--pg-ink);
+  box-shadow: var(--pg-shadow-sm);
+  cursor: pointer;
+}
+.pub-lightbox__close svg {
+  width: 16px;
+  height: 16px;
+}
+/* a clip at night sits on the night card, not on the white mat of a figure */
+:root[data-theme="dark"] .pub-lightbox__card--video {
+  background: var(--pg-card-flat);
 }
 html.pub-lightbox-open {
   overflow: hidden;

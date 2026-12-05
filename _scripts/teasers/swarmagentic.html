@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SwarmAgentic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Source+Code+Pro:wght@400..700&display=block" rel="stylesheet">
+<style>
+:root {
+  --paper: #f4f7fa; --card: #ffffff; --ink: #1a2332; --text: #4a5568; --muted: #6b7a8d; --faint: #a3adbb;
+  --honey: #d39516; --honeyd: #a8700b; --F: #c9553c; --P: #5f7186; --G: #b97f0c;
+  --ring: rgba(44, 70, 108, 0.08); --drop: rgba(44, 70, 108, 0.1); --line: rgba(44, 70, 108, 0.12); --track: rgba(44, 70, 108, 0.08);
+  --wash: rgba(240, 180, 60, 0.16); --wash2: rgba(240, 180, 60, 0.07); --onink: #ffffff;
+  --serif: "Source Serif 4", Georgia, serif; --code: "Source Code Pro", ui-monospace, monospace;
+}
+:root[data-theme="dark"] {
+  --paper: #10161e; --card: #18202a; --ink: #e8ecf1; --text: #a9b3c0; --muted: #808b99; --faint: #5d6774;
+  --honey: #f0bd4f; --honeyd: #f0bd4f; --F: #ee8a73; --P: #93a6c2; --G: #f0bd4f;
+  --ring: rgba(255, 255, 255, 0.08); --drop: rgba(0, 0, 0, 0.35); --line: rgba(255, 255, 255, 0.1); --track: rgba(255, 255, 255, 0.08);
+  --wash: rgba(240, 189, 79, 0.09); --wash2: rgba(240, 189, 79, 0.04); --onink: #10161e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 736px; height: 460px; overflow: hidden; background: var(--paper); }
+#stage { position: relative; width: 736px; height: 460px; overflow: hidden; color: var(--ink); font-family: var(--serif); -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums;
+  background: radial-gradient(70% 70% at 92% 0%, var(--wash), transparent 65%), radial-gradient(60% 60% at 0% 100%, var(--wash2), transparent 70%), var(--paper); }
+svg text { font-family: "Source Serif 4", Georgia, serif; }
+#comb, #g { position: absolute; left: 0; top: 0; width: 736px; height: 460px; overflow: visible; }
+.card { position: absolute; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--ring), 0 8px 22px var(--drop); }
+.lab { position: absolute; white-space: nowrap; }
+
+/* act 1 labels */
+#task { left: 368px; top: 214px; transform: translate(-50%, -50%); padding: 9px 14px 9px 11px; display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+#task b { display: block; font: 700 13px/1 var(--serif); }
+#task span { display: block; margin-top: 4px; font: 400 10px/1 var(--serif); color: var(--muted); }
+.tau { transform: translate(-50%, 0); font: italic 400 10px/1 var(--serif); color: var(--muted); }
+.flaw { transform: translate(-50%, 0); padding: 3px 8px 3px 6px; border-radius: 99px; background: var(--card); box-shadow: 0 0 0 1px var(--F), 0 4px 10px var(--drop); font: italic 600 9.8px/1 var(--serif); color: var(--F); display: flex; align-items: center; gap: 4px; }
+.flaw i { width: 5px; height: 5px; border-radius: 50%; background: var(--F); }
+
+/* act 2: one team, step by step */
+.side { padding: 9px 11px 10px; }
+.side .h { display: flex; align-items: center; gap: 6px; font: 600 11.5px/1 var(--serif); }
+.side .h i { font-style: italic; font-weight: 700; }
+.side .q { margin-top: 7px; font: italic 400 10px/1.3 var(--serif); color: var(--text); }
+.side .x { margin-top: 7px; font: italic 400 10.5px/1.3 var(--serif); color: var(--muted); text-decoration: line-through; text-decoration-color: var(--F); text-decoration-thickness: 1.5px; }
+.side .xs { margin-top: 3px; font: 400 9.5px/1.2 var(--serif); color: var(--muted); }
+#pill { left: 368px; transform: translateX(-50%); padding: 5px 12px; border-radius: 99px; background: var(--ink); color: var(--onink); font: 600 11px/1.15 var(--serif); white-space: nowrap; }
+#pill b { font-weight: 700; color: var(--honey); }
+:root[data-theme="dark"] #pill b { color: #a8700b; }
+#note { left: 368px; width: 300px; transform: translateX(-50%); text-align: center; font: italic 400 11px/1.35 var(--serif); color: var(--text); white-space: normal; }
+#note b { font-style: normal; font-weight: 600; color: var(--honeyd); margin-right: 4px; }
+.tname { transform: translateX(-50%); width: 80px; text-align: center; font: 600 9px/1.2 var(--serif); color: var(--ink); white-space: nowrap; }
+.tname span { font-weight: 400; color: var(--muted); }
+.opc { transform: translate(-50%, -100%); padding: 3px 9px; border-radius: 99px; background: var(--honey); color: var(--onink); font: 600 10px/1.1 var(--serif); }
+.pol { transform: translateX(-50%); padding: 2px 6px; border-radius: 99px; background: color-mix(in srgb, var(--honey) 18%, transparent); color: var(--honeyd); font: 600 8.6px/1.1 var(--serif); }
+
+/* curve */
+#mini { width: 164px; height: 96px; }
+#mini .h { position: absolute; left: 11px; top: 10px; font: 600 11px/1 var(--serif); color: var(--muted); }
+#mini .it { position: absolute; right: 11px; bottom: 8px; font: 600 9.5px/1 var(--code); color: var(--ink); }
+#mini .it small { font-weight: 400; color: var(--muted); }
+#mini svg { position: absolute; left: 0; top: 0; }
+
+/* legend: the three forces and the four operators */
+#legend { position: absolute; left: 22px; top: 406px; }
+#legend .lr { display: flex; align-items: center; gap: 8px; font: 400 11.5px/1 var(--serif); color: var(--text); }
+#legend .lr + .lr { margin-top: 8px; }
+#legend .it { display: flex; align-items: center; gap: 6px; padding: 3px 8px 3px 4px; border-radius: 99px; }
+#legend .it i { font-weight: 700; color: var(--ink); }
+#legend svg { width: 26px; height: 8px; overflow: visible; }
+#legend .ops span { padding: 3px 9px; border-radius: 99px; background: var(--track); font: 600 10.5px/1.1 var(--serif); color: var(--muted); }
+
+/* result */
+#res { left: 520px; top: 132px; width: 200px; position: absolute; }
+#res .big { font: 700 38px/1 var(--serif); color: var(--honeyd); letter-spacing: -0.02em; }
+#res .s { margin-top: 5px; font: 400 11px/1.35 var(--serif); color: var(--text); }
+.bar { margin-top: 10px; }
+.bar .l { display: flex; justify-content: space-between; font: 400 10.5px/1 var(--serif); color: var(--text); margin-bottom: 4px; }
+.bar .l b { font: 600 10.5px/1 var(--code); color: var(--ink); }
+.bar .t { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
+.bar .t i { display: block; height: 100%; border-radius: 4px; }
+.st { position: absolute; width: 214px; height: 46px; border-radius: 10px; background: var(--card); box-shadow: 0 0 0 1px var(--ring), 0 5px 14px var(--drop); display: flex; align-items: center; gap: 9px; padding: 0 10px; }
+.st .n { position: absolute; left: -6px; top: -6px; width: 15px; height: 15px; border-radius: 50%; background: var(--ink); color: var(--onink); font: 600 8px/15px var(--code); text-align: center; }
+.st svg { flex: 0 0 auto; width: 22px; height: 22px; }
+.st b { display: block; font: 700 10.8px/1.15 var(--serif); }
+.st span { display: block; margin-top: 2px; font: 400 8.8px/1.2 var(--serif); color: var(--muted); }
+.st .tg { position: absolute; right: 7px; top: -8px; padding: 2px 7px; border-radius: 99px; background: var(--honey); color: var(--onink); font: 600 8.6px/1.15 var(--serif); white-space: nowrap; }
+.st.new { box-shadow: 0 0 0 1.6px var(--honey), 0 5px 14px var(--drop); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="comb" viewBox="0 0 736 460"></svg>
+  <svg id="g" viewBox="0 0 736 460"><defs>
+    <radialGradient id="halo"><stop offset="0" stop-color="#f2b134" stop-opacity="0.3"/><stop offset="1" stop-color="#f2b134" stop-opacity="0"/></radialGradient>
+  </defs><g id="ripples"></g><g id="links"></g><g id="ghosts"></g><g id="fails"></g><g id="forces"></g><g id="cards"></g><g id="big"></g><g id="flowA"></g><g id="sparks"></g></svg>
+  <div id="task" class="card"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:var(--honeyd)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg><div><b>TravelPlanner</b><span>a trip within budget and constraints</span></div></div>
+  <div id="labs"></div>
+  <div id="pstar" class="card side" style="left:22px;top:82px;width:228px"><div class="h" style="color:var(--P)">own best <i>p*</i></div><svg class="row" width="206" height="30" viewBox="0 0 206 30"></svg></div>
+  <div id="gbest" class="card side" style="left:478px;top:24px;width:238px"><div class="h" style="color:var(--G)">swarm’s best <i>g</i></div><svg class="row" width="216" height="30" viewBox="0 0 216 30"></svg><div class="q" id="gq">Its integrator: “Review the entire plan for consistency and completeness.”</div></div>
+  <div id="fmem" class="card side" style="left:22px;top:306px;width:186px"><div class="h" style="color:var(--F)">a past failure <i>F</i></div><div class="x">“review all outputs”</div><div class="xs">a vague policy that did not help</div></div>
+  <div id="pill" class="lab"></div>
+  <div id="note" class="lab"></div>
+  <div id="mini" class="card" style="left:556px;top:302px"><div class="h">TravelPlanner success</div><div class="it" id="itl"></div><svg width="164" height="96" viewBox="0 0 164 96" id="msvg"></svg></div>
+  <div id="legend">
+    <div class="lr" id="forcesL"><span class="it" data-f="G"><svg viewBox="0 0 26 8"><path d="M1 4h20" stroke="var(--G)" stroke-width="1.8"/><path d="M18 1l4 3-4 3" fill="none" stroke="var(--G)" stroke-width="1.8"/></svg>swarm’s best <i>g</i></span><span class="it" data-f="P"><svg viewBox="0 0 26 8"><path d="M1 4h20" stroke="var(--P)" stroke-width="1.8" stroke-dasharray="3 2.5"/><path d="M18 1l4 3-4 3" fill="none" stroke="var(--P)" stroke-width="1.8"/></svg>own best <i>p*</i></span><span class="it" data-f="F"><svg viewBox="0 0 26 8"><path d="M1 4h20" stroke="var(--F)" stroke-width="1.8"/><path d="M18 1l4 3-4 3" fill="none" stroke="var(--F)" stroke-width="1.8"/></svg>away from failures <i>F</i></span></div>
+    <div class="lr ops" id="ops"><span data-op="add">⊕ add</span><span data-op="del">⊗ delete</span><span data-op="mod">✎ modify</span><span data-op="reo">⇅ reorder</span></div>
+  </div>
+  <div id="flowwrap"></div>
+  <div id="res">
+    <div class="big">+261.8%</div>
+    <div class="s">final pass rate over ADAS on TravelPlanner (GPT-4o)</div>
+    <div class="bar"><div class="l"><span>SwarmAgentic</span><b>32.2</b></div><div class="t"><i id="b1" style="background:var(--honey)"></i></div></div>
+    <div class="bar"><div class="l"><span>ADAS</span><b>8.9</b></div><div class="t"><i id="b2" style="background:var(--faint)"></i></div></div>
+  </div>
+</div>
+
+<script>
+// ============================================================== theme
+const DARK = new URLSearchParams(location.search).get("theme") === "dark";
+if (DARK) document.documentElement.dataset.theme = "dark";
+const PAL = DARK
+  ? { ink: "#e8ecf1", card: "#18202a", edge: "rgba(232,236,241,0.4)", honey: "#f0bd4f", F: "#ee8a73", P: "#93a6c2", G: "#f0bd4f", comb: "rgba(240,189,79,0.07)", muted: "#808b99", axis: "rgba(255,255,255,0.15)", adas: "#7a8594", trail: "rgba(240,189,79,0.4)" }
+  : { ink: "#1a2332", card: "#ffffff", edge: "rgba(26,35,50,0.38)", honey: "#d39516", F: "#c9553c", P: "#5f7186", G: "#b97f0c", comb: "rgba(150,115,45,0.085)", muted: "#6b7a8d", axis: "rgba(44,70,108,0.15)", adas: "#a3adbb", trail: "rgba(168,112,11,0.4)" };
+
+// ============================================================== data
+// SwarmAgentic (EMNLP 2025). A particle is a whole agentic system: agents
+// with roles and a workflow. The swarm: 5 particles from temperature-
+// controlled sampling (τ 0.2…1.0); flaw types from the released code. The
+// close-up follows the paper's TravelPlanner case (App. E.1): global-best
+// guidance added the Quality Assurance Specialist, personal-best guidance a
+// cross-verification step for the Accommodation Coordinator, failure-driven
+// adjustment the QA budget-compliance policy (avoiding a vague "review all
+// outputs"). Iterations and annotations: Fig. 2. Best team: App. F.4.
+const ICON = {
+  plane: "M12 3.2c.7 0 1.2.7 1.2 1.6v4.4l6.8 4.2v1.8l-6.8-2.1v3.9l1.8 1.3v1.5L12 19.1l-3 .7v-1.5l1.8-1.3V13.1L4 15.2v-1.8l6.8-4.2V4.8c0-.9.5-1.6 1.2-1.6z",
+  bed: "M3 18.5V6.5M3 14.5h18v4M21 14.5v-2.2a2.8 2.8 0 0 0-2.8-2.8H11v5M7 12.7a1.6 1.6 0 1 0 0-.01",
+  fork: "M7 3v7.5M5 3v4.2a2 2 0 0 0 4 0V3M7 10.5V21M16.5 3c-2 1.8-2.2 5.6 0 7.6V21",
+  camera: "M4 8h3.2L9 6h6l1.8 2H20v10.5H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+  shield: "M12 3l7 3v5.2c0 4.4-3 7.8-7 9.8-4-2-7-5.4-7-9.8V6zM9 12l2.1 2.1L15.3 10",
+  list: "M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01",
+  compass: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.5 8.5l-2 5-5 2 2-5z",
+  dollar: "M12 3v18M16.5 7.2C15.6 6 14 5.4 12.2 5.4 9.8 5.4 8 6.6 8 8.5c0 4.4 8.6 2.4 8.6 6.8 0 1.9-1.9 3.2-4.4 3.2-2.1 0-3.8-.8-4.7-2.1",
+  lens: "M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L20 20",
+  pen: "M4 20l4.5-1.2L19.4 7.9a2 2 0 0 0-2.8-2.8L5.7 16l-1.2 4z"
+};
+const ROLE = {
+  T: ["#4f86c6", "plane", "Transportation Planner"], A: ["#5c9e64", "bed", "Accommodation Coordinator"], R: ["#df7f45", "fork", "Restaurant Advisor"],
+  At: ["#8c74c4", "camera", "Attraction Specialist"], I: ["#5d6678", "list", "Travel Plan Integrator"], Q: ["#d39516", "shield", "Quality Assurance Specialist"],
+  Pl: ["#3f9b92", "compass", "Planner"], B: ["#c66b8b", "dollar", "Budget Analyst"], Rs: ["#7a8798", "lens", "Researcher"], W: ["#9a7b4f", "pen", "Writer"]
+};
+const TEAMS = [
+  { pos: [168, 118], roles: ["Pl", "A", "R", "I"], flaw: "redundant role" },
+  { pos: [404, 92], roles: ["T", "B", "I"], flaw: "missing workflow step" },
+  { pos: [182, 300], roles: ["T", "A", "R", "At", "I"], flaw: "missing role" },
+  { pos: [562, 232], roles: ["Rs", "T", "A", "W"], flaw: "insufficient input" },
+  { pos: [412, 334], roles: ["A", "At", "I"], flaw: "role policy deficiency" }
+];
+const TAU = ["0.2", "0.4", "0.6", "0.8", "1.0"];
+const FOCAL = 2, GBEST = 0;
+const CURVE = [0, 11, 11, 22, 22, 22, 22, 22, 33, 33, 33], ADAS = [0, 0, 0, 0, 0, 0, 8.9, 8.9, 8.9, 8.9, 8.9];
+const STEPS = [
+  { it: 1, f: "G", op: "add", pill: "it. 1 · led by the swarm’s best <b>g</b> · ⊕ add a role", note: "Introduce the Quality Assurance Specialist role and add a verification step for the accommodations." },
+  { it: 3, f: "P", op: "add", pill: "it. 3 · led by its own best <b>p*</b> · ⊕ add a step", note: "Add verification step to confirm accommodations meet preferences and budget." },
+  { it: 8, f: "F", op: "mod", pill: "it. 8 · away from a past failure <b>F</b> · ✎ modify a policy", note: "Update Quality Assurance Specialist to ensure budget compliance." }
+];
+const TEAM8 = [
+  ["T", "Transportation Planner", "transportation schedule"], ["A", "Accommodation Coordinator", "initial accommodation plan"],
+  ["A", "Accommodation Coordinator", "verified transportation details", "verification"], ["A", "Accommodation Coordinator", "final accommodation plan", "verification"],
+  ["R", "Restaurant Advisor", "restaurant recommendations"], ["At", "Attraction Specialist", "attraction recommendations"],
+  ["Q", "Quality Assurance Specialist", "verification of all components", "added it. 1 · budget it. 8"], ["I", "Travel Plan Integrator", "comprehensive travel plan"]
+];
+
+// ============================================================== timing
+const T_END = 30.4, FADE0 = 29.6;
+const A = { task: 0.2, spawn: 0.9, run: 2.6, flaw: 3.4, share: 4.5, drift: 6.4, zoom: 7.6, s: [9.3, 13.3, 17.3], hold: 21.3, res: 22.6 };
+
+// ============================================================== helpers
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ramp = (t, a, b) => clamp((t - a) / (b - a));
+const eio = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eout = x => 1 - Math.pow(1 - x, 3);
+const eback = x => { const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const bump = (t, a, b, c, d) => Math.min(ramp(t, a, b), 1 - ramp(t, c, d));
+const lerp = (a, b, x) => a + (b - a) * x;
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const div = (cls, html, parent) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; parent.appendChild(d); return d; };
+
+// a role tile: a rounded square in the role's colour with its pictogram
+function tile(parent, role, size) {
+  const [c, ic] = ROLE[role], g = el("g", {}, parent);
+  el("rect", { x: -size / 2, y: -size / 2, width: size, height: size, rx: size * 0.28, fill: c }, g);
+  el("path", { d: ICON[ic], transform: `translate(${-size * 0.34},${-size * 0.34}) scale(${size * 0.68 / 24})`, fill: "none", stroke: "#fff", "stroke-width": 2.1, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+  return g;
+}
+function arrowLine(parent) { return el("path", { fill: "none", stroke: PAL.edge, "stroke-width": 1.2, "stroke-linecap": "round", "stroke-linejoin": "round" }, parent); }
+function setArrow(p, x1, y, x2) { p.setAttribute("d", `M${x1} ${y}H${x2 - 1}M${x2 - 4} ${y - 2.6}L${x2 - 0.5} ${y}L${x2 - 4} ${y + 2.6}`); }
+
+// ============================================================== honeycomb
+{
+  const s = 18, h = s * Math.sqrt(3); let d = "";
+  for (let row = -1; row < 460 / (h / 2) + 2; row++) for (let col = -1; col < 736 / (s * 3) + 2; col++) {
+    const cx = col * s * 3 + (row % 2 ? s * 1.5 : 0), cy = row * h / 2; let p = "";
+    for (let k = 0; k < 6; k++) { const a = Math.PI / 3 * k; p += (k ? "L" : "M") + (cx + s * Math.cos(a)).toFixed(1) + " " + (cy + s * Math.sin(a)).toFixed(1); }
+    d += p + "Z";
+  }
+  el("path", { d, fill: "none", stroke: PAL.comb, "stroke-width": 0.8 }, $("comb"));
+  $("comb").style.webkitMaskImage = $("comb").style.maskImage = "radial-gradient(75% 80% at 50% 45%, #000 20%, transparent 100%)";
+}
+
+// ============================================================== act 1: the swarm of team cards
+const TILE = 17, GAP = 11, PAD = 10;
+const cardW = n => PAD * 2 + n * TILE + (n - 1) * GAP, CARD_H = 38;
+function bee(parent) {
+  const b = el("g", {}, parent);
+  const w1 = el("ellipse", { cx: -2, cy: -4, rx: 4, ry: 2.8, fill: DARK ? "rgba(255,255,255,0.82)" : "#fffdf6", stroke: DARK ? "#8d8470" : "#b9a982", "stroke-width": 0.7 }, b);
+  const w2 = el("ellipse", { cx: 3, cy: -4.3, rx: 3.6, ry: 2.6, fill: DARK ? "rgba(255,255,255,0.82)" : "#fffdf6", stroke: DARK ? "#8d8470" : "#b9a982", "stroke-width": 0.7 }, b);
+  el("ellipse", { cx: 0, cy: 0.8, rx: 6.2, ry: 4.3, fill: "#f2c230", stroke: "#1a2332", "stroke-width": 0.8 }, b);
+  el("path", { d: "M-1.7 -3.2v8M1.6 -3.2v8", stroke: "#1a2332", "stroke-width": 1.35 }, b);
+  el("circle", { cx: 5, cy: 0, r: 0.8, fill: "#1a2332" }, b);
+  return { b, w1, w2 };
+}
+const cards = TEAMS.map((T, i) => {
+  const g = el("g", {}, $("cards")), n = T.roles.length, w = cardW(n);
+  const halo = el("circle", { r: w * 0.62, fill: "url(#halo)" }, g);
+  const ring = el("rect", { x: -w / 2 - 4, y: -CARD_H / 2 - 4, width: w + 8, height: CARD_H + 8, rx: 14, fill: "none", stroke: PAL.honey, "stroke-width": 1.8 }, g);
+  el("rect", { x: -w / 2, y: -CARD_H / 2, width: w, height: CARD_H, rx: 10, fill: PAL.card, style: `filter: drop-shadow(0 4px 8px ${DARK ? "rgba(0,0,0,.35)" : "rgba(44,70,108,.12)"})` }, g);
+  const flash = el("rect", { x: -w / 2, y: -CARD_H / 2, width: w, height: CARD_H, rx: 10, fill: PAL.honey, opacity: 0 }, g);
+  const tiles = T.roles.map((r, k) => { const x = -w / 2 + PAD + TILE / 2 + k * (TILE + GAP); const tg = tile(g, r, TILE); tg.setAttribute("transform", `translate(${x},0)`); return { tg, x }; });
+  const arrows = T.roles.slice(1).map((_, k) => { const a = arrowLine(g); setArrow(a, tiles[k].x + TILE / 2 + 1.5, 0, tiles[k + 1].x - TILE / 2 - 1.5); return a; });
+  const bz = bee(g); bz.b.setAttribute("transform", `translate(${-w / 2 + 2},${-CARD_H / 2 - 2})`);
+  const gt = el("g", { transform: `translate(${w / 2 + 2},${-CARD_H / 2 - 2})` }, g); el("circle", { r: 7, fill: PAL.ink }, gt); el("text", { y: 3.4, "text-anchor": "middle", "font-style": "italic", "font-weight": 700, "font-size": 10, fill: DARK ? "#a8700b" : "#f2c230" }, gt).textContent = "g";
+  const tau = div("lab tau", "τ " + TAU[i], $("labs"));
+  const flaw = div("lab flaw", `<i></i>${T.flaw}`, $("labs"));
+  const ghost = el("rect", { width: w, height: CARD_H, rx: 10, fill: "none", stroke: PAL.P, "stroke-width": 1, "stroke-dasharray": "3 3" }, $("ghosts"));
+  const link = el("line", { stroke: PAL.G, "stroke-width": 1.1, "stroke-dasharray": "3 3" }, $("links"));
+  const pk = [0, 1].map(() => el("circle", { r: 2.4, fill: PAL.G }, $("links")));
+  const spark = el("circle", { r: 3, fill: PAL.honey }, $("sparks"));
+  return { g, w, halo, ring, flash, tiles, arrows, bz, gt, tau, flaw, ghost, link, pk, spark };
+});
+const FAILS = [[300, 214], [282, 318], [500, 160]];
+const failEls = FAILS.map(([x, y]) => { const g = el("g", { transform: `translate(${x},${y})` }, $("fails")); el("circle", { r: 8, fill: PAL.card, stroke: PAL.F, "stroke-width": 1.2 }, g); el("path", { d: "M-3 -3L3 3M3 -3L-3 3", stroke: PAL.F, "stroke-width": 1.5, "stroke-linecap": "round" }, g); return g; });
+const ripples = [0, 1, 2].map(() => el("circle", { fill: "none", stroke: PAL.honey, "stroke-width": 1.4 }, $("ripples")));
+
+// ============================================================== act 2: the big card of the focal team
+const BIG = { x: 368, y: 246, w: 492, h: 106, tile: 30, ty: -18, sp: 82 };
+const bigG = el("g", {}, $("big"));
+const bigBg = el("rect", { x: BIG.x - BIG.w / 2, y: BIG.y - BIG.h / 2, width: BIG.w, height: BIG.h, rx: 14, fill: PAL.card, style: `filter: drop-shadow(0 8px 18px ${DARK ? "rgba(0,0,0,.4)" : "rgba(44,70,108,.14)"})` }, bigG);
+const bigBee = bee(bigG); bigBee.b.setAttribute("transform", `translate(${BIG.x - BIG.w / 2 + 4},${BIG.y - BIG.h / 2 - 3}) scale(1.35)`);
+const BIG_ROLES = ["T", "A", "R", "At", "Q", "I"];
+const bigTiles = {}, bigNames = {};
+const SHORT = { T: ["Transportation", "Planner"], A: ["Accommodation", "Coordinator"], R: ["Restaurant", "Advisor"], At: ["Attraction", "Specialist"], Q: ["QA", "Specialist"], I: ["Travel Plan", "Integrator"] };
+BIG_ROLES.forEach(r => { bigTiles[r] = tile(bigG, r, BIG.tile); bigNames[r] = div("lab tname", `${SHORT[r][0]}<br><span>${SHORT[r][1]}</span>`, $("labs")); });
+const bigArrows = [0, 1, 2, 3, 4].map(() => arrowLine(bigG));
+// the verification loops on the Accommodation Coordinator, and the QA's budget policy
+const loops = [0, 1].map(() => { const g = el("g", {}, bigG); el("path", { d: "M-9 -16C-9 -30 9 -30 9 -16", fill: "none", stroke: PAL.honey, "stroke-width": 1.6, "stroke-linecap": "round" }, g); el("path", { d: "M5.6 -19.5L9 -16l3.4-3.5", fill: "none", stroke: PAL.honey, "stroke-width": 1.6, "stroke-linecap": "round", "stroke-linejoin": "round" }, g); const c = el("g", { transform: "translate(0,-29)" }, g); el("circle", { r: 5.5, fill: PAL.honey }, c); el("path", { d: "M-2.4 0l1.6 1.6 3.2-3.2", stroke: DARK ? "#10161e" : "#fff", "stroke-width": 1.4, fill: "none", "stroke-linecap": "round" }, c); return g; });
+const polEl = div("lab pol", "$ budget compliance", $("labs"));
+const opEls = [];
+// side cards' mini rows
+function miniRow(svg, roles, size = 18) {
+  const g = el("g", {}, svg), out = [];
+  roles.forEach((r, k) => { const x = 4 + size / 2 + k * (size + 12); const tg = tile(g, r, size); tg.setAttribute("transform", `translate(${x},15)`); out.push(x); if (k) { const a = arrowLine(g); setArrow(a, out[k - 1] + size / 2 + 1.5, 15, x - size / 2 - 1.5); } });
+  return g;
+}
+const prow0 = miniRow($("pstar").querySelector(".row"), ["T", "A", "R", "At", "I"]);
+const prow1 = miniRow($("pstar").querySelector(".row"), ["T", "A", "R", "At", "Q", "I"]);
+miniRow($("gbest").querySelector(".row"), ["Pl", "A", "R", "I"]);
+// forces from the side cards
+const FCOL = { G: PAL.G, P: PAL.P, F: PAL.F };
+const defs = $("g").querySelector("defs");
+for (const k in FCOL) { const m = el("marker", { id: "m" + k, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }, defs); el("path", { d: "M1 1L9 5L1 9z", fill: FCOL[k] }, m); }
+const FORCE = {
+  G: { d: `M${BIG.x + 130} ${BIG.y - BIG.h / 2 - 4}C${BIG.x + 150} 150, 572 150, 590 ${24 + 98}`, dash: "" },
+  P: { d: `M${BIG.x - 130} ${BIG.y - BIG.h / 2 - 4}C${BIG.x - 150} 176, 150 186, 136 ${82 + 76}`, dash: "4 3" },
+  F: { d: `M${22 + 186 + 2} 334C236 334, 140 ${BIG.y + 10}, ${BIG.x - BIG.w / 2 - 4} ${BIG.y + 8}`, dash: "" }
+};
+const forces = {};
+for (const k in FORCE) forces[k] = el("path", { d: FORCE[k].d, fill: "none", stroke: FCOL[k], "stroke-width": 1.6, "stroke-dasharray": FORCE[k].dash || "none", "marker-end": `url(#m${k})`, "stroke-linecap": "round" }, $("forces"));
+const packets = { G: el("circle", { r: 3.4, fill: PAL.G }, $("forces")), P: el("circle", { r: 3.4, fill: PAL.P }, $("forces")) };
+
+// mini curve
+const MC = { x0: 16, x1: 150, y0: 76, y1: 38, max: 36 };
+const mx = k => MC.x0 + (MC.x1 - MC.x0) * k / 10, my = v => MC.y0 - (MC.y0 - MC.y1) * v / MC.max;
+el("line", { x1: MC.x0, x2: MC.x1, y1: MC.y0, y2: MC.y0, stroke: PAL.axis }, $("msvg"));
+const adasL = el("polyline", { fill: "none", stroke: PAL.adas, "stroke-width": 1, "stroke-dasharray": "1.5 2.5" }, $("msvg"));
+const curL = el("polyline", { fill: "none", stroke: PAL.honey, "stroke-width": 2.2, "stroke-linejoin": "round" }, $("msvg"));
+const curD = el("circle", { r: 3, fill: PAL.G }, $("msvg"));
+const curT = el("text", { "font-weight": 700, "font-size": 10.5, fill: PAL.G }, $("msvg"));
+
+// act 3: the best team it found
+const flowEls = [], fpos = [];
+{
+  const xl = 40, xr = 272, ys = [96, 156, 216, 276];
+  ys.forEach(y => fpos.push([xl, y])); [...ys].reverse().forEach(y => fpos.push([xr, y]));
+  TEAM8.forEach((s, k) => {
+    const [c, ic] = ROLE[s[0]];
+    const d = div("st" + (s[3] ? " new" : ""), `<span class="n">${k + 1}</span><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="${c}"/><path d="${ICON[ic]}" transform="translate(4,4) scale(0.667)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>${s[1]}</b><span>${s[2]}</span></div>${s[3] ? `<span class="tg">${s[3]}</span>` : ""}`, $("flowwrap"));
+    d.style.left = fpos[k][0] + "px"; d.style.top = fpos[k][1] + "px"; flowEls.push(d);
+  });
+}
+const flowArrows = [];
+{ const m = el("marker", { id: "mA", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto" }, defs); el("path", { d: "M1 1L9 5L1 9z", fill: PAL.muted }, m); }
+for (let k = 0; k < 7; k++) {
+  const a = fpos[k], b = fpos[k + 1];
+  const d = k < 3 ? `M ${a[0] + 107} ${a[1] + 46} L ${b[0] + 107} ${b[1] - 2}` : k === 3 ? `M ${a[0] + 214} ${a[1] + 23} L ${b[0] - 3} ${b[1] + 23}` : `M ${a[0] + 107} ${a[1]} L ${b[0] + 107} ${b[1] + 48}`;
+  flowArrows.push(el("path", { d, stroke: PAL.muted, "stroke-width": 1.2, fill: "none", "marker-end": "url(#mA)" }, $("flowA")));
+}
+
+// ============================================================== motion helpers
+const centerOf = i => { const T = TEAMS[i], gp = TEAMS[GBEST].pos; const d = ramp(curT0, A.drift, A.drift + 1.2); return [lerp(T.pos[0], i === GBEST ? T.pos[0] : lerp(T.pos[0], gp[0], 0.18), eio(d)), lerp(T.pos[1], i === GBEST ? T.pos[1] : lerp(T.pos[1], gp[1], 0.18), eio(d))]; };
+let curT0 = 0;
+function bigLayout(t) {
+  // tiles in the big card: five, then the QA Specialist slides in before the integrator
+  const add = eio(ramp(t, A.s[0] + 1.3, A.s[0] + 1.9));
+  const order5 = ["T", "A", "R", "At", "I"], order6 = ["T", "A", "R", "At", "Q", "I"];
+  const pos = {};
+  const xs = n => { const span = (n - 1) * BIG.sp; return [...Array(n)].map((_, k) => BIG.x - span / 2 + k * BIG.sp); };
+  const x5 = xs(5), x6 = xs(6);
+  order5.forEach((r, k) => { pos[r] = lerp(x5[k], x6[order6.indexOf(r)], add); });
+  pos.Q = x6[4];
+  return { pos, add, order6 };
+}
+
+// ============================================================== seek
+function seek(t) {
+  t = ((t % T_END) + T_END) % T_END; curT0 = t;
+  const gF = 1 - ramp(t, FADE0, T_END - 0.05);
+  const zoom = eio(ramp(t, A.zoom, A.zoom + 1.3));
+  const res = eio(ramp(t, A.res, A.res + 1.0));
+
+  // ---- task
+  const tk = ramp(t, A.task, A.task + 0.4) * (1 - ramp(t, A.spawn + 1.4, A.spawn + 1.9));
+  $("task").style.opacity = tk * gF;
+
+  // ---- act 1: the team cards
+  cards.forEach((c, i) => {
+    const sp = ramp(t, A.spawn + i * 0.25 + 0.35, A.spawn + i * 0.25 + 0.75);
+    const [x, y] = centerOf(i);
+    const sk = eio(ramp(t, A.spawn + i * 0.25, A.spawn + i * 0.25 + 0.45));
+    c.spark.setAttribute("cx", lerp(368, x, sk)); c.spark.setAttribute("cy", lerp(214, y, sk) - Math.sin(sk * Math.PI) * 30);
+    c.spark.style.opacity = t >= A.spawn + i * 0.25 && t < A.spawn + i * 0.25 + 0.5 ? 1 : 0;
+    // the focal card hands over to the big card when the camera moves in
+    let gx = x, gy = y, sc = sp > 0 ? eback(sp) : 0, op = 1;
+    if (i === FOCAL) { gx = lerp(x, BIG.x, zoom); gy = lerp(y, BIG.y, zoom); sc *= lerp(1, BIG.w / c.w, zoom); op = 1 - ramp(t, A.zoom + 0.8, A.zoom + 1.2); }
+    else op = 1 - ramp(t, A.zoom, A.zoom + 0.6);
+    c.g.setAttribute("transform", `translate(${gx},${gy}) scale(${sc})`);
+    c.g.style.opacity = op * gF;
+    // the team runs its workflow, tile by tile
+    const runU = t - (A.run + i * 0.15);
+    c.tiles.forEach((tl, k) => { const lit = bump(runU, k * 0.18, k * 0.18 + 0.08, k * 0.18 + 0.25, k * 0.18 + 0.55); tl.tg.setAttribute("transform", `translate(${tl.x},${-2.5 * lit}) scale(${1 + 0.18 * lit})`); });
+    c.flash.setAttribute("opacity", 0.12 * bump(runU, 0, 0.1, 0.9, 1.3));
+    // the swarm's best
+    const isG = i === GBEST && t >= A.share;
+    c.ring.style.opacity = isG ? ramp(t, A.share, A.share + 0.3) : 0; c.gt.style.opacity = c.ring.style.opacity;
+    c.halo.style.opacity = isG ? 1 : 0.6;
+    const fl = 0.55 + 0.45 * Math.abs(Math.sin(t * 38 + i)); c.bz.w1.setAttribute("ry", 2.8 * fl); c.bz.w2.setAttribute("ry", 2.6 * fl);
+    // labels
+    c.tau.style.left = x + "px"; c.tau.style.top = (y + CARD_H / 2 + 7) + "px";
+    c.tau.style.opacity = ramp(t, A.spawn + i * 0.25 + 0.6, A.spawn + i * 0.25 + 0.9) * (1 - ramp(t, A.flaw - 0.35, A.flaw - 0.05)) * gF;
+    const fu = t - (A.flaw + i * 0.14);
+    c.flaw.style.left = x + "px"; c.flaw.style.top = (y + CARD_H / 2 + 6) + "px";
+    c.flaw.style.opacity = ramp(fu, 0, 0.2) * (1 - ramp(t, A.share + 0.3, A.share + 0.7)) * gF;
+    // sharing: links from the swarm's best, carrying what works; own-best ghosts
+    const G = centerOf(GBEST);
+    const la = i === GBEST ? 0 : bump(t, A.share + 0.3, A.share + 0.6, A.drift + 0.6, A.drift + 1.0);
+    c.link.setAttribute("x1", G[0]); c.link.setAttribute("y1", G[1]); c.link.setAttribute("x2", x); c.link.setAttribute("y2", y);
+    c.link.style.opacity = 0.6 * la * gF;
+    c.pk.forEach((p, j) => { const ph = (t * 1.3 + j * 0.5) % 1; p.setAttribute("cx", lerp(G[0], x, ph)); p.setAttribute("cy", lerp(G[1], y, ph)); p.style.opacity = la * gF; });
+    c.ghost.setAttribute("x", x - c.w / 2 - 14); c.ghost.setAttribute("y", y - CARD_H / 2 + 12);
+    c.ghost.style.opacity = 0.7 * bump(t, A.share + 0.7, A.share + 1.0, A.drift + 0.4, A.drift + 0.8) * gF;
+  });
+  failEls.forEach((f, j) => { const p = ramp(t, A.share + 0.9 + j * 0.15, A.share + 1.15 + j * 0.15); f.style.opacity = p * (1 - ramp(t, A.zoom, A.zoom + 0.5)) * gF; f.setAttribute("transform", `translate(${FAILS[j][0]},${FAILS[j][1]}) scale(${p > 0 ? eback(p) : 0})`); });
+  ripples.forEach((r, j) => { const u = t - A.share - j * 0.22; if (u < 0 || u > 1.2) { r.style.opacity = 0; return; } const G = centerOf(GBEST); r.setAttribute("cx", G[0]); r.setAttribute("cy", G[1]); r.setAttribute("r", 40 + u * 120); r.style.opacity = (1 - u / 1.2) * 0.7 * gF; });
+
+  // ---- act 2: the close-up
+  const inA2 = t >= A.zoom && t < A.res + 0.6;
+  const a2 = ramp(t, A.zoom + 0.6, A.zoom + 1.3) * (1 - ramp(t, A.res, A.res + 0.5)) * gF;
+  bigG.style.opacity = ramp(t, A.zoom + 0.9, A.zoom + 1.25) * (1 - ramp(t, A.res, A.res + 0.4)) * gF;
+  const L = bigLayout(t);
+  L.order6.forEach(r => {
+    const x = L.pos[r], vis = r === "Q" ? L.add : 1, s = r === "Q" ? (L.add > 0 ? eback(clamp(L.add)) : 0) : 1;
+    bigTiles[r].setAttribute("transform", `translate(${x},${BIG.y + BIG.ty}) scale(${s})`);
+    bigNames[r].style.left = x + "px"; bigNames[r].style.top = (BIG.y + BIG.ty + 21) + "px";
+    bigNames[r].style.opacity = vis * bigG.style.opacity;
+  });
+  const ord = L.add > 0.5 ? L.order6 : ["T", "A", "R", "At", "I"];
+  bigArrows.forEach((a, k) => {
+    if (k >= ord.length - 1) { a.style.opacity = 0; return; }
+    const x1 = L.pos[ord[k]] + BIG.tile / 2 + 3, x2 = L.pos[ord[k + 1]] - BIG.tile / 2 - 3;
+    setArrow(a, x1, BIG.y + BIG.ty, x2); a.style.opacity = 1;
+  });
+  const ax = L.pos.A, qx = L.pos.Q;
+  loops.forEach((lp, j) => {
+    const at = j === 0 ? A.s[0] + 2.0 : A.s[1] + 1.4, p = ramp(t, at, at + 0.35);
+    lp.setAttribute("transform", `translate(${ax + (j ? 11 : -11)},${BIG.y + BIG.ty + 2}) scale(${p > 0 ? eback(p) * 0.82 : 0})`);
+  });
+  polEl.style.left = qx + "px"; polEl.style.top = (BIG.y + BIG.ty + 49) + "px";
+  const pp = ramp(t, A.s[2] + 1.4, A.s[2] + 1.75);
+  polEl.style.opacity = pp * bigG.style.opacity; polEl.style.transform = `translateX(-50%) scale(${pp > 0 ? eback(pp) : 0.6})`;
+
+  // side cards and the forces
+  for (const id of ["pstar", "gbest", "fmem"]) $(id).style.opacity = a2;
+  $("mini").style.opacity = ramp(t, A.zoom + 0.8, A.zoom + 1.3) * gF;
+  prow0.style.opacity = 1 - ramp(t, A.s[0] + 2.6, A.s[0] + 3.0); prow1.style.opacity = ramp(t, A.s[0] + 2.6, A.s[0] + 3.0);
+  let stepI = -1; STEPS.forEach((s, k) => { if (t >= A.s[k]) stepI = k; }); if (t >= A.hold) stepI = -2;
+  for (const k in forces) {
+    const lead = stepI >= 0 && STEPS[stepI].f === k;
+    const base = ramp(t, A.zoom + 1.0, A.zoom + 1.4) * 0.35;
+    const on = stepI >= 0 ? (lead ? 1 : 0.22) : (stepI === -2 ? 0.55 : base);
+    forces[k].style.opacity = on * a2 / Math.max(0.001, a2) * a2;
+    forces[k].setAttribute("stroke-width", lead ? 2.4 : 1.4);
+  }
+  // what the leading signal carries into the team
+  for (const k of ["G", "P"]) {
+    const sI = STEPS.findIndex(s => s.f === k), s0 = A.s[sI] + 0.5, p = ramp(t, s0, s0 + 0.7);
+    const path = forces[k], Lp = path.getTotalLength(), pt = path.getPointAtLength(Lp * (1 - eio(p)));
+    packets[k].setAttribute("cx", pt.x); packets[k].setAttribute("cy", pt.y); packets[k].style.opacity = p > 0 && p < 1 ? a2 : 0;
+  }
+  $("gq").style.color = stepI === 0 ? "var(--ink)" : ""; $("gbest").style.boxShadow = stepI === 0 ? "0 0 0 1.6px var(--G), 0 8px 22px var(--drop)" : "";
+  $("pstar").style.boxShadow = stepI === 1 ? "0 0 0 1.6px var(--P), 0 8px 22px var(--drop)" : "";
+  $("fmem").style.boxShadow = stepI === 2 ? "0 0 0 1.6px var(--F), 0 8px 22px var(--drop)" : "";
+  // the step pill, the operator at the change, the paper's annotation
+  if (stepI >= 0) { $("pill").innerHTML = STEPS[stepI].pill; $("note").innerHTML = `<b>it. ${STEPS[stepI].it}</b>${STEPS[stepI].note}`; }
+  const sOn = stepI >= 0 ? ramp(t, A.s[stepI], A.s[stepI] + 0.3) * (1 - ramp(t, (stepI < 2 ? A.s[stepI + 1] : A.hold) - 0.3, stepI < 2 ? A.s[stepI + 1] : A.hold)) : 0;
+  $("pill").style.top = "164px"; $("pill").style.opacity = sOn * gF;
+  const nOn = stepI >= 0 ? ramp(t, A.s[stepI] + 1.9, A.s[stepI] + 2.2) * (1 - ramp(t, (stepI < 2 ? A.s[stepI + 1] : A.hold) - 0.3, stepI < 2 ? A.s[stepI + 1] : A.hold)) : 0;
+  $("note").style.top = (BIG.y + BIG.h / 2 + 10) + "px"; $("note").style.opacity = nOn * gF;
+  opEls.forEach((o, k) => {
+    const x = k === 0 ? qx : k === 1 ? ax : qx, y = BIG.y - BIG.h / 2 - 6;
+    const p = bump(t, A.s[k] + 1.2, A.s[k] + 1.4, A.s[k] + 3.2, A.s[k] + 3.6);
+    o.style.left = x + "px"; o.style.top = (k === 1 ? y - 22 : y) + "px"; o.style.opacity = p * gF;
+    o.style.transform = `translate(-50%, -100%) scale(${p > 0 ? 0.85 + 0.15 * eback(ramp(t, A.s[k] + 1.2, A.s[k] + 1.45)) : 0.85})`;
+  });
+  // legend lights the force and the operator in play
+  {
+    const lp = ramp(t, A.share, A.share + 0.5) * (1 - ramp(t, A.res, A.res + 0.5)) * gF;
+    $("legend").style.opacity = lp;
+    [...$("forcesL").children].forEach(sp => { const on = stepI >= 0 && STEPS[stepI].f === sp.dataset.f; sp.style.background = on ? `color-mix(in srgb, ${FCOL[sp.dataset.f]} 16%, transparent)` : ""; sp.style.color = on ? "var(--ink)" : ""; });
+    [...$("ops").children].forEach(sp => { const on = stepI >= 0 && STEPS[stepI].op === sp.dataset.op && t >= A.s[stepI] + 1.2; sp.style.background = on ? `color-mix(in srgb, var(--honey) 30%, var(--track))` : ""; sp.style.color = on ? "var(--ink)" : ""; });
+  }
+  // the curve: Fig. 2, one step per iteration shown
+  {
+    let vis = -1;
+    if (t >= A.zoom + 1.0) vis = 0;
+    STEPS.forEach((s, k) => { if (t >= A.s[k] + 2.0) vis = s.it; });
+    if (t >= A.hold) vis = 10;
+    const pts = [], ap = [];
+    if (vis >= 0) for (let k = 0; k <= vis; k++) { if (k) { pts.push([mx(k), my(CURVE[k - 1])]); ap.push([mx(k), my(ADAS[k - 1])]); } pts.push([mx(k), my(CURVE[k])]); ap.push([mx(k), my(ADAS[k])]); }
+    curL.setAttribute("points", pts.map(p => p.join(",")).join(" ")); adasL.setAttribute("points", ap.map(p => p.join(",")).join(" "));
+    if (vis >= 0) { curD.setAttribute("cx", mx(vis)); curD.setAttribute("cy", my(CURVE[vis])); curT.setAttribute("text-anchor", vis < 2 ? "start" : "end"); curT.setAttribute("x", vis < 2 ? mx(vis) + 5 : mx(vis) - 4); curT.setAttribute("y", my(CURVE[vis]) - 6); curT.textContent = CURVE[vis] + "%"; }
+    curD.style.opacity = vis >= 0 ? 1 : 0; curT.style.opacity = vis >= 0 ? 1 : 0;
+    $("itl").innerHTML = vis >= 0 ? `it. ${vis}<small> / 10</small>` : "";
+  }
+
+  // ---- act 3: the best team
+  flowEls.forEach((e, k) => { const p = ramp(t, A.res + 0.5 + k * 0.14, A.res + 0.85 + k * 0.14); e.style.opacity = p * gF; e.style.transform = `translateY(${(1 - eout(p)) * 8}px)`; });
+  flowArrows.forEach((a, k) => a.style.opacity = ramp(t, A.res + 0.75 + k * 0.14, A.res + 0.95 + k * 0.14) * gF);
+  $("res").style.opacity = ramp(t, A.res + 1.3, A.res + 1.7) * gF; $("res").style.transform = `translateY(${(1 - eout(ramp(t, A.res + 1.3, A.res + 1.7))) * 10}px)`;
+  const bp = eout(ramp(t, A.res + 1.7, A.res + 2.7)); $("b1").style.width = 32.2 / 40 * 100 * bp + "%"; $("b2").style.width = 8.9 / 40 * 100 * bp + "%";
+  // the curve card stays as the result's companion
+  $("mini").style.left = lerp(556, 556, res) + "px"; $("mini").style.top = lerp(302, 16, res) + "px";
+  $("mini").style.opacity = parseFloat($("mini").style.opacity) * (t < A.res ? 1 : 1) * gF;
+  if (t >= A.res) $("mini").style.opacity = gF;
+}
+
+window.ready = (async () => { await document.fonts.ready; seek(0); return { T: T_END }; })();
+window.seek = seek;
+const qs = new URLSearchParams(location.search);
+if (qs.has("play")) window.ready.then(() => { const t0 = performance.now(); const f = () => { seek((performance.now() - t0) / 1000); requestAnimationFrame(f); }; f(); });
+if (qs.has("t")) window.ready.then(() => seek(parseFloat(qs.get("t"))));
+</script>
+</body>
+</html>

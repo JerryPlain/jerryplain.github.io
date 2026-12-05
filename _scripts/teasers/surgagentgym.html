@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SurgKnowBench + SurgAgentGym</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Source+Code+Pro:wght@400..700&display=block" rel="stylesheet">
+<style>
+/* The homepage's own tokens (assets/css/custom.css), day and night */
+:root {
+  --paper: #f4f7fa; --card: #ffffff; --tile: #f7f9fc; --ink: #1a2332; --text: #4a5568; --muted: #6b7a8d; --faint: #9aa5b4;
+  --rule: rgba(44, 70, 108, 0.1); --ring: rgba(44, 70, 108, 0.08); --drop: rgba(44, 70, 108, 0.09); --track: rgba(44, 70, 108, 0.08);
+  --P: #366ca4;               /* perceive, the agent's calls: the homepage blue */
+  --R: #a8741a; --Rt: #8a5f12; --Rbg: #fbf2df;   /* retrieve and the gym: the paper figure's ochre */
+  --SP: #2e8b6e; --TE: #6656b4; --WF: #c4553a;   /* the paper's three task families */
+  --ok: #1f8a5f; --no: #c2414b; --onink: #ffffff;
+  --wash: rgba(178, 213, 246, 0.55); --halo: rgba(178, 213, 246, 0.75);
+  --k: #7b8796; --s: #2f6b4f; --v: #9a5b16;
+  --serif: "Source Serif 4", Georgia, serif; --code: "Source Code Pro", ui-monospace, monospace;
+}
+:root[data-theme="dark"] {
+  --paper: #10161e; --card: #18202a; --tile: rgba(255, 255, 255, 0.035); --ink: #e8ecf1; --text: #a9b3c0; --muted: #808b99; --faint: #5d6774;
+  --rule: rgba(255, 255, 255, 0.08); --ring: rgba(255, 255, 255, 0.08); --drop: rgba(0, 0, 0, 0.35); --track: rgba(255, 255, 255, 0.08);
+  --P: #a2ccf4; --R: #e2b45f; --Rt: #e2b45f; --Rbg: rgba(226, 180, 95, 0.13);
+  --SP: #6cc8a6; --TE: #aa9cf0; --WF: #f0937a; --ok: #86cfa7; --no: #ee8a8f; --onink: #10161e;
+  --wash: rgba(62, 120, 192, 0.2); --halo: rgba(62, 120, 192, 0.55);
+  --k: #8a96a6; --s: #9fd6b5; --v: #f0c27a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 736px; height: 460px; overflow: hidden; background: var(--paper); }
+#stage { position: relative; width: 736px; height: 460px; overflow: hidden; font-family: var(--serif); color: var(--ink); -webkit-font-smoothing: antialiased; background: var(--paper); font-variant-numeric: lining-nums; }
+#bg { position: absolute; inset: 0; background: radial-gradient(85% 75% at 96% -12%, var(--wash), transparent 72%); }
+.glass { position: absolute; border-radius: 14px; background: var(--card); box-shadow: 0 0 0 1px var(--ring), 0 8px 26px var(--drop); }
+.eyebrow { font: 600 11px/1 var(--serif); color: var(--muted); }
+
+/* ================= Acts 1 and 3: the benchmark mosaic ================= */
+.tile { position: absolute; width: 160px; height: 90px; border-radius: 10px; overflow: hidden; background: #0b0f14; box-shadow: 0 0 0 1px var(--ring), 0 6px 18px var(--drop); }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tile .wash { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0) 32%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.55)); }
+.tile .tag { position: absolute; left: 6px; top: 6px; display: flex; align-items: center; gap: 4px; padding: 3px 7px 3px 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.93); font: 600 8.6px/1 var(--serif); color: #1a2332; white-space: nowrap; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); }
+.tile .tag i { width: 5px; height: 5px; border-radius: 50%; background: var(--c); }
+.tile .tag span { font-weight: 400; color: #6b7a8d; }
+.tile .chip { position: absolute; left: 6px; bottom: 6px; padding: 3px 7px; border-radius: 5px; background: var(--c); font: 600 8.6px/1 var(--serif); color: #fff; white-space: nowrap; }
+.tile .strip { position: absolute; left: 6px; right: 6px; bottom: 6px; }
+.tile .strip .lab { display: inline-block; margin-bottom: 3px; padding: 2px 6px; border-radius: 4px; background: var(--c); font: 600 8.6px/1.15 var(--serif); color: #fff; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.tile .strip .segs { display: flex; gap: 2px; }
+.tile .strip .segs b { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.45); }
+.tile .strip .segs b.on { background: #fff; }
+.tile .pips { position: absolute; left: 6px; bottom: 6px; display: flex; gap: 7px; padding: 3px 7px; border-radius: 5px; background: var(--c); font: 600 8.6px/1 var(--serif); color: #fff; }
+.tile .pips span { display: flex; align-items: center; gap: 2px; }
+.tile .pips i { width: 5px; height: 5px; border-radius: 50%; border: 1px solid #fff; }
+.tile .pips i.f { background: #fff; }
+.tile svg.ov { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tile .traj { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; align-items: center; gap: 2.5px; }
+.tile .traj .tk { width: 12px; height: 12px; border-radius: 3px; display: grid; place-items: center; font: 600 7.5px/1 var(--code); color: #fff; }
+.tile .traj .tk.P { background: #366ca4; } .tile .traj .tk.R { background: #a8741a; }
+.tile .traj .tk.x { background: rgba(255, 255, 255, 0.85); color: #6b7a8d; }
+.tile .traj .tk.S { background: #1a2332; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.75); }
+.tile .mdl { position: absolute; right: 6px; top: 6px; padding: 3px 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.93); font: 600 8.4px/1 var(--serif); color: #1a2332; white-space: nowrap; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); }
+
+.hud { position: absolute; left: 36px; right: 36px; top: 316px; height: 128px; }
+.hud .ttl { position: absolute; left: 0; top: 2px; width: 236px; }
+.hud .ttl b { display: block; font: 700 21px/1 var(--serif); letter-spacing: -0.005em; }
+.hud .ttl span { display: block; margin-top: 6px; font: italic 400 12px/1.3 var(--serif); color: var(--text); }
+.hud .ttl .lg { margin-top: 9px; display: flex; gap: 10px; font: 400 11px/1 var(--serif); color: var(--muted); font-style: normal; }
+.hud .ttl .lg i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: 0; }
+.hud .ttl .lg i.tk { width: 12px; height: 12px; border-radius: 3px; font: 600 7.5px/12px var(--code); font-style: normal; color: var(--onink); text-align: center; vertical-align: -2px; }
+.hud .stats { position: absolute; left: 256px; right: 0; top: 2px; }
+.hud .hard { position: absolute; left: 256px; right: 0; top: 70px; display: flex; align-items: baseline; gap: 10px; padding: 9px 12px; border-radius: 10px; background: var(--card); box-shadow: 0 0 0 1px var(--ring), 0 6px 16px var(--drop); }
+.hud .hard b { font: 600 24px/1 var(--serif); color: var(--no); font-variant-numeric: tabular-nums lining-nums; }
+.hud .hard span { font: 400 12px/1.3 var(--serif); color: var(--text); }
+.stats { display: flex; }
+.stat { flex: 1; padding: 2px 0 0 12px; border-left: 1px solid var(--rule); }
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat b { display: block; font: 600 25px/1 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums lining-nums; letter-spacing: -0.01em; }
+.stat span { display: block; margin-top: 6px; font: 400 11.5px/1.25 var(--serif); color: var(--muted); }
+.stat .lg { font-size: 10px; display: flex; flex-wrap: wrap; gap: 2px 7px; }
+.stat .lg i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 3px; vertical-align: 1px; }
+.stat .lg em { font-style: normal; }
+.stat.hard b { color: var(--no); }
+.stat .tks { display: flex; gap: 6px; margin-top: 4px; font: 400 10px/1 var(--serif); color: var(--muted); flex-wrap: wrap; }
+.stat .tks i { display: inline-grid; place-items: center; width: 12px; height: 12px; border-radius: 3px; margin-right: 3px; font: 600 7.5px/1 var(--code); font-style: normal; color: var(--onink); vertical-align: -2px; }
+
+/* ================= Act 2: one SurgAgentGym episode ================= */
+#scene { position: absolute; overflow: hidden; background: #0b0f14; border-radius: 12px; box-shadow: 0 0 0 1px var(--ring), 0 8px 26px var(--drop); }
+#lens { position: absolute; inset: 0; transform-origin: 62% 52%; }
+#scene .fr { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#sam { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#beam { position: absolute; top: 0; bottom: 0; left: 0; width: 70px; margin-left: -35px; background: linear-gradient(90deg, rgba(178, 213, 246, 0), rgba(178, 213, 246, 0.28) 50%, rgba(178, 213, 246, 0)); }
+#beamline { position: absolute; top: 0; bottom: 0; width: 1px; margin-left: -0.5px; background: rgba(255, 255, 255, 0.85); }
+#dim { position: absolute; inset: 0; background: rgba(11, 15, 20, 0.58); }
+#tc { position: absolute; left: 12px; bottom: 10px; font: 600 10px/1 var(--serif); color: rgba(255, 255, 255, 0.86); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+#tc b { color: #fff; }
+#answer { position: absolute; left: 50%; top: 50%; width: 240px; margin-left: -120px; margin-top: -72px; padding: 12px 14px 11px; border-radius: 12px; background: var(--card); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.32); }
+#answer .hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
+#answer .hd span { font: 600 11px/1 var(--serif); color: var(--muted); }
+#answer .hd em { font: 600 10px/1 var(--serif); font-style: normal; color: var(--onink); background: var(--ok); padding: 3px 8px; border-radius: 99px; }
+#answer .row { display: grid; grid-template-columns: 17px 1fr 30px 14px; align-items: center; gap: 6px; height: 22px; border-top: 1px solid var(--rule); }
+#answer .row b { font: 600 10.5px/1 var(--code); color: var(--ink); }
+#answer .row span { font: 400 11.5px/1 var(--serif); color: var(--text); white-space: nowrap; }
+#answer .pips { display: flex; gap: 3px; justify-content: flex-end; }
+#answer .pips i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ink); }
+#answer .pips i.f { background: var(--ink); }
+#answer .ck { font: 700 11px/1 var(--serif); color: var(--ok); text-align: right; }
+#answer .ft { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--rule); font: 400 10.5px/1.3 var(--serif); color: var(--muted); display: flex; justify-content: space-between; }
+#answer .ft b { font: 600 10.5px/1.3 var(--code); color: var(--no); }
+
+#lanes { left: 16px; top: 220px; width: 344px; height: 34px; }
+#clock { position: absolute; left: 12px; top: 0; height: 34px; display: flex; flex-direction: column; justify-content: center; }
+#clock b { font: 600 12.5px/1 var(--code); color: var(--ink); font-variant-numeric: tabular-nums; }
+#clock span { margin-top: 2px; font: 400 9.5px/1 var(--serif); color: var(--muted); }
+#track { position: absolute; left: 86px; right: 12px; top: 7px; height: 20px; }
+#track .lane { position: absolute; left: 0; right: 0; height: 4px; border-radius: 2px; background: var(--track); }
+#track .bar { position: absolute; height: 4px; border-radius: 2px; }
+#play { position: absolute; top: -3px; bottom: -3px; width: 1.5px; margin-left: -0.75px; background: var(--ink); }
+#play::before { content: ""; position: absolute; top: -3px; left: -2.25px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+
+#console { left: 16px; top: 262px; width: 344px; height: 182px; overflow: hidden; }
+#console .hd { position: absolute; left: 0; right: 0; top: 0; height: 27px; padding: 0 12px; display: flex; align-items: center; gap: 7px; border-bottom: 1px solid var(--rule); }
+#console .hd b { font: 700 13px/1 var(--serif); }
+#console .hd code { font: 500 9.5px/1 var(--code); color: var(--muted); padding: 3px 6px; border-radius: 4px; background: var(--track); }
+#console .hd .st { margin-left: auto; font: 400 10.5px/1 var(--serif); color: var(--muted); }
+#console .hd .st b { font: 600 10.5px/1 var(--serif); }
+#vp { position: absolute; left: 0; right: 0; top: 27px; bottom: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14px, #000 calc(100% - 6px), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 14px, #000 calc(100% - 6px), transparent 100%); }
+#log { position: absolute; left: 0; right: 0; top: 0; padding: 9px 12px 8px; }
+.blk { margin-bottom: 9px; }
+.bh { display: flex; align-items: center; gap: 6px; height: 15px; margin-bottom: 3px; }
+.bh .n { width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; font: 600 8px/1 var(--code); color: var(--onink); background: var(--c); }
+.bh .t { font: 600 10px/1 var(--code); color: var(--c); }
+.bh .ti { margin-left: auto; font: 400 9px/1 var(--code); color: var(--faint); }
+.th { font: italic 400 11.5px/15px var(--serif); color: var(--text); }
+.call { margin-top: 3px; padding-left: 13px; text-indent: -13px; font: 400 9.8px/14px var(--code); color: var(--ink); }
+.ar { color: var(--faint); }
+.call .fn { font-weight: 600; color: var(--c); }
+.call .k { color: var(--k); } .call .s { color: var(--s); } .call .v { color: var(--v); }
+.ob { margin-top: 3px; padding-left: 13px; text-indent: -13px; font: 400 11.5px/15px var(--serif); color: var(--ink); }
+.ob .src { font: 600 9px/1 var(--code); color: var(--Rt); }
+.ob .rel { font: 400 9px/1 var(--code); color: var(--muted); }
+.ob .off { font: 600 8px/1 var(--code); color: var(--Rt); background: var(--Rbg); padding: 1px 4px; border-radius: 3px; }
+.task .q { font: italic 400 11.5px/15px var(--serif); color: var(--ink); }
+.tbl { margin-top: 4px; margin-left: 13px; font: 400 10px/14px var(--code); color: var(--ink); }
+.tbl div { display: grid; grid-template-columns: 84px 22px 22px 22px 1fr; }
+.tbl .h { color: var(--faint); }
+.tbl .y { color: var(--ok); font-weight: 600; } .tbl .x { color: var(--no); font-weight: 600; }
+.hid { visibility: hidden; }
+.caret { position: relative; }
+.caret::after { content: ""; position: absolute; left: 0.5px; top: -9px; width: 5px; height: 11px; background: var(--c, var(--ink)); opacity: 0.7; }
+
+#gym { left: 470px; top: 16px; width: 250px; height: 428px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--R) 35%, transparent), 0 8px 26px var(--drop); }
+#gym .gtag { position: absolute; left: 12px; top: 11px; padding: 4px 9px; border-radius: 6px; border: 1.2px solid var(--R); background: var(--Rbg); color: var(--Rt); font: 700 12px/1 var(--serif); }
+#gym .tag2 { position: absolute; right: 14px; top: 15px; font: 600 11px/1 var(--serif); color: var(--muted); }
+.tool { position: absolute; left: 12px; right: 12px; border-radius: 10px; background: var(--tile); border: 1px solid var(--ring); display: flex; align-items: center; gap: 9px; padding: 0 10px; overflow: hidden; }
+.tool .ic { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 13%, transparent); color: var(--c); }
+.tool .ic svg { width: 16px; height: 16px; }
+.tool .nm { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tool .nm b { font: 700 13px/1 var(--serif); color: var(--ink); }
+.tool .nm code { font: 600 12px/1 var(--code); color: var(--c); }
+.tool .nm span { font: 400 10px/1.1 var(--serif); color: var(--muted); white-space: nowrap; }
+.tool .rt { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.tool .bud { display: flex; gap: 3px; }
+.tool .bud i { width: 6px; height: 6px; border-radius: 50%; border: 1.3px solid color-mix(in srgb, var(--c) 55%, transparent); }
+.tool .bud i.u { background: var(--c); border-color: var(--c); }
+.tool .rel { font: 600 9px/1 var(--code); color: var(--Rt); padding: 2px 4px; border-radius: 4px; background: var(--Rbg); }
+.tool .sh { position: absolute; top: 0; bottom: 0; width: 70px; margin-left: -35px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--c) 14%, transparent), transparent); }
+#gym .grp { position: absolute; left: 14px; right: 14px; display: flex; align-items: baseline; gap: 6px; }
+#gym .grp code { font: 600 12px/1 var(--code); color: var(--c); }
+#gym .grp span { font: 400 10px/1 var(--serif); color: var(--muted); }
+#gym .grp .ln { flex: 1; height: 1px; background: var(--rule); align-self: center; }
+.tool.sub { background: var(--ink); border-color: var(--ink); }
+.tool.sub .ic { background: color-mix(in srgb, var(--onink) 14%, transparent); color: var(--onink); }
+.tool.sub .nm code { color: var(--onink); }
+.tool.sub .nm span { color: var(--onink); opacity: 0.65; }
+.tool.sub .ans { font: 600 10px/1 var(--code); color: var(--onink); white-space: nowrap; }
+#gym .foot { position: absolute; left: 14px; right: 14px; bottom: 12px; font: 400 9.5px/1 var(--serif); color: var(--muted); display: flex; gap: 10px; align-items: center; white-space: nowrap; }
+#gym .foot i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--c); margin-right: 1px; vertical-align: 1px; }
+
+#wires { position: absolute; left: 0; top: 0; width: 736px; height: 460px; pointer-events: none; overflow: visible; }
+#hub { position: absolute; left: 393px; top: 215px; width: 42px; height: 42px; color: var(--ink); }
+#hub .halo { position: absolute; inset: -16px; border-radius: 50%; background: radial-gradient(closest-side, var(--halo), transparent); }
+#hub .core { position: absolute; inset: 0; border-radius: 50%; background: var(--card); box-shadow: 0 0 0 1px var(--ring), 0 4px 14px var(--drop); display: grid; place-items: center; }
+#hub .core svg { width: 16px; height: 16px; }
+#hub svg.ring { position: absolute; inset: -4px; width: 50px; height: 50px; overflow: visible; }
+
+/* evidence that SurgWiki returns, pinned to the frame */
+.evd { position: absolute; width: 206px; padding: 8px 10px 9px; border-radius: 10px; background: var(--card); box-shadow: 0 0 0 1px var(--ring), 0 10px 24px rgba(0, 0, 0, 0.28); transform-origin: 0 100%; }
+.evd .h { display: flex; align-items: center; gap: 7px; }
+.evd .ic, .chip .ic { flex: 0 0 auto; display: grid; place-items: center; background: color-mix(in srgb, var(--R) 15%, transparent); color: var(--Rt); }
+.evd .ic { width: 20px; height: 20px; border-radius: 6px; }
+.evd .ic svg { width: 12px; height: 12px; }
+.evd .h b { font: 600 11px/1 var(--serif); color: var(--ink); white-space: nowrap; }
+.evd .h .rel { margin-left: auto; padding: 2px 6px; border-radius: 99px; background: var(--Rbg); font: 600 8.6px/1.2 var(--code); color: var(--Rt); white-space: nowrap; }
+.evd .h .rel.off { background: transparent; border: 1px dashed color-mix(in srgb, var(--R) 55%, transparent); color: var(--muted); padding: 1px 5px; }
+.evd .q { margin-top: 6px; font: italic 400 10.2px/1.32 var(--serif); color: var(--ink); }
+.evd .m { margin-top: 4px; font: 500 8.4px/1 var(--code); color: var(--muted); }
+.chip { position: absolute; height: 21px; padding: 0 9px 0 4px; border-radius: 99px; display: flex; align-items: center; gap: 5px; background: var(--card); box-shadow: 0 0 0 1px var(--ring), 0 4px 10px rgba(0, 0, 0, 0.25); font: 600 9.8px/1 var(--serif); color: var(--ink); white-space: nowrap; transform-origin: 0 50%; }
+.chip .ic { width: 14px; height: 14px; border-radius: 4px; }
+.chip .ic svg { width: 9px; height: 9px; }
+.chip.off { color: var(--muted); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); border: 1px dashed color-mix(in srgb, var(--R) 55%, transparent); }
+
+/* the story, told underneath */
+#cap { display: none; }
+#cap .c { position: absolute; left: 0; top: 0; }
+#cap .k { font: 600 13px/1 var(--serif); color: var(--Rt); }
+#cap .v { margin-top: 5px; font: 600 18px/1.25 var(--serif); color: var(--ink); white-space: nowrap; letter-spacing: -0.003em; }
+#cap .v i { font-weight: 400; color: var(--text); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="bench"></div>
+  <div id="hud1" class="hud">
+    <div class="ttl"><b>SurgKnowBench</b><span>What do multimodal LLMs know about surgery?</span>
+      <div class="lg"><em><i style="background:var(--SP)"></i>spatial</em><em><i style="background:var(--TE)"></i>temporal</em><em><i style="background:var(--WF)"></i>workflow</em></div></div>
+    <div class="stats">
+      <div class="stat"><b data-n="11">0</b><span>datasets</span></div>
+      <div class="stat"><b data-n="7">0</b><span>tasks</span></div>
+      <div class="stat"><b data-n="376602">0</b><span>samples</span></div>
+      <div class="stat"><b data-n="17">0</b><span>MLLMs</span></div>
+    </div>
+    <div class="hard"><b data-n="952">0</b><span>hard episodes that every model fails, answering directly</span></div>
+  </div>
+  <div id="hud3" class="hud">
+    <div class="ttl"><b>SurgAgentGym</b><span>Every step of every agent, logged.</span>
+      <div class="lg"><em><i class="tk" style="background:var(--P)">P</i>perceive</em><em><i class="tk" style="background:var(--R)">R</i>retrieve</em><em><i class="tk" style="background:var(--ink)">S</i>submit</em></div></div>
+    <div class="stats">
+      <div class="stat"><b data-n="16">0</b><span>agents</span></div>
+      <div class="stat"><b data-n="952">0</b><span>episodes</span></div>
+      <div class="stat"><b data-n="22848">0</b><span>trajectories</span></div>
+      <div class="stat"><b data-n="45732">0</b><span>tool calls</span></div>
+    </div>
+  </div>
+
+  <div id="gymui">
+    <div id="lanes" class="glass">
+      <div id="clock"><b id="clockt">0.0 s</b><span>agent time</span></div>
+      <div id="track"><div class="lane" style="top:0"></div><div class="lane" style="top:8px"></div><div class="lane" style="top:16px"></div><div id="bars"></div><div id="play"></div></div>
+    </div>
+    <div id="console" class="glass">
+      <div class="hd"><b>Agent</b><code>Qwen3-VL-8B</code><span class="st" id="stp">task</span></div>
+      <div id="vp"><div id="log"></div></div>
+    </div>
+    <div id="gym" class="glass">
+      <span class="gtag">SurgAgentGym</span><span class="tag2">Tools</span>
+      <div class="tool" id="t-perceive" style="--c:var(--P);top:42px;height:58px">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div class="nm"><code>perceive</code><span>SAM 2 region proposals</span></div>
+        <div class="rt"><div class="bud"><i></i><i></i></div></div><div class="sh"></div>
+      </div>
+      <div class="grp" style="--c:var(--R);top:114px"><code>retrieve</code><span>SurgWiki</span><span class="ln"></span></div>
+      <div class="tool" id="t-textbook" style="--c:var(--R);top:132px;height:42px">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></div>
+        <div class="nm"><b>Textbook</b></div><div class="rt"><div class="bud"><i></i><i></i></div></div><div class="sh"></div>
+      </div>
+      <div class="tool" id="t-guideline" style="--c:var(--R);top:180px;height:42px">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div class="nm"><b>Guideline</b></div><div class="rt"><div class="bud"><i></i><i></i></div></div><div class="sh"></div>
+      </div>
+      <div class="tool" id="t-video" style="--c:var(--R);top:228px;height:42px">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></div>
+        <div class="nm"><b>Tutorial video</b></div><div class="rt"><div class="bud"><i></i><i></i></div></div><div class="sh"></div>
+      </div>
+      <div class="tool" id="t-case" style="--c:var(--R);top:276px;height:42px">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <div class="nm"><b>Case record</b></div><div class="rt"><div class="bud"><i></i><i></i></div></div><div class="sh"></div>
+      </div>
+      <div class="tool sub" id="t-submit" style="--c:var(--onink);top:334px;height:50px">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></div>
+        <div class="nm"><code>submit</code><span>final answer</span></div>
+        <div class="rt"><span class="ans" id="ans"></span></div><div class="sh"></div>
+      </div>
+      <div class="foot"><span>Budget</span><span style="--c:var(--P)"><i></i><i></i> perceive</span><span style="--c:var(--R)"><i></i><i></i> each source</span></div>
+    </div>
+    <svg id="wires"><defs><filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g id="wbase"></g><g id="wlive"></g></svg>
+    <div id="hub"><div class="halo"></div><div class="core">
+      <svg viewBox="0 0 24 24"><path d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5-5.6.7-9.8 4.9-10.5 10.5C11.3 16.9 7.1 12.7 1.5 12 7.1 11.3 11.3 7.1 12 1.5z" fill="currentColor"/></svg>
+    </div><svg class="ring" viewBox="0 0 50 50"><circle cx="25" cy="25" r="23" fill="none" style="stroke:var(--P);stroke-opacity:0.2" stroke-width="1.5"/><circle class="arc" cx="25" cy="25" r="23" fill="none" style="stroke:var(--P)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="30 200"/></svg></div>
+  </div>
+
+  <div id="scene">
+    <div id="lens"><img class="fr" src="img/fr0.jpg" alt="">
+    <svg id="sam" viewBox="0 0 344 194" preserveAspectRatio="none"><g id="dots"></g><g id="boxes"></g></svg>
+    <div id="beam"></div><div id="beamline"></div></div>
+    <div id="tc">Cholec80 · video59 · <b>327 s</b></div>
+    <div id="dim"></div>
+    <div id="answer">
+      <div class="hd"><span>Answer · CVS</span><em>✓ exact</em></div>
+      <div class="row"><b>c1</b><span>two structures</span><div class="pips"><i class="f"></i><i></i></div><div class="ck">✓</div></div>
+      <div class="row"><b>c2</b><span>cystic plate</span><div class="pips"><i></i><i></i></div><div class="ck">✓</div></div>
+      <div class="row"><b>c3</b><span>hepatocystic triangle</span><div class="pips"><i></i><i></i></div><div class="ck">✓</div></div>
+      <div class="ft"><span>same model, no tools</span><b>2 · 2 · 2 ✗</b></div>
+    </div>
+  </div>
+  <div id="evd"></div>
+  <div id="cap"></div>
+</div>
+
+<script>
+// ============================================================== theme
+const DARK = new URLSearchParams(location.search).get("theme") === "dark";
+if (DARK) document.documentElement.dataset.theme = "dark";
+const PAL = DARK
+  ? { P: "#a2ccf4", R: "#e2b45f", ink: "#e8ecf1", base: "rgba(255,255,255,0.16)", pRGB: "162,204,244", rRGB: "226,180,95", subGlow: "0,0,0" }
+  : { P: "#366ca4", R: "#a8741a", ink: "#1a2332", base: "rgba(44,70,108,0.2)", pRGB: "54,108,164", rRGB: "168,116,26", subGlow: "26,35,50" };
+
+// ============================================================== data
+// Frames and labels: SurgKnowBench-Hard episodes as published in the
+// VITAgent trajectory explorer. The SurgAgentGym episode is the one in the
+// paper's Fig. 1: Qwen3-VL-8B, C2, Cholec80-CVS video59, 327-342 s; region
+// proposals, agent times and relevance scores are the logged values.
+const TILES = [
+  { f: "a8364cf3329bbbaa", fam: "SP", task: "tool localization", ds: "CholecT50", kind: "boxes", gt: [[0.16296, 0.02863, 0.39877, 0.43172, "grasper"]] },
+  { f: "66df15e08c2f7f0e", fam: "TE", task: "phase", ds: "Cataract-101", kind: "phase", label: "hydrodissection", n: 10, on: 2 },
+  { f: "ce07fedf3d15bb31", fam: "SP", task: "tool detection", ds: "GraSP", kind: "chip", label: "monopolar curved scissors" },
+  { f: "2df9fb2efa7261c3", fam: "TE", task: "phase", ds: "MultiBypass140", kind: "phase", label: "anastomosis test", n: 11, on: 6 },
+  { f: "c2d126f661cfab62", fam: "TE", task: "phase", ds: "HeiCo", kind: "phase", label: "preparation of anastomosis", n: 13, on: 8 },
+  { f: "d3d91656b4ab806d", fam: "WF", task: "CVS", ds: "Cholec80", kind: "cvs", cvs: [1, 0, 0] },
+  { f: "faba72442392bcfd", fam: "SP", task: "triplets", ds: "CholecT50", kind: "chip", label: "⟨hook, dissect, gallbladder⟩" },
+  { f: "2f5fc71a500e3606", fam: "SP", task: "tool detection", ds: "AutoLaparo", kind: "chip", label: "ligasure" },
+  { f: "c4897f723ae8402f", fam: "TE", task: "phase", ds: "Cholec80", kind: "phase", label: "cleaning and coagulation", n: 7, on: 5 },
+  { f: "33d5601eccd67735", fam: "TE", task: "phase", ds: "GraSP", kind: "phase", label: "left pelvic lymphadenectomy", n: 11, on: 1 },
+  { f: "bfdc5d139fb4ddfe", fam: "WF", task: "CVS", ds: "Cholec80", kind: "cvs", cvs: [1, 0, 1] },
+  { f: "105483975d016d05", fam: "SP", task: "tool detection", ds: "CATARACTS", kind: "chip", label: "viscoelastic cannula" }
+];
+// real C2 trajectories on these episodes (P perceive, R retrieve, x rejected call, S submit)
+const TRAJ = [
+  ["Claude-Haiku-4.5", "PRxS"], ["Pixtral-12B", "PPxPRS"], ["MedGemma-27B", "PPRRS"], ["InternVL2.5-8B", "PPxPS"],
+  ["Qwen3-VL-8B-Thinking", "PRRS"], ["Qwen3-VL-8B", "PPRRRS"], ["Qwen2.5-VL-72B", "PRRS"], ["InternVL2.5-8B", "PPxPS"],
+  ["Gemma-3-27B", "RRPS"], ["InternVL3-14B", "RRxRS"], ["Qwen2.5-VL-7B", "PPPS"], ["Qwen3-VL-32B", "PRRRS"]
+];
+const FAM = { SP: "var(--SP)", TE: "var(--TE)", WF: "var(--WF)" };
+const SOM = { 1: "#e3a52a", 4: "#d9623b", 3: "#2e9b7f", 2: "#4a86cf", 5: "#8a72d6" };
+const PROPS = { 1: [0.4555, 0.3729, 0.5398, 0.6271], 4: [0.9262, 0, 0.0738, 0.25], 3: [0.4543, 0.3646, 0.123, 0.1313], 2: [0.7494, 0.2667, 0.0316, 0.0792], 5: [0.8454, 0.4375, 0.0246, 0.0417] };
+const P = "var(--P)", R = "var(--R)", S = "var(--ink)";
+const STEPS = [
+  { c: P, tool: "perceive", row: "perceive", lane: 0, dt: 37.629, boxes: ["1", "4", "3"], grid: [14, 8],
+    th: "I don’t have specialized surgical knowledge … I must use the available tools to gather evidence.",
+    call: [["fn", "perceive"], ["", "("], ["k", "frame="], ["v", "0"], ["", ", "], ["k", "granularity="], ["s", "\"coarse\""], ["", ")"]],
+    ob: `<b>3 region proposals</b> on frame 0` },
+  { c: P, tool: "perceive", row: "perceive", lane: 0, dt: 68.624, boxes: ["2", "5"], grid: [28, 16],
+    th: "I need to get a more detailed view of the key areas.",
+    call: [["fn", "perceive"], ["", "("], ["k", "frame="], ["v", "0"], ["", ", "], ["k", "granularity="], ["s", "\"fine\""], ["", ")"]],
+    ob: `<b>5 region proposals</b> on frame 0` },
+  { c: R, tool: "retrieve", row: "textbook", lane: 1, dt: 111.505, rel: "0.68",
+    th: "I still lack a clear understanding of the specific anatomical structures required for CVS scoring.",
+    call: [["fn", "retrieve"], ["", "("], ["k", "source_type="], ["s", "\"textbook\""], ["", ", "], ["k", "query="], ["s", "\"Define the anatomical structures for … CVS …\""], ["", ")"]],
+    ob: `<span class="src">textbook</span> <span class="rel">· rel 0.68</span> <i>“…only the cystic duct and cystic artery…”</i>` },
+  { c: R, tool: "retrieve", row: "guideline", lane: 1, dt: 146.42, rel: "0.48",
+    th: "It does not explicitly define c2 (cystic plate) or c3 (hepatocystic triangle).",
+    call: [["fn", "retrieve"], ["", "("], ["k", "source_type="], ["s", "\"guideline\""], ["", ", "], ["k", "query="], ["s", "\"What are the specific criteria for c2 and c3 …\""], ["", ")"]],
+    ob: `<span class="src">guideline</span> <span class="rel">· rel 0.48</span> <span class="off">OFF TARGET</span> <i>“Should the CVS … be used to mitigate BDI?”</i>` },
+  { c: R, tool: "retrieve", row: "video", lane: 1, dt: 172.901, rel: "0.61",
+    th: "I need to find a more detailed source that defines these specific criteria.",
+    call: [["fn", "retrieve"], ["", "("], ["k", "source_type="], ["s", "\"tutorial_video\""], ["", ", "], ["k", "query="], ["s", "\"What does a properly achieved … CVS look like? …\""], ["", ")"]],
+    ob: `<span class="src">tutorial video · 260.8–270.5 s</span> <span class="rel">· rel 0.61</span> <i>[4 frames] “two structures … entering the gallbladder”</i>` },
+  { c: S, tool: "submit", row: "submit", lane: 2, dt: 213.828,
+    th: "If visibility is insufficient, I should use the lower score rather than infer unseen anatomy.",
+    call: [["fn", "submit"], ["", "("], ["k", "answer="], ["", "{"], ["s", "\"c1\""], ["", ": "], ["v", "1"], ["", ", "], ["s", "\"c2\""], ["", ": "], ["v", "0"], ["", ", "], ["s", "\"c3\""], ["", ": "], ["v", "0"], ["", "})"]],
+    ob: null }
+];
+const TASK_Q = "Are the cystic duct and artery exposed enough to clip safely? Rate the 3 criteria of the critical view of safety (CVS), each 0, 1 or 2.";
+
+// ============================================================== timing
+const T_END = 27.0;
+const A2 = 7.0;            // act 2: the episode
+const E0 = A2 + 0.4;       // the task appears
+const D = 2.15;            // one agent step
+const START = STEPS.map((_, k) => E0 + 1.0 + k * D);
+const SUB = START[5];
+const A3 = 22.8;           // act 3: back to the wall, every agent
+const AXIS = 225;
+const U = { th0: 0.05, th1: 0.55, ca0: 0.55, ca1: 0.95, out0: 0.9, out1: 1.25, act: 1.22, sw0: 1.25, sw1: 1.7, box0: 1.58, back0: 1.5, back1: 1.85, ob: 1.82, clk1: 1.85 };
+
+// ============================================================== helpers
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ramp = (t, a, b) => clamp((t - a) / (b - a));
+const eio = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eout = x => 1 - Math.pow(1 - x, 3);
+const eback = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const bump = (t, a, b, c, d) => Math.min(ramp(t, a, b), 1 - ramp(t, c, d));
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const lerp = (a, b, x) => a + (b - a) * x;
+const SVGNS = "http://www.w3.org/2000/svg";
+
+// ============================================================== build: mosaic
+const TW = 160, TH = 90, GX = 8, GY = 8, X0 = 36, Y0 = 16;
+const tileRect = i => ({ x: X0 + (i % 4) * (TW + GX), y: Y0 + Math.floor(i / 4) * (TH + GY), w: TW, h: TH });
+const order = [5, 0, 6, 10, 2, 9, 1, 11, 4, 7, 3, 8]; // reveal order (a ripple out from the CVS tile)
+const tiles = TILES.map((d, i) => {
+  const r = tileRect(i), el = document.createElement("div");
+  el.className = "tile"; el.style.left = r.x + "px"; el.style.top = r.y + "px"; el.style.setProperty("--c", FAM[d.fam]);
+  let ov = "";
+  if (d.kind === "chip") ov = `<div class="chip o1">${esc(d.label)}</div>`;
+  if (d.kind === "phase") ov = `<div class="strip o1"><span class="lab">${esc(d.label)}</span><div class="segs">${Array.from({ length: d.n }, (_, k) => `<b${k === d.on ? ' class="on"' : ""}></b>`).join("")}</div></div>`;
+  if (d.kind === "cvs") ov = `<div class="pips o1">${d.cvs.map((v, k) => `<span>c${k + 1} <i${v >= 1 ? ' class="f"' : ""}></i><i${v >= 2 ? ' class="f"' : ""}></i></span>`).join("")}</div>`;
+  let boxes = "";
+  if (d.kind === "boxes") boxes = d.gt.map(([x, y, w, h, lab]) => { const bx = x * TW, by = y * TH, bw = w * TW, bh = h * TH, per = 2 * (bw + bh);
+    return `<g class="gb" data-per="${per}"><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="rgba(46,139,110,.18)" class="f"/><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="none" stroke="#3fb08a" stroke-width="1.4" stroke-dasharray="${per}" class="s"/><g class="l" transform="translate(${bx + bw + 3},${by + bh - 11})"><rect width="${lab.length * 4.6 + 8}" height="11" rx="2.5" fill="#2e8b6e"/><text x="4" y="8" font-family="Source Code Pro" font-weight="700" font-size="7.2" fill="#fff">${lab}</text></g></g>`; }).join("");
+  const [mdl, tr] = TRAJ[i];
+  el.innerHTML = `<img src="tiles/${d.f}.jpg" alt=""><div class="wash"></div><svg class="ov" viewBox="0 0 ${TW} ${TH}">${boxes}</svg>${ov}
+    <div class="tag"><i></i>${esc(d.task)} <span>· ${esc(d.ds)}</span></div>
+    <div class="traj">${[...tr].map(c => `<span class="tk ${c}">${c === "x" ? "×" : c}</span>`).join("")}</div>
+    <div class="mdl">${esc(mdl)}</div>
+`;
+  $("bench").appendChild(el);
+  return { el, d, r, img: el.querySelector("img"), o1: el.querySelector(".o1"), tag: el.querySelector(".tag"), gb: [...el.querySelectorAll(".gb")],
+    tks: [...el.querySelectorAll(".tk")], traj: el.querySelector(".traj"), mdl: el.querySelector(".mdl"), wash: el.querySelector(".wash") };
+});
+const revealAt = {}; order.forEach((ti, k) => revealAt[ti] = 0.15 + k * 0.1);
+const CVS_TILE = 5;
+const SCENE = { x: 16, y: 16, w: 344, h: 194 };
+
+// ============================================================== build: log
+const log = $("log");
+const typed = [], reveals = [];
+function typedHTML(parts, n, caret) {
+  let out = "", left = n, placed = false;
+  const total = parts.reduce((a, p) => a + p[1].length, 0);
+  for (const [cls, text] of parts) {
+    const k = clamp(left, 0, text.length); left -= k;
+    const vis = text.slice(0, k), hid = text.slice(k), c = cls ? ` class="${cls}"` : "";
+    if (vis) out += `<span${c}>${esc(vis)}</span>`;
+    if (hid) {
+      if (caret && !placed && n < total) { out += `<span class="caret"></span>`; placed = true; }
+      out += `<span class="hid${cls ? " " + cls : ""}">${esc(hid)}</span>`;
+    }
+  }
+  return out;
+}
+function addTyped(el, parts, t0, t1) { typed.push({ el, parts, t0, t1, total: parts.reduce((a, p) => a + p[1].length, 0) }); }
+{
+  const b = document.createElement("div"); b.className = "blk task"; b.style.setProperty("--c", "var(--V)");
+  b.innerHTML = `<div class="bh"><span class="n">0</span><span class="t">task · CVS assessment</span><span class="ti">4 frames · 327–342 s</span></div><div class="q"></div>`;
+  log.appendChild(b);
+  addTyped(b.querySelector(".q"), [["", TASK_Q]], E0 + 0.05, E0 + 0.8);
+  reveals.push({ el: b.querySelector(".bh"), t: E0, fade: 0.25 });
+  reveals.push({ el: b.querySelector(".q"), t: E0 + 0.05 });
+}
+STEPS.forEach((s, k) => {
+  const t = START[k], b = document.createElement("div");
+  b.className = "blk"; b.style.setProperty("--c", s.c);
+  const label = s.tool === "retrieve" ? `retrieve · ${s.row === "video" ? "tutorial video" : s.row}` : s.tool;
+  b.innerHTML = `<div class="bh"><span class="n">${k + 1}</span><span class="t">${label}</span><span class="ti">${s.dt.toFixed(1)} s</span></div>
+    <div class="th"></div><div class="call"></div>${s.ob ? `<div class="ob"><span class="ar">← </span>${s.ob}</div>` : ""}${k === 5 ? `<div class="tbl">
+      <div class="h"><span></span><span>c1</span><span>c2</span><span>c3</span><span></span></div>
+      <div><span>agent</span><span>1</span><span>0</span><span>0</span><span class="y">✓ exact</span></div>
+      <div><span>ground truth</span><span>1</span><span>0</span><span>0</span><span></span></div>
+      <div><span>no tools</span><span>2</span><span>2</span><span>2</span><span class="x">✗ 0 / 3</span></div></div>` : ""}`;
+  log.appendChild(b);
+  const th = b.querySelector(".th"), call = b.querySelector(".call");
+  addTyped(th, [["", "“" + s.th + "”"]], t + U.th0, t + U.th1);
+  addTyped(call, [["ar", "→ "], ...s.call], t + U.ca0, t + U.ca1);
+  reveals.push({ el: b.querySelector(".bh"), t: t, fade: 0.2 });
+  reveals.push({ el: th, t: t + U.th0 });
+  reveals.push({ el: call, t: t + U.ca0 });
+  if (s.ob) reveals.push({ el: b.querySelector(".ob"), t: t + U.ob, fade: 0.25, slide: 1 });
+  if (k === 5) [...b.querySelectorAll(".tbl > div")].forEach((r, i) => reveals.push({ el: r, t: t + 1.4 + i * 0.12, fade: 0.2, slide: 1 }));
+});
+
+// ============================================================== build: scene overlays
+const SW = 344, SH = 194;
+const boxEls = {};
+for (const id of ["1", "4", "3", "2", "5"]) {
+  const [x, y, w, h] = PROPS[id], c = SOM[id];
+  const bx = Math.max(1, x * SW), by = Math.max(1, y * SH), bw = Math.min(SW - 1, (x + w) * SW) - bx, bh = Math.min(SH - 1, (y + h) * SH) - by;
+  const per = 2 * (bw + bh), small = bw < 30, outside = small && bx + bw + 14 < SW;
+  // badges: outside a small box (inside when it touches the frame edge), at the top-right of a large one
+  const lx = outside ? bx + bw + 2 : small ? bx + 2 : bx + bw - 13, ly = outside ? by - 1 : by + 2;
+  const g = document.createElementNS(SVGNS, "g");
+  g.innerHTML = `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="${c}" fill-opacity="0.18" class="f"/>
+    <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="${per}" class="s"/>
+    <g class="lb"><rect width="11" height="11" rx="2.5" fill="${c}"/><text x="5.5" y="8.3" text-anchor="middle" font-family="Source Code Pro" font-weight="700" font-size="8" fill="#fff">${id}</text></g>`;
+  $("boxes").appendChild(g);
+  boxEls[id] = { f: g.querySelector(".f"), s: g.querySelector(".s"), lb: g.querySelector(".lb"), per, lx, ly };
+}
+const grids = STEPS.slice(0, 2).map(s => {
+  const [nx, ny] = s.grid, pts = [], g = document.createElementNS(SVGNS, "g");
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const x = (i + 0.5) * SW / nx, y = (j + 0.5) * SH / ny, c = document.createElementNS(SVGNS, "circle");
+    c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", nx > 20 ? 0.9 : 1.3); c.setAttribute("fill", "#dff0ff");
+    g.appendChild(c); pts.push({ c, x });
+  }
+  $("dots").appendChild(g); return { pts };
+});
+const bars = STEPS.map(s => {
+  const d = document.createElement("div"); d.className = "bar"; d.style.top = s.lane * 8 + "px";
+  d.style.background = s.lane === 0 ? "var(--P)" : s.lane === 1 ? "var(--R)" : "var(--ink)";
+  $("bars").appendChild(d); return d;
+});
+
+// ============================================================== build: wires
+const HUB = { x: 414, y: 236 };
+const rows = ["perceive", "textbook", "guideline", "video", "case", "submit"];
+const wires = {};
+const COL = { perceive: PAL.P, submit: PAL.ink };
+function mkPath(d, stroke, width, style = "") {
+  const p = document.createElementNS(SVGNS, "path"); p.setAttribute("d", d); p.setAttribute("fill", "none");
+  p.setAttribute("stroke", stroke); p.setAttribute("stroke-width", width); p.setAttribute("stroke-linecap", "round");
+  if (style) p.setAttribute("style", style); return p;
+}
+function mkWire(key, d, col) {
+  const base = mkPath(d, PAL.base, 1.1, "stroke-dasharray:2 3");
+  const used = mkPath(d, col, 1.4), live = mkPath(d, col, 2.2);
+  const glow = document.createElementNS(SVGNS, "circle"); glow.setAttribute("r", 6); glow.setAttribute("filter", "url(#glow)"); glow.setAttribute("fill", col);
+  const dot = document.createElementNS(SVGNS, "circle"); dot.setAttribute("r", 2.7); dot.setAttribute("fill", col);
+  $("wbase").appendChild(base); $("wlive").append(used, live, glow, dot);
+  wires[key] = { base, used, live, glow, dot, L: live.getTotalLength() };
+}
+function buildWires() {
+  for (const id of rows) {
+    const el = $("t-" + id), g = $("gym");
+    const a = { x: g.offsetLeft + el.offsetLeft, y: g.offsetTop + el.offsetTop + el.offsetHeight / 2 };
+    const x0 = HUB.x + 23, y0 = HUB.y;
+    mkWire(id, `M ${x0} ${y0} C ${x0 + 30} ${y0}, ${a.x - 30} ${a.y}, ${a.x - 1} ${a.y}`, COL[id] || PAL.R);
+  }
+  mkWire("scene", `M 360 150 C 386 150, ${HUB.x - 10} ${HUB.y - 50}, ${HUB.x - 8} ${HUB.y - 21}`, PAL.P);
+  mkWire("console", `M ${HUB.x - 8} ${HUB.y + 21} C ${HUB.x - 10} ${HUB.y + 60}, 386 318, 360 318`, PAL.P);
+}
+function packet(w, s, alpha, seg = 26, back = false) {
+  if (alpha <= 0) { w.live.style.opacity = 0; w.glow.style.opacity = 0; w.dot.style.opacity = 0; return; }
+  const L = w.L, a = clamp(s, 0, L);
+  w.live.style.strokeDasharray = `${seg} ${L + seg}`;
+  w.live.style.strokeDashoffset = back ? `${-a}` : `${seg - a}`;
+  w.live.style.opacity = 0.45 * alpha;
+  const p = w.live.getPointAtLength(a);
+  for (const e of [w.glow, w.dot]) { e.setAttribute("cx", p.x); e.setAttribute("cy", p.y); }
+  w.glow.style.opacity = 0.3 * alpha; w.dot.style.opacity = alpha;
+}
+
+// ============================================================== simulated state
+let VH = 0, simCache = null;
+const SIM_DT = 1 / 240;
+function thinking(t) {
+  for (let k = 0; k < STEPS.length; k++) { const u = t - START[k]; if (u >= U.th0 && u <= U.ca1) return 1; }
+  return t >= E0 && t <= E0 + 0.8 ? 0.6 : 0;
+}
+function buildSim() {
+  VH = $("vp").clientHeight;
+  for (const r of reveals) r.bottom = r.el.offsetTop + r.el.offsetHeight;
+  const n = Math.ceil(T_END / SIM_DT) + 2, scroll = new Float32Array(n), ang = new Float32Array(n);
+  let s = 0, a = 0, sp = 50;
+  for (let i = 0; i < n; i++) {
+    const t = i * SIM_DT;
+    let tgt = 0;
+    for (const r of reveals) if (t >= r.t) tgt = Math.max(tgt, r.bottom + 10 - VH);
+    if (t < E0 - 0.1) { tgt = 0; s = 0; }
+    s += (tgt - s) * (1 - Math.exp(-SIM_DT * 10));
+    const want = 60 + 380 * thinking(t);
+    sp += (want - sp) * (1 - Math.exp(-SIM_DT * 5));
+    a += sp * SIM_DT; scroll[i] = s; ang[i] = a;
+  }
+  const total = ang[Math.round(T_END / SIM_DT)], k = Math.round(total / 360) * 360 / total;
+  for (let i = 0; i < n; i++) ang[i] *= k;
+  simCache = { scroll, ang };
+}
+const simAt = (arr, t) => arr[clamp(Math.round(t / SIM_DT), 0, arr.length - 1)];
+function agentTime(t) {
+  let prev = 0;
+  for (let k = 0; k < STEPS.length; k++) {
+    const u = t - START[k];
+    if (u < U.th0) return prev;
+    if (u < U.clk1) return prev + (STEPS[k].dt - prev) * ramp(u, U.th0, U.clk1);
+    prev = STEPS[k].dt;
+  }
+  return prev;
+}
+const fmt = n => n.toLocaleString("en-US");
+function countUp(els, t0, gap) {
+  els.forEach((b, i) => { const N = +b.dataset.n, p = eout(ramp(window.__t, t0 + i * gap, t0 + i * gap + 0.9)); b.textContent = fmt(Math.round(N * p)); });
+}
+
+// ============================================================== seek
+function seek(t) {
+  t = ((t % T_END) + T_END) % T_END; window.__t = t;
+  const endFade = 1 - ramp(t, T_END - 0.75, T_END - 0.05);
+
+  // ---------------- act 1 + 3: the mosaic
+  const toScene = eio(ramp(t, 5.9, 7.0));      // CVS tile grows into the episode
+  const fromScene = eio(ramp(t, A3, A3 + 0.8)); // and back
+  const benchOut = ramp(t, 5.8, 6.5), benchIn = ramp(t, A3 + 0.25, A3 + 0.85);
+  const inAct1 = t < A3;
+  tiles.forEach((T, i) => {
+    const ra = revealAt[i];
+    const rv = ramp(t, ra, ra + 0.45);
+    let op, sc = 1;
+    if (inAct1) { op = rv * (1 - benchOut); sc = 1 - 0.05 * benchOut; }
+    else { op = benchIn * endFade; sc = 0.95 + 0.05 * benchIn; }
+    if (i === CVS_TILE) op = inAct1 ? (t < 5.9 ? rv : 0) : (t >= A3 + 0.8 ? endFade : 0);
+    T.el.style.opacity = op;
+    T.el.style.transform = `translateY(${inAct1 ? (1 - eout(rv)) * 10 : 0}px) scale(${sc})`;
+    // act-1 labels
+    const la = ramp(t, ra + 0.9, ra + 1.3);
+    const lab1 = inAct1 ? la : 0;
+    T.tag.style.opacity = inAct1 ? lab1 : 0;
+    if (T.o1) { T.o1.style.opacity = lab1; T.o1.style.transform = `translateY(${(1 - eout(la)) * 6}px)`; }
+    T.gb.forEach(g => {
+      const p = ramp(t, ra + 1.0, ra + 1.5), per = +g.dataset.per;
+      g.querySelector(".s").style.strokeDashoffset = per * (1 - eout(p));
+      g.querySelector(".f").style.opacity = inAct1 ? ramp(t, ra + 1.3, ra + 1.6) : 0;
+      g.querySelector(".l").style.opacity = inAct1 ? ramp(t, ra + 1.4, ra + 1.6) : 0;
+      g.style.opacity = inAct1 ? 1 : 0;
+    });
+    // act 3: real trajectories stream in
+    const ts = A3 + 0.9 + order.indexOf(i) * 0.08;
+    T.traj.style.opacity = inAct1 ? 0 : 1;
+    T.tks.forEach((k, j) => { const p = ramp(t, ts + j * 0.16, ts + j * 0.16 + 0.18); k.style.opacity = inAct1 ? 0 : p; k.style.transform = `scale(${p > 0 ? eback(p) : 0.2})`; });
+    T.mdl.style.opacity = inAct1 ? 0 : ramp(t, ts - 0.1, ts + 0.2);
+  });
+
+  // hud 1 (benchmark) and hud 3 (agents)
+  const h1 = ramp(t, 1.4, 1.9) * (1 - ramp(t, 5.6, 6.2));
+  $("hud1").style.opacity = h1; $("hud1").style.transform = `translateY(${(1 - eout(ramp(t, 1.4, 1.9))) * 10}px)`;
+  countUp([...$("hud1").querySelectorAll(".stat:not(.hard) b")], 2.0, 0.35);
+  countUp([$("hud1").querySelector(".hard b")], 4.15, 0);
+  const fl = $("hud1").querySelector(".hard"), fp = ramp(t, 4.05, 4.45);
+  fl.style.opacity = fp; fl.style.transform = `translateY(${(1 - eout(fp)) * 8}px)`;
+  const h3 = ramp(t, A3 + 0.7, A3 + 1.2) * endFade;
+  $("hud3").style.opacity = h3; $("hud3").style.transform = `translateY(${(1 - eout(ramp(t, A3 + 0.7, A3 + 1.2))) * 10}px)`;
+  countUp([...$("hud3").querySelectorAll(".stat b")], A3 + 0.9, 0.3);
+
+  // ---------------- act 2: the scene morphs out of the CVS tile
+  const tr = tileRect(CVS_TILE);
+  let sr, sOp = 1;
+  if (t < 5.9) { sOp = 0; sr = tr; }
+  else if (t < A3) sr = { x: lerp(tr.x, SCENE.x, toScene), y: lerp(tr.y, SCENE.y, toScene), w: lerp(tr.w, SCENE.w, toScene), h: lerp(tr.h, SCENE.h, toScene) };
+  else { sr = { x: lerp(SCENE.x, tr.x, fromScene), y: lerp(SCENE.y, tr.y, fromScene), w: lerp(SCENE.w, tr.w, fromScene), h: lerp(SCENE.h, tr.h, fromScene) }; if (t >= A3 + 0.8) sOp = 0; }
+  const sc = $("scene");
+  sc.style.left = sr.x + "px"; sc.style.top = sr.y + "px"; sc.style.width = sr.w + "px"; sc.style.height = sr.h + "px"; sc.style.opacity = sOp;
+  sc.style.borderRadius = lerp(9, 12, inAct1 ? toScene : 1 - fromScene) + "px";
+
+  const ui = (t < A3 ? ramp(t, 6.5, 7.2) : 1 - ramp(t, A3, A3 + 0.45));
+  $("gymui").style.opacity = ui;
+  $("gymui").style.transform = `translateX(${(1 - eout(t < A3 ? ramp(t, 6.5, 7.2) : 1)) * 18}px)`;
+  const g = t < A3 ? 1 : 1 - ramp(t, A3, A3 + 0.45); // act-2 state clears on the way out
+
+  // perceive: beam, SAM point grids, boxes
+  let beamX = -100, beamA = 0;
+  grids.forEach((gr, k) => {
+    const u = t - START[k], sweep = ramp(u, U.sw0, U.sw1), on = u >= U.sw0 - 0.05 && u <= D;
+    if (on && sweep > 0 && sweep < 1) { beamX = -40 + (SW + 80) * eio(sweep); beamA = ramp(u, U.sw0, U.sw0 + 0.08) * (1 - ramp(u, U.sw1 - 0.08, U.sw1)); }
+    const fadeOut = 1 - ramp(u, U.sw1 + 0.15, U.sw1 + 0.45);
+    for (const p of gr.pts) {
+      const passed = beamX >= p.x || sweep >= 1, near = Math.exp(-Math.pow((p.x - beamX) / 22, 2));
+      p.c.style.opacity = on && u >= U.sw0 ? ((passed ? 0.32 : 0) + 0.68 * near) * fadeOut : 0;
+    }
+  });
+  $("beam").style.left = beamX / SW * 100 + "%"; $("beam").style.opacity = beamA;
+  $("beamline").style.left = beamX / SW * 100 + "%"; $("beamline").style.opacity = beamA;
+  const boxStart = {};
+  STEPS.slice(0, 2).forEach((s, k) => s.boxes.forEach((id, j) => boxStart[id] = START[k] + U.box0 + j * 0.1));
+  for (const id in boxEls) {
+    const b = boxEls[id], p = ramp(t, boxStart[id], boxStart[id] + 0.35);
+    b.s.style.strokeDashoffset = b.per * (1 - eout(p));
+    b.s.style.opacity = (p > 0 ? 1 : 0) * g;
+    b.f.style.opacity = ramp(t, boxStart[id] + 0.2, boxStart[id] + 0.45) * g;
+    const q = ramp(t, boxStart[id] + 0.22, boxStart[id] + 0.42);
+    b.lb.setAttribute("transform", `translate(${b.lx},${b.ly}) translate(5.5,5.5) scale(${q > 0 ? eback(q) : 0}) translate(-5.5,-5.5)`);
+    b.lb.style.opacity = g;
+  }
+  const us = t - SUB;
+  $("dim").style.opacity = ramp(us, 1.45, 1.75) * g;
+  const ap = ramp(us, 1.55, 1.95);
+  $("answer").style.opacity = ap * g;
+  $("answer").style.transform = `translateY(${(1 - eout(ap)) * 14}px) scale(${0.94 + 0.06 * eout(ap)})`;
+  $("tc").style.opacity = toScene * (1 - ramp(us, 1.45, 1.7) * g) * (t < A3 ? 1 : 1 - fromScene);
+
+  // clock + lanes
+  const at = agentTime(t);
+  $("clockt").textContent = at.toFixed(1) + " s";
+  const tw = $("track").clientWidth;
+  let prev = 0;
+  STEPS.forEach((s, k) => {
+    const a0 = prev, a1 = s.dt; prev = s.dt;
+    const cur = clamp(at, a0, a1);
+    bars[k].style.left = (a0 / AXIS * tw) + "px";
+    bars[k].style.width = Math.max(0, (cur - a0) / AXIS * tw - 1.5) + "px";
+    bars[k].style.opacity = cur > a0 ? 1 : 0;
+  });
+  $("play").style.left = (at / AXIS * tw) + "px";
+
+  // console
+  let stp = "task";
+  STEPS.forEach((s, k) => { if (t >= START[k]) stp = `step <b style="color:${s.c}">${k + 1}</b> / 6`; });
+  $("stp").innerHTML = stp;
+  for (const ty of typed) {
+    const n = Math.floor(ty.total * clamp((t - ty.t0) / (ty.t1 - ty.t0)));
+    const caret = t >= ty.t0 && t < ty.t1 + 0.12;
+    const key = n + (caret ? "c" : "");
+    if (ty.key !== key) { ty.el.innerHTML = typedHTML(ty.parts, n, caret); ty.key = key; }
+  }
+  for (const r of reveals) if (r.fade) {
+    const p = ramp(t, r.t, r.t + r.fade);
+    r.el.style.opacity = p; r.el.style.transform = r.slide ? `translateY(${(1 - eout(p)) * 5}px)` : "";
+  }
+  $("log").style.transform = `translateY(${-simAt(simCache.scroll, t)}px)`;
+
+  // gym rows
+  const st = {}; for (const id of rows) st[id] = { act: 0, uses: 0, rel: null, relA: 0 };
+  STEPS.forEach((s, k) => {
+    const u = t - START[k], q = st[s.row];
+    q.act = Math.max(q.act, bump(u, U.act - 0.05, U.act + 0.12, 1.95, 2.6));
+    if (u >= U.act) q.uses++;
+    if (s.rel && u >= U.back0) { q.rel = s.rel; q.relA = ramp(u, U.back0, U.back0 + 0.25); }
+  });
+  for (const id of rows) {
+    const el = $("t-" + id), q = st[id], a = q.act;
+    const col = id === "perceive" ? PAL.pRGB : PAL.rRGB;
+    if (id === "submit") {
+      el.style.boxShadow = a > 0 ? `0 0 0 ${2 * a}px rgba(${PAL.pRGB},${0.3 * a}), 0 8px 20px rgba(${PAL.subGlow},${0.28 * a})` : "none";
+      el.style.transform = `scale(${1 + 0.03 * a})`;
+      const ansP = ramp(us, U.act + 0.1, U.act + 0.4);
+      $("ans").textContent = ansP > 0 ? "{1, 0, 0}" : ""; $("ans").style.opacity = ansP * g;
+    } else {
+      const used = q.uses > 0 ? 1 : 0;
+      el.style.background = used || a ? `rgba(${col},${0.045 * used + 0.07 * a})` : "";
+      el.style.borderColor = used || a ? `rgba(${col},${0.25 * used + 0.45 * a})` : "";
+      el.style.boxShadow = a > 0 ? `0 0 0 ${2 * a}px rgba(${col},${0.12 * a}), 0 6px 16px rgba(${col},${0.18 * a})` : "none";
+      el.style.transform = `scale(${1 + 0.03 * a})`;
+      [...el.querySelectorAll(".bud i")].forEach((d, i) => d.classList.toggle("u", i < q.uses));
+      let rel = el.querySelector(".rel");
+      if (q.rel) { if (!rel) { rel = document.createElement("span"); rel.className = "rel"; el.querySelector(".rt").prepend(rel); } rel.textContent = "rel " + q.rel; rel.style.opacity = q.relA; }
+      else if (rel) rel.remove();
+    }
+    const sh = el.querySelector(".sh");
+    let shx = -70, sha = 0;
+    STEPS.forEach((s, k) => { if (s.row !== id) return; const p = ramp(t - START[k], U.sw0, U.sw1); if (p > 0 && p < 1) { shx = -35 + p * (el.offsetWidth + 70); sha = 1; } });
+    sh.style.left = shx + "px"; sh.style.opacity = sha;
+  }
+
+  // wires and packets
+  for (const id of rows) {
+    const w = wires[id]; let usedA = 0, placed = false;
+    STEPS.forEach((s, k) => {
+      if (s.row !== id) return;
+      const u = t - START[k];
+      if (u >= U.out0 + 0.15) usedA = 1;
+      if (u >= U.out0 && u <= U.out1 + 0.05) { packet(w, w.L * eio(ramp(u, U.out0, U.out1)), ramp(u, U.out0, U.out0 + 0.05) * (1 - ramp(u, U.out1, U.out1 + 0.05)), 32); placed = true; }
+      else if (s.tool !== "submit" && u >= U.back0 && u <= U.back1 + 0.05) { packet(w, w.L * (1 - eio(ramp(u, U.back0, U.back1))), ramp(u, U.back0, U.back0 + 0.05) * (1 - ramp(u, U.back1, U.back1 + 0.05)), 32, true); placed = true; }
+    });
+    if (!placed) packet(w, 0, 0);
+    w.used.style.opacity = 0.4 * usedA;
+  }
+  {
+    const w = wires.scene;
+    if (t >= E0 + 0.55 && t <= E0 + 1.0) packet(w, w.L * eio(ramp(t, E0 + 0.55, E0 + 0.95)), ramp(t, E0 + 0.55, E0 + 0.6) * (1 - ramp(t, E0 + 0.95, E0 + 1.0)), 30); else packet(w, 0, 0);
+    const c = wires.console; let placed = false;
+    STEPS.forEach((s, k) => {
+      const u = t - START[k];
+      if (s.tool !== "submit" && u >= U.back1 - 0.05 && u <= U.back1 + 0.32) { packet(c, c.L * eio(ramp(u, U.back1 - 0.05, U.back1 + 0.28)), ramp(u, U.back1 - 0.05, U.back1) * (1 - ramp(u, U.back1 + 0.28, U.back1 + 0.32)), 24); placed = true; }
+    });
+    if (!placed) packet(c, 0, 0);
+  }
+
+  // hub
+  const arc = $("hub").querySelector(".arc");
+  arc.style.transformOrigin = "25px 25px"; arc.style.transform = `rotate(${simAt(simCache.ang, t)}deg)`;
+  arc.style.opacity = 0.35 + 0.65 * thinking(t);
+  let pulse = 0;
+  STEPS.forEach((s, k) => { const u = t - START[k]; pulse = Math.max(pulse, bump(u, U.out0 - 0.08, U.out0, U.out0 + 0.08, U.out0 + 0.4), bump(u, U.back1 - 0.05, U.back1 + 0.03, U.back1 + 0.08, U.back1 + 0.4)); });
+  pulse = Math.max(pulse, bump(t, E0 + 0.9, E0 + 1.0, E0 + 1.05, E0 + 1.4));
+  $("hub").querySelector(".core").style.transform = `scale(${1 + 0.08 * pulse})`;
+  const halo = $("hub").querySelector(".halo");
+  halo.style.opacity = 0.25 + 0.25 * thinking(t) + 0.5 * pulse; halo.style.transform = `scale(${1 + 0.25 * pulse})`;
+  extra(t, endFade);
+}
+
+// ============================================================== the story: captions, evidence, the lens
+const CAPS = [
+  [0, "01 · SurgKnowBench", "Eleven datasets, seven tasks: <i>what do MLLMs know about surgery?</i>"],
+  [4.0, "02 · Stage I, answering directly", "952 hard episodes <i>that every model fails.</i>"],
+  [6.3, "03 · SurgAgentGym", "Stage II gives the agent tools: <i>look closer, look it up.</i>"],
+  [START[0], "04 · Perceive", "SAM 2 proposes regions on the frame, <i>coarse, then fine.</i>"],
+  [START[2], "05 · Retrieve", "It consults SurgWiki: <i>a textbook, a guideline, a video.</i>"],
+  [SUB, "06 · Submit", "Exactly right, 1 · 0 · 0. <i>Without tools: 2 · 2 · 2.</i>"],
+  [A3, "07 · Every agent", "Sixteen agents, every step logged: <i>22,848 trajectories.</i>"]
+];
+const capEls = CAPS.map(([, k, v]) => { const d = document.createElement("div"); d.className = "c"; d.innerHTML = `<div class="k">${k}</div><div class="v">${v}</div>`; $("cap").appendChild(d); return d; });
+const ICONS = {
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>',
+  clip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M9 12l2 2 4-4"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>'
+};
+const EVD = [
+  { k: 2, row: "textbook", icon: "book", name: "Textbook", chip: "Textbook", rel: "rel 0.68", q: "“…only the cystic duct and cystic artery…”" },
+  { k: 3, row: "guideline", icon: "clip", name: "Guideline", chip: "Guideline", rel: "0.48 · off target", off: 1, q: "“Should the CVS … be used to mitigate BDI?”" },
+  { k: 4, row: "video", icon: "play", name: "Tutorial video", chip: "Video", rel: "rel 0.61", q: "“two structures … entering the gallbladder”", m: "4 frames · 260.8–270.5 s" }
+];
+const evdEls = EVD.map(e => {
+  const d = document.createElement("div"); d.className = "evd";
+  d.innerHTML = `<div class="h"><span class="ic">${ICONS[e.icon]}</span><b>${e.name}</b><span class="rel${e.off ? " off" : ""}">${e.rel}</span></div><div class="q">${e.q}</div>${e.m ? `<div class="m">${e.m}</div>` : ""}`;
+  $("evd").appendChild(d);
+  const c = document.createElement("div"); c.className = "chip" + (e.off ? " off" : "");
+  c.innerHTML = `<span class="ic">${ICONS[e.icon]}</span>${e.chip}`;
+  $("evd").appendChild(c);
+  return { d, c };
+});
+function extra(t, endFade) {
+  // the lens pushes in while SAM 2 works, and eases back for the reading
+  const push = 0.06 * eio(ramp(t, START[0] + 0.9, START[1] + 1.9)) * (1 - eio(ramp(t, START[2], START[2] + 0.9)));
+  $("lens").style.transform = `scale(${1 + push})`;
+  // the newest evidence opens on the frame; earlier ones fold into chips on a shelf
+  let any = 0;
+  const SHELF_Y = 182, CARD_BOTTOM = 174, X0 = 26;
+  let cx = X0;
+  const out = 1 - ramp(t, SUB + 1.45, SUB + 1.75);
+  EVD.forEach((e, j) => {
+    const { d, c } = evdEls[j], row = $("t-" + e.row), gym = $("gym");
+    const sx = gym.offsetLeft + row.offsetLeft - 150, sy = gym.offsetTop + row.offsetTop;
+    const H = d.offsetHeight, fx = X0, fy = CARD_BOTTOM - H;
+    const s0 = START[e.k] + U.back0, p = eio(ramp(t, s0, s0 + 0.55));
+    const fold = j < EVD.length - 1 ? START[EVD[j + 1].k] + U.back0 - 0.1 : SUB + 0.95;
+    const f = eio(ramp(t, fold, fold + 0.4));
+    const chipX = cx; cx += c.offsetWidth + 6;
+    // the open card: flies in from the gym, then folds toward its chip
+    const x = lerp(lerp(sx, fx, p), chipX, f), y = lerp(lerp(sy, fy, p) - Math.sin(p * Math.PI) * 24, SHELF_Y + 21 - H, f);
+    d.style.left = x + "px"; d.style.top = y + "px";
+    const live = t < A3 ? 1 : 0;
+    const dOp = ramp(t, s0, s0 + 0.12) * (1 - ramp(t, fold + 0.15, fold + 0.35)) * live;
+    d.style.opacity = dOp; d.style.transform = `scale(${(0.6 + 0.4 * p) * (1 - 0.55 * f)})`;
+    // the chip it leaves on the shelf
+    const cp = ramp(t, fold + 0.2, fold + 0.45);
+    c.style.left = chipX + "px"; c.style.top = SHELF_Y + "px";
+    c.style.opacity = cp * out * live; c.style.transform = `scale(${cp > 0 ? 0.85 + 0.15 * eback(cp) : 0.85})`;
+    any = Math.max(any, dOp, cp * out * live);
+  });
+  $("tc").style.opacity = (parseFloat($("tc").style.opacity) || 0) * (1 - any);
+}
+
+// ============================================================== boot
+window.ready = (async () => {
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(im => im.complete ? 0 : new Promise(r => im.onload = im.onerror = r)));
+  buildWires();
+  for (const ty of typed) ty.el.innerHTML = typedHTML(ty.parts, 0, false);
+  buildSim();
+  seek(0);
+  return { T: T_END };
+})();
+window.seek = seek;
+const qs = new URLSearchParams(location.search);
+if (qs.has("play")) window.ready.then(() => { const t0 = performance.now(); const f = () => { seek((performance.now() - t0) / 1000); requestAnimationFrame(f); }; f(); });
+if (qs.has("t")) window.ready.then(() => seek(parseFloat(qs.get("t"))));
+</script>
+</body>
+</html>
