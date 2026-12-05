@@ -9,9 +9,9 @@
 <style>
 :root {
   --paper: #f4f7fa; --card: #ffffff; --ink: #1a2332; --text: #4a5568; --muted: #6b7a8d; --faint: #a3adbb;
-  --ring: rgba(44, 70, 108, 0.08); --drop: rgba(44, 70, 108, 0.1); --line: rgba(44, 70, 108, 0.12); --track: rgba(44, 70, 108, 0.08);
+  --ring: rgba(44, 70, 108, 0.09); --drop: rgba(44, 70, 108, 0.15); --line: rgba(44, 70, 108, 0.12); --track: rgba(44, 70, 108, 0.08);
   --guard: #4a7cc4; --agent: #6a4fc2; --leak: #cf4a5c; --safe: #2f9e6e; --amber: #c98a12; --orange: #d8742f; --red: #c4454f;
-  --onink: #ffffff; --wash: rgba(106, 79, 194, 0.07);
+  --onink: #ffffff; --wash: rgba(106, 79, 194, 0.13);
   --serif: "Source Serif 4", Georgia, serif; --code: "Source Code Pro", ui-monospace, monospace;
 }
 :root[data-theme="dark"] {
@@ -23,7 +23,12 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 736px; height: 460px; overflow: hidden; background: var(--paper); }
 #stage { position: relative; width: 736px; height: 460px; overflow: hidden; color: var(--ink); font-family: var(--serif); -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums;
-  background: radial-gradient(60% 70% at 20% 75%, var(--wash), transparent 70%), var(--paper); }
+  background: radial-gradient(60% 70% at 20% 78%, var(--wash), transparent 70%), radial-gradient(50% 60% at 82% 6%, rgba(74, 124, 196, 0.13), transparent 70%), linear-gradient(170deg, #e7edf8 0%, #f0f2f8 52%, #eee8f7 100%); }
+/* day: guard blue over the single-pass lane, agent lilac under the agent's, on a faint data grid; night as before */
+:root[data-theme="dark"] #stage { background: radial-gradient(60% 70% at 20% 75%, var(--wash), transparent 70%), var(--paper); }
+#stage::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(44, 70, 108, 0.16) 0.8px, transparent 1.15px); background-size: 14px 14px;
+  -webkit-mask-image: radial-gradient(85% 90% at 50% 50%, #000 25%, transparent 100%); mask-image: radial-gradient(85% 90% at 50% 50%, #000 25%, transparent 100%); }
+:root[data-theme="dark"] #stage::before { display: none; }
 #g { position: absolute; left: 0; top: 0; width: 736px; height: 460px; overflow: visible; }
 .abs { position: absolute; }
 .card { position: absolute; border-radius: 11px; background: var(--card); box-shadow: 0 0 0 1px var(--ring), 0 8px 22px var(--drop); }

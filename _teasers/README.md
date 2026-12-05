@@ -10,16 +10,16 @@ page (`preview_dark` and friends in papers.bib).
 
 | Page | Clip | Poster frame |
 | --- | --- | --- |
-| `surgagentgym.html` | `surgagentgym_teaser`, `-night` (27.0 s) | 21.6 s (cut from the HD clip) |
-| `swarmagentic.html` | `swarmagentic_teaser`, `-night` (30.4 s) | 1536 (25.6 s) |
+| `surgagentgym.html` | `surgagentgym_teaser`, `-night` (36.0 s) | 1296 (21.6 s) |
+| `swarmagentic.html` | `swarmagentic_teaser`, `-night` (31.6 s) | 540 (9.0 s) |
 | `privacyevalclaw.html` | `privacyevalclaw_teaser`, `-night` (24.6 s) | 936 (15.6 s) |
 
 Render and encode (headless Chrome with `--remote-debugging-port=9222`, Docker):
 
     python render.py surgagentgym.html frames frames_sag 60
-    ./encode.sh surgagentgym_teaser frames_sag 1260
+    ./encode.sh surgagentgym_teaser frames_sag 1296
     Q=theme=dark python render.py surgagentgym.html frames frames_sagn 60
-    ./encode.sh surgagentgym_teaser-night frames_sagn 1260
+    ./encode.sh surgagentgym_teaser-night frames_sagn 1296
 
 Render one clip at a time: two tabs capturing at once can corrupt a frame.
 
@@ -34,23 +34,30 @@ What the clips show, and where it comes from:
   MultiBypass140, HeiCo, AutoLaparo, CATARACTS; non-commercial research
   illustration), then the paper's Fig. 1 episode (Qwen3-VL-8B, Cholec80-CVS
   video59, 327-342 s) with its logged proposals, times and relevance scores,
-  then real C2 trajectories per tile.
-- SwarmAgentic: Fig. 1 update (failure-driven, personal-best, global-best),
-  the Fig. 2 TravelPlanner curve and its annotations, the App. F.4 team, and
-  Table 2 (+261.8 % over ADAS). Particle positions are illustrative.
+  then real C2 trajectories per tile, then the results from the paper's poster
+  page: the Stage I leaderboard (mean rank of the 17 MLLMs over 7 tasks) and
+  Tab. 3 (each agent's change per task with tools), with the poster's findings
+  and its knowledge-gap / epistemic-gap takeaway.
+- SwarmAgentic: the update rule, PSO's Eq. 1 turning into SwarmAgentic's Eq. 3
+  and Eq. 7, each term lit while it acts; the §6.3 / Fig. 2 TravelPlanner case
+  (SR 0 → 11 → 22 → 33 %) with the App. E.1 updates, including the real failed
+  edit behind F; the App. F.4 team; Table 2 (+261.8 % over ADAS). The fitness
+  landscape and the particle paths are illustrative.
 - PrivacyEvalClaw: the project site's Trajectory 01 (paper App. B.5), with the
   data subject and the VIN masked; Table 2 (kappa) and Table 1 (win rates).
 
-Look: the homepage's own tokens (paper #f4f7fa / night #10161e, Source Serif 4
-for all text and numbers, Source Code Pro for code), and the story told in
-pictures, step by step, with no overlapping labels. SurgAgentGym: a clinical
+Look: the homepage's night navy #10161e; by day a tinted gradient ground with
+some texture rather than flat paper; Source Serif 4 for all text and numbers,
+Source Code Pro for code; the story told in pictures, step by step, with no
+overlapping labels, ending on the paper's results and takeaway. Keep the card's
+top left (about x 26–256, y 26–70) free for the role pill. SurgAgentGym: a clinical
 interface around a real surgical frame (the paper figure's ochre and the site
 blue); retrieved evidence opens one card at a time and folds into a shelf.
-SwarmAgentic: team cards whose agents are role tiles in a workflow, a swarm that
-shares what works, then a close-up of one team's three updates from App. E.1
-(swarm's best g → add the QA role, own best p* → add a verification step, a
-past failure F → modify the QA policy), each with its force, operator and
-Fig. 2 annotation (honey). PrivacyEvalClaw: Fig. 1's contrast on the real case,
+SurgKnowBench's mosaic settles out of a slight tilt. SwarmAgentic: teams whose
+agents are role tiles in a workflow, on a honey contour map of the search
+space; the update rule docks under the swarm while the camera follows one team
+through its three updates (swarm's best g → add the QA role, own best p* → add a
+verification step, away from a failed edit F → the QA enforces the budget). PrivacyEvalClaw: Fig. 1's contrast on the real case,
 a single-pass guard that says "safe" against the agent whose claw grabs tools,
 sees the disagreement, reconciles it and reports a disclosure; then Table 2
 (the paper figure's purple, blue and rose). `preview.html` plays all three live,

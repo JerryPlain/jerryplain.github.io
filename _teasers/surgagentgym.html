@@ -10,7 +10,7 @@
 /* The homepage's own tokens (assets/css/custom.css), day and night */
 :root {
   --paper: #f4f7fa; --card: #ffffff; --tile: #f7f9fc; --ink: #1a2332; --text: #4a5568; --muted: #6b7a8d; --faint: #9aa5b4;
-  --rule: rgba(44, 70, 108, 0.1); --ring: rgba(44, 70, 108, 0.08); --drop: rgba(44, 70, 108, 0.09); --track: rgba(44, 70, 108, 0.08);
+  --rule: rgba(44, 70, 108, 0.1); --ring: rgba(44, 70, 108, 0.09); --drop: rgba(44, 70, 108, 0.14); --track: rgba(44, 70, 108, 0.08);
   --P: #366ca4;               /* perceive, the agent's calls: the homepage blue */
   --R: #a8741a; --Rt: #8a5f12; --Rbg: #fbf2df;   /* retrieve and the gym: the paper figure's ochre */
   --SP: #2e8b6e; --TE: #6656b4; --WF: #c4553a;   /* the paper's three task families */
@@ -29,7 +29,8 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 736px; height: 460px; overflow: hidden; background: var(--paper); }
-#stage { position: relative; width: 736px; height: 460px; overflow: hidden; font-family: var(--serif); color: var(--ink); -webkit-font-smoothing: antialiased; background: var(--paper); font-variant-numeric: lining-nums; }
+#stage { position: relative; width: 736px; height: 460px; overflow: hidden; font-family: var(--serif); color: var(--ink); -webkit-font-smoothing: antialiased; background: linear-gradient(158deg, #dfe9f7 0%, #edf2f8 46%, #f6eee0 100%); font-variant-numeric: lining-nums; }
+:root[data-theme="dark"] #stage { background: var(--paper); }
 #bg { position: absolute; inset: 0; background: radial-gradient(85% 75% at 96% -12%, var(--wash), transparent 72%); }
 .glass { position: absolute; border-radius: 14px; background: var(--card); box-shadow: 0 0 0 1px var(--ring), 0 8px 26px var(--drop); }
 .eyebrow { font: 600 11px/1 var(--serif); color: var(--muted); }
@@ -205,6 +206,23 @@ html, body { width: 736px; height: 460px; overflow: hidden; background: var(--pa
 #cap .k { font: 600 13px/1 var(--serif); color: var(--Rt); }
 #cap .v { margin-top: 5px; font: 600 18px/1.25 var(--serif); color: var(--ink); white-space: nowrap; letter-spacing: -0.003em; }
 #cap .v i { font-weight: 400; color: var(--text); }
+/* ================= Act 4: what the benchmark found ================= */
+#res4 { position: absolute; inset: 0; pointer-events: none; }
+#res4 .pn { position: absolute; top: 80px; width: 344px; height: 312px; padding: 13px 16px 0; }
+#res4 .ey { font: italic 400 10.5px/1 var(--serif); color: var(--muted); white-space: nowrap; }
+#res4 .ey b { font-style: normal; font-weight: 600; color: var(--ink); }
+#res4 .ti { margin-top: 6px; font: 700 15.5px/1.15 var(--serif); color: var(--ink); white-space: nowrap; }
+#res4 .c4 { position: absolute; left: 16px; top: 48px; font: italic 400 9.2px/1 var(--serif); color: var(--muted); white-space: nowrap; display: flex; align-items: center; gap: 4px; }
+#res4 .c4 i { display: inline-block; width: 7px; height: 7px; border-radius: 2px; margin-left: 5px; }
+#res4 svg.ch { position: absolute; left: 0; top: 0; overflow: visible; }
+#res4 svg.ch text { font-family: "Source Serif 4", Georgia, serif; }
+#res4 .vd { position: absolute; left: 16px; right: 10px; display: flex; gap: 8px; }
+#res4 .vd svg { flex: 0 0 auto; width: 15px; height: 15px; margin-top: 1px; }
+#res4 .vd b { display: block; font: 600 10.6px/1.15 var(--serif); color: var(--ink); white-space: nowrap; }
+#res4 .vd span { display: block; margin-top: 2px; font: italic 400 9.4px/1.2 var(--serif); color: var(--text); white-space: nowrap; }
+#take4 { position: absolute; left: 58px; right: 58px; top: 401px; text-align: center; text-wrap: balance; font: italic 400 12.6px/1.38 var(--serif); color: var(--ink); }
+#take4 b { font-style: normal; font-weight: 600; }
+#take4 .kg { color: var(--P); } #take4 .eg { color: var(--Rt); }
 </style>
 </head>
 <body>
@@ -295,6 +313,21 @@ html, body { width: 736px; height: 460px; overflow: hidden; background: var(--pa
   </div>
   <div id="evd"></div>
   <div id="cap"></div>
+  <div id="res4">
+    <div class="pn glass" id="pA">
+      <div class="ey"><b>Stage I</b> · SurgKnowBench, direct answer</div>
+      <div class="ti">MLLMs see objects, not surgery</div>
+      <div class="c4">mean rank over 7 tasks, lower is better <i style="background:var(--P)"></i>open <i style="background:var(--ink);opacity:.72"></i>proprietary <i style="background:var(--SP)"></i>medical</div>
+      <svg class="ch" id="chA" width="344" height="312" viewBox="0 0 344 312"></svg>
+    </div>
+    <div class="pn glass" id="pB">
+      <div class="ey"><b>Stage II</b> · SurgAgentGym, agent with tools</div>
+      <div class="ti">Tools help agents see, not judge</div>
+      <div class="c4">change per model and task (Tab. 3): F1, accuracy, κ × 100</div>
+      <svg class="ch" id="chB" width="344" height="312" viewBox="0 0 344 312"></svg>
+    </div>
+    <div id="take4">Generalist agents shouldn’t only know <b class="kg">what is lacking</b> (the knowledge gap), but also <b class="eg">how to bridge it</b> (the epistemic gap).</div>
+  </div>
 </div>
 
 <script>
@@ -363,7 +396,8 @@ const STEPS = [
 const TASK_Q = "Are the cystic duct and artery exposed enough to clip safely? Rate the 3 criteria of the critical view of safety (CVS), each 0, 1 or 2.";
 
 // ============================================================== timing
-const T_END = 27.0;
+const T_END = 36.0;
+const A4 = 26.4;           // act 4: what the benchmark found
 const A2 = 7.0;            // act 2: the episode
 const E0 = A2 + 0.4;       // the task appears
 const D = 2.15;            // one agent step
@@ -575,9 +609,11 @@ function countUp(els, t0, gap) {
 // ============================================================== seek
 function seek(t) {
   t = ((t % T_END) + T_END) % T_END; window.__t = t;
-  const endFade = 1 - ramp(t, T_END - 0.75, T_END - 0.05);
+  const endFade = 1 - ramp(t, A4 - 0.55, A4 + 0.05);
 
   // ---------------- act 1 + 3: the mosaic
+  { const tilt = 1 - eio(ramp(t, 0.0, 3.4)); const b = $("bench"); b.style.transformOrigin = "368px 150px";
+    b.style.transform = t < A3 ? `perspective(1100px) rotateX(${9 * tilt}deg) rotateY(${-13 * tilt}deg) scale(${1 - 0.05 * tilt})` : `scale(${1 + 0.03 * eio(ramp(t, A3 + 0.8, A4))})`; }
   const toScene = eio(ramp(t, 5.9, 7.0));      // CVS tile grows into the episode
   const fromScene = eio(ramp(t, A3, A3 + 0.8)); // and back
   const benchOut = ramp(t, 5.8, 6.5), benchIn = ramp(t, A3 + 0.25, A3 + 0.85);
@@ -619,7 +655,7 @@ function seek(t) {
   fl.style.opacity = fp; fl.style.transform = `translateY(${(1 - eout(fp)) * 8}px)`;
   const h3 = ramp(t, A3 + 0.7, A3 + 1.2) * endFade;
   $("hud3").style.opacity = h3; $("hud3").style.transform = `translateY(${(1 - eout(ramp(t, A3 + 0.7, A3 + 1.2))) * 10}px)`;
-  countUp([...$("hud3").querySelectorAll(".stat b")], A3 + 0.9, 0.3);
+  countUp([...$("hud3").querySelectorAll(".stat b")], A3 + 0.9, 0.22);
 
   // ---------------- act 2: the scene morphs out of the CVS tile
   const tr = tileRect(CVS_TILE);
@@ -765,6 +801,7 @@ function seek(t) {
   const halo = $("hub").querySelector(".halo");
   halo.style.opacity = 0.25 + 0.25 * thinking(t) + 0.5 * pulse; halo.style.transform = `scale(${1 + 0.25 * pulse})`;
   extra(t, endFade);
+  act4(t);
 }
 
 // ============================================================== the story: captions, evidence, the lens
@@ -827,6 +864,78 @@ function extra(t, endFade) {
     any = Math.max(any, dOp, cp * out * live);
   });
   $("tc").style.opacity = (parseFloat($("tc").style.opacity) || 0) * (1 - any);
+}
+
+// ============================================================== act 4: what the benchmark found
+// Stage I leaderboard and Stage II changes, as on the paper's poster
+// (gengyuanmax.github.io/surgeon/poster): mean rank over the 7 tasks for the
+// 17 MLLMs; Tab. 3's change from direct answer to agent for the 16 agents
+// (points of F1, F1@0.5 and accuracy; κ × 100; null = not reported).
+const LB = [["Qwen3-VL-32B", 3.6, "o"], ["Qwen3-VL-8B-Thinking", 6.3, "o"], ["InternVL2.5-78B", 7.0, "o"], ["HuatuoGPT-Vision-34B", 7.6, "m"], ["GPT-4o-mini", 7.7, "p"], ["Qwen3-VL-8B", 8.1, "o"], ["Qwen2.5-VL-72B", 8.3, "o"], ["Claude-Haiku-4.5", 8.9, "p"], ["MedGemma-27B", 9.1, "m"], ["Lingshu-32B", 9.2, "m"], ["InternVL3-14B", 9.7, "o"], ["Gemma-3-27B", 10.0, "o"], ["Pixtral-12B", 10.7, "o"], ["Qwen2.5-VL-32B", 10.9, "o"], ["Qwen2.5-VL-7B", 11.6, "o"], ["InternVL2.5-8B", 11.7, "o"], ["InternVL2.5-26B", 12.6, "o"]];
+const TASKS4 = ["Tool det.", "Triplet", "Tool loc.", "Phase", "Action", "CVS", "Skill"];
+const TAB3 = [
+  [3.7, null, 5.7, 0.0, -17.7, -1.9, 1.2], [1.7, null, 0.0, 0.8, -7.6, 7.0, -4.7],
+  [6.9, 0.3, -10.6, 0.9, 18.0, -4.8, 13.0], [3.9, null, -0.9, 3.1, 3.0, -4.3, -12.7], [6.2, null, 1.6, 3.7, 27.3, -1.8, -2.1], [-5.1, null, -5.8, 1.7, 13.5, -3.5, 7.5],
+  [13.5, null, 4.9, 2.6, 27.6, -1.6, 6.5], [8.3, 2.1, 2.4, 2.3, 4.2, 1.0, 0.8], [2.4, 1.5, -9.7, 1.4, 4.4, 1.4, -0.9], [1.6, 2.1, 5.7, 3.1, 12.8, -1.5, -4.4],
+  [9.2, 7.7, 0.0, 7.4, 25.1, 3.7, -4.6], [4.9, null, 3.2, 5.1, 26.5, -0.5, -15.1], [5.3, null, 0.0, 4.9, 25.6, 7.5, -2.8], [1.1, 3.8, -19.5, 1.4, 9.2, -2.3, -6.4],
+  [14.8, null, 4.9, 4.9, 26.7, 1.3, -2.5], [9.2, 1.0, 4.0, 3.1, 24.0, -4.2, -10.5]
+];
+const VIC = {
+  ok: c => `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.2" fill="color-mix(in srgb, ${c} 15%, transparent)" stroke="${c}" stroke-width="1.3"/><path d="M4.8 8.2l2.1 2.1 4.3-4.4" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  no: c => `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.2" fill="color-mix(in srgb, ${c} 15%, transparent)" stroke="${c}" stroke-width="1.3"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  up: c => `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.2" fill="color-mix(in srgb, ${c} 15%, transparent)" stroke="${c}" stroke-width="1.3"/><path d="M8 11.4V4.8M5.2 7.4L8 4.6l2.8 2.8" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  eq: c => `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.2" fill="color-mix(in srgb, ${c} 15%, transparent)" stroke="${c}" stroke-width="1.3"/><path d="M4.8 6.6c1-.9 2.1-.9 3.2 0s2.2.9 3.2 0M4.8 9.8c1-.9 2.1-.9 3.2 0s2.2.9 3.2 0" fill="none" stroke="${c}" stroke-width="1.4" stroke-linecap="round"/></svg>`
+};
+const VA = [["ok", "var(--ok)", "Find instruments", "best tool detection 26.1 F1 (majority 13.5)"], ["no", "var(--no)", "Miss relations and procedure", "< 5 F1 on triplets; phase below majority"], ["no", "var(--no)", "Assess by shortcut", "high CVS accuracy, κ near zero"]];
+const VB = [["up", "var(--ok)", "Perception improves", "tool detection 15 / 16 agents; action all 14 open models"], ["no", "var(--no)", "Not yet competent", "best action 27.6 F1, below majority 30.0"], ["eq", "var(--muted)", "Judgment unchanged", "CVS and skill ratings move both ways"]];
+const R4 = { lb: [], vA: [], vB: [], dots: [], grp: [] };
+{
+  const NS = "http://www.w3.org/2000/svg", mk = (tag, a, par) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); par.appendChild(e); return e; };
+  // Stage I: the leaderboard
+  const A = $("chA"), y0 = 70, pitch = 9.15, bx = 134, bw = 13.2;
+  LB.forEach(([nm, v, kind], k) => {
+    const y = y0 + k * pitch, col = kind === "m" ? "var(--SP)" : kind === "p" ? "var(--ink)" : "var(--P)";
+    const tx = mk("text", { x: bx - 6, y: y + 3.1, "text-anchor": "end", "font-size": 8.1, "font-weight": k === 0 ? 700 : 400, fill: "var(--text)" }, A); tx.textContent = nm;
+    const bar = mk("rect", { x: bx, y: y - 3, height: 6.2, rx: 2, fill: col, opacity: kind === "p" ? 0.72 : 0.9 }, A);
+    const val = mk("text", { y: y + 3.1, "font-size": 8.1, "font-weight": k === 0 ? 700 : 600, fill: "var(--ink)" }, A); val.textContent = v.toFixed(1);
+    R4.lb.push({ tx, bar, val, w: v * bw });
+  });
+  // Stage II: every agent's change on every task
+  const B = $("chB"), top = 84, unit = 2.55, zy = top + 28 * unit, cx = [36, 80, 124, 168, 212, 270, 314];
+  [20, -20].forEach(v => { mk("line", { x1: 14, x2: 334, y1: zy - v * unit, y2: zy - v * unit, stroke: "var(--rule)", "stroke-dasharray": "2 3" }, B); const l = mk("text", { x: 4, y: zy - v * unit + 2.8, "font-size": 7.6, fill: "var(--muted)" }, B); l.textContent = (v > 0 ? "+" : "−") + Math.abs(v); });
+  mk("line", { x1: 14, x2: 334, y1: zy, y2: zy, stroke: "var(--faint)", "stroke-width": 1 }, B);
+  { const l = mk("text", { x: 8, y: zy + 2.8, "font-size": 7.6, fill: "var(--muted)" }, B); l.textContent = "0"; }
+  TASKS4.forEach((nm, c) => { const l = mk("text", { x: cx[c], y: zy + 20 * unit + 13, "text-anchor": "middle", "font-size": 8.1, "font-weight": 600, fill: "var(--ink)" }, B); l.textContent = nm; });
+  // the two groups: what the agent sees, and what it judges
+  [[0, 4, "see"], [5, 6, "judge"]].forEach(([a, b, nm], gi) => {
+    const x1 = cx[a] - 17, x2 = cx[b] + 17, y = top - 9, g = mk("g", {}, B);
+    mk("path", { d: `M${x1} ${y + 4}V${y}H${x2}V${y + 4}`, fill: "none", stroke: gi ? "var(--muted)" : "var(--ok)", "stroke-width": 1.1 }, g);
+    const tx = mk("text", { x: (x1 + x2) / 2, y: y - 3, "text-anchor": "middle", "font-size": 9.2, "font-style": "italic", "font-weight": 600, fill: gi ? "var(--muted)" : "var(--ok)" }, g); tx.textContent = nm;
+    R4.grp.push(g);
+  });
+  TAB3.forEach((row, m) => row.forEach((v, c) => {
+    if (v === null) return;
+    const jx = ((m % 4) - 1.5) * 4.4 + (m >= 8 ? 2.2 : 0) - (m % 8 >= 4 ? 1.1 : 0);
+    const col = v > 0.05 ? "var(--ok)" : v < -0.05 ? "var(--no)" : "var(--muted)";
+    const d = mk("circle", { cx: cx[c] + jx, cy: zy, r: 2.85, fill: col, "fill-opacity": 0.85, stroke: "var(--card)", "stroke-width": 0.8 }, B);
+    R4.dots.push({ d, c, y1: zy - v * unit, zy });
+  }));
+  const vdiv = (host, [ic, col, b, sp], top4) => { const d = document.createElement("div"); d.className = "vd"; d.style.top = top4 + "px"; d.innerHTML = VIC[ic](col) + `<div><b>${b}</b><span>${sp}</span></div>`; host.appendChild(d); return d; };
+  VA.forEach((v, k) => R4.vA.push(vdiv($("pA"), v, 228 + k * 27)));
+  VB.forEach((v, k) => R4.vB.push(vdiv($("pB"), v, 228 + k * 27)));
+}
+function act4(t) {
+  const end = 1 - ramp(t, T_END - 0.6, T_END - 0.05);
+  const pa = ramp(t, A4, A4 + 0.5), pb = ramp(t, A4 + 2.4, A4 + 2.9);
+  $("pA").style.left = "18px"; $("pB").style.left = "374px";
+  $("pA").style.opacity = pa * end; $("pA").style.transform = `translateX(${(1 - eout(pa)) * -16}px)`;
+  $("pB").style.opacity = pb * end; $("pB").style.transform = `translateX(${(1 - eout(pb)) * 16}px)`;
+  R4.lb.forEach((r, k) => { const p = eout(ramp(t, A4 + 0.45 + k * 0.045, A4 + 0.95 + k * 0.045)); r.bar.setAttribute("width", Math.max(0.01, r.w * p)); r.val.setAttribute("x", 134 + r.w * p + 4); r.val.style.opacity = p; r.tx.style.opacity = clamp(p * 1.6); });
+  R4.vA.forEach((d, k) => { const p = ramp(t, A4 + 1.55 + k * 0.28, A4 + 1.9 + k * 0.28); d.style.opacity = p; d.style.transform = `translateY(${(1 - eout(p)) * 5}px)`; });
+  R4.dots.forEach(o => { const p = eout(ramp(t, A4 + 2.9 + o.c * 0.13, A4 + 3.6 + o.c * 0.13)); o.d.setAttribute("cy", lerp(o.zy, o.y1, p)); o.d.style.opacity = clamp(p * 2); });
+  R4.grp.forEach((g, k) => g.style.opacity = ramp(t, A4 + 3.9 + k * 0.2, A4 + 4.3 + k * 0.2));
+  R4.vB.forEach((d, k) => { const p = ramp(t, A4 + 4.3 + k * 0.3, A4 + 4.65 + k * 0.3); d.style.opacity = p; d.style.transform = `translateY(${(1 - eout(p)) * 5}px)`; });
+  const tk = ramp(t, A4 + 5.6, A4 + 6.1); $("take4").style.opacity = tk * end; $("take4").style.transform = `translateY(${(1 - eout(tk)) * 6}px)`;
 }
 
 // ============================================================== boot
