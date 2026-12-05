@@ -1227,11 +1227,6 @@ html[data-theme="dark"] .chat-cta:hover {
 .rc__media--video {
   background: #000;
 }
-/* Paper teasers are cut on the night navy and shown that way in both themes,
-   so the frame around a paper clip is navy too. */
-.rc:not(.rc--project) .rc__media--video {
-  background: #10161e;
-}
 /* Paper teasers cut twice, on the page's day paper and on its night navy
    (_layouts/research_card.liquid): the card shows the cut that matches the
    theme, and a theme switch swaps them. The hidden clip is never played, so
@@ -1239,6 +1234,21 @@ html[data-theme="dark"] .chat-cta:hover {
    would otherwise outrank it: .rc__visual sets display further down, and
    on /publications/ main.css has ".publications ol.bibliography li
    .preview { display: inline-block }", which showed both cuts there. */
+.rc__media--themed {
+  background: #f4f7fa;
+}
+.rc__visual--night {
+  display: none !important;
+}
+:root[data-theme="dark"] .rc__media--themed {
+  background: #10161e;
+}
+:root[data-theme="dark"] .rc__visual--day {
+  display: none !important;
+}
+:root[data-theme="dark"] .rc__visual--night {
+  display: block !important;
+}
 .rc:hover .rc__media {
   transform: scale(1.02);
 }
@@ -3824,11 +3834,6 @@ html[data-theme="dark"] .ss a.ss-on__link:focus-visible {
 /* a clip at night sits on the night card, not on the white mat of a figure */
 :root[data-theme="dark"] .pub-lightbox__card--video {
   background: var(--pg-card-flat);
-}
-/* a paper teaser keeps its navy mat in the light theme too */
-.pub-lightbox__card--navy {
-  background: #18202a;
-  border-color: rgb(255 255 255 / 0.08);
 }
 html.pub-lightbox-open {
   overflow: hidden;
