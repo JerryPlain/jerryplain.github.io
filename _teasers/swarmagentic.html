@@ -69,15 +69,51 @@ svg text { font-family: "Source Serif 4", Georgia, serif; }
 .F .hl { background: color-mix(in srgb, var(--F) 14%, transparent); } .P .hl { background: color-mix(in srgb, var(--P) 14%, transparent); }
 .G .hl { background: color-mix(in srgb, var(--G) 16%, transparent); } .X .hl { background: color-mix(in srgb, var(--ink) 8%, transparent); }
 
-/* step call-outs */
-#call { width: 262px; padding: 10px 12px 11px; }
-#call .ch { display: flex; align-items: center; gap: 7px; font: 600 11.5px/1.1 var(--serif); }
-#call .ch .n { padding: 2px 7px; border-radius: 99px; background: var(--ink); color: var(--onink); font: 600 10px/1.2 var(--serif); }
-#call .ch .sr { margin-left: auto; font: 700 12px/1 var(--serif); color: var(--honeyd); }
-#call .cx { margin-top: 7px; display: flex; align-items: center; gap: 6px; font: 600 11px/1.25 var(--serif); color: var(--ink); }
-#call .cx svg { flex: 0 0 auto; }
-#call .cn { margin-top: 6px; font: italic 400 10px/1.35 var(--serif); color: var(--text); }
-#call .ll { font: italic 400 10px/1 var(--serif); }
+/* the close-up: team x as its workflow, and one LLM call laid open (compare, flaw, edit) */
+#wb { position: absolute; inset: 0; pointer-events: none; }
+#team { left: 22px; top: 74px; width: 250px; height: 306px; }
+#team .hd { position: absolute; left: 14px; right: 14px; top: 12px; display: flex; align-items: baseline; gap: 8px; font: 700 12px/1 var(--serif); }
+#team .hd i { font-weight: 700; }
+#team .hd .meta { margin-left: auto; font: 600 10.5px/1 var(--serif); color: var(--muted); }
+#team .hd .meta b { color: var(--honeyd); font-weight: 700; margin-left: 6px; }
+.row7 { position: absolute; left: 8px; right: 8px; height: 34px; border-radius: 8px; display: flex; align-items: center; gap: 8px; padding: 0 8px; }
+.row7 .nb { flex: 0 0 auto; width: 15px; height: 15px; border-radius: 50%; background: var(--track); color: var(--muted); font: 600 8.5px/15px var(--serif); text-align: center; }
+.row7 svg { flex: 0 0 auto; }
+.row7 .tx b { display: block; font: 600 10.4px/1.15 var(--serif); color: var(--ink); white-space: nowrap; }
+.row7 .tx span { display: block; margin-top: 2px; font: italic 400 8.8px/1.15 var(--serif); color: var(--muted); white-space: nowrap; }
+.row7 .tx .sub { display: grid; }
+.row7 .tx .sub > span { grid-area: 1 / 1; }
+.row7 .tx .s2 { color: var(--honeyd); font-weight: 600; }
+.row7 .hi { position: absolute; inset: 0; border-radius: 8px; background: color-mix(in srgb, var(--honey) 20%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--honey) 55%, transparent); }
+#llm { left: 286px; top: 74px; width: 428px; height: 306px; }
+#llm .step { position: absolute; inset: 0; padding: 12px 16px; }
+#llm .hd { display: flex; align-items: baseline; gap: 10px; padding-bottom: 9px; border-bottom: 1px solid var(--track); }
+#llm .hd .fm { font: 400 13.5px/1 var(--serif); white-space: nowrap; }
+#llm .hd .fm i { font-style: italic; } #llm .hd .fm sub { font-size: 0.62em; vertical-align: -0.28em; line-height: 0; font-style: italic; }
+#llm .hd .who { margin-left: auto; font: italic 400 10.5px/1 var(--serif); color: var(--muted); white-space: nowrap; }
+#llm .sec { position: absolute; left: 16px; right: 16px; display: grid; grid-template-columns: 62px 1fr; column-gap: 6px; }
+#llm .lab7 { font: italic 600 10px/1.4 var(--serif); color: var(--muted); padding-top: 1px; white-space: nowrap; }
+#llm .lab7 em { display: inline-block; width: 13px; height: 13px; margin-right: 4px; border-radius: 50%; background: var(--track); color: var(--ink); font: normal 600 8.5px/13px var(--serif); text-align: center; }
+#llm .ref { display: flex; align-items: center; gap: 3px; font: 600 10.2px/1.2 var(--serif); color: var(--ink); }
+#llm .ref > span { margin-right: 5px; }
+#llm .quote { margin-top: 6px; font: italic 400 10.2px/1.4 var(--serif); color: var(--text); }
+#llm .quote mark { background: color-mix(in srgb, var(--c) 22%, transparent); color: var(--ink); border-radius: 3px; padding: 0 2px; }
+#llm .quote s { text-decoration-color: var(--F); text-decoration-thickness: 1.4px; }
+#llm .vs { margin-top: 5px; font: 400 9.8px/1.3 var(--serif); color: var(--muted); }
+#llm .flaw7 { font: 600 11px/1.4 var(--serif); color: var(--ink); }
+#llm .menu { display: grid; grid-template-columns: 30px 1fr; row-gap: 6px; align-items: center; }
+#llm .menu .k { font: italic 400 9.6px/1 var(--serif); color: var(--muted); }
+#llm .menu .ch7 { display: flex; flex-wrap: wrap; gap: 5px; }
+#llm .op7 { padding: 2px 8px; border-radius: 99px; border: 1px solid var(--track); font: 600 9.4px/1.3 var(--serif); color: var(--muted); white-space: nowrap; }
+#llm .op7.on { border-color: var(--c); background: var(--c); color: var(--onink); }
+#llm .pay { margin-top: 9px; font: 400 10.6px/1.4 var(--serif); color: var(--text); }
+#llm .pay b { color: var(--ink); }
+#llm .pay .opn { font-weight: 700; color: var(--c); margin-right: 5px; }
+
+/* the move: v's label and the score */
+.vpill { padding: 3px 10px 3px 8px; border-radius: 99px; background: var(--card); box-shadow: 0 0 0 1.4px var(--c), 0 4px 12px var(--drop); font: 600 10px/1.2 var(--serif); color: var(--ink); white-space: nowrap; }
+.vpill i { font-weight: 700; font-size: 11.5px; color: var(--c); margin-right: 6px; }
+.srpill { transform: translate(0, -50%); padding: 2px 8px; border-radius: 99px; background: var(--honey); color: var(--onink); font: 700 10px/1.2 var(--serif); white-space: nowrap; }
 
 /* result */
 #res { position: absolute; left: 0; top: 0; width: 736px; height: 460px; }
@@ -124,11 +160,11 @@ svg text { font-family: "Source Serif 4", Georgia, serif; }
       <span class="term G" data-k="G"><span class="hl"></span><span class="m"><i>c</i><sub>g</sub><i>r</i><sub>g</sub>(<i>g</i> − <i>x</i>)</span><span class="gl">toward the swarm’s best</span></span>
       <span class="t0" id="saR">)</span>
       <span class="sep"></span>
-      <span class="term X" data-k="X"><span class="hl"></span><span class="m"><i>x</i><span class="op">←</span>LLM<sub class="u">pos</sub>(<i>x</i>, <i>v</i>)</span><span class="gl">apply the plan to the team</span></span>
+      <span class="term X" data-k="X"><span class="hl"></span><span class="m"><i>x</i><span class="op">←</span>LLM<sub class="u">pos</sub>(<i>x</i>, <i>v</i>)</span><span class="gl">apply the edits to the team</span></span>
     </div>
     <div class="tagl" id="tagSA"><b>SwarmAgentic</b>, on language</div>
   </div>
-  <div id="call" class="card"></div>
+  <div id="wb"><div id="team" class="card"><div class="hd"><span>Team <i>x</i></span><span class="meta"><span id="itn">it. 0</span><b id="srn">SR 0%</b></span></div><div id="rows"></div></div><div id="llm" class="card"></div></div>
   <div id="res">
     <div class="hd"><b>The best team it found</b>, TravelPlanner (App. F.4)</div>
     <div id="flowwrap"></div>
@@ -187,7 +223,7 @@ const TEAMS = [
   { roles: ["T", "B", "I"], flaw: "missing workflow step", tau: "0.4",
     path: [[640, 300], [632, 288], [626, 276], [621, 264], [617, 254], [614, 246], [612, 238], [611, 231], [612, 224], [613, 218], [614, 214]] },
   { roles: ["T", "A", "R", "At", "I"], flaw: "missing role", tau: "0.6",
-    path: [[165, 300], [222, 240], [262, 304], [318, 196], [330, 220], [344, 244], [356, 266], [366, 290], [410, 214], [426, 204], [440, 198]] },
+    path: [[165, 300], [222, 240], [262, 304], [238, 222], [270, 240], [300, 262], [330, 280], [352, 296], [400, 226], [420, 212], [436, 204]] },
   { roles: ["Rs", "T", "A", "W"], flaw: "insufficient input", tau: "0.8",
     path: [[340, 92], [356, 96], [371, 99], [385, 101], [397, 103], [407, 104], [415, 105], [421, 105], [426, 105], [429, 105], [431, 105]] },
   { roles: ["A", "At", "I"], flaw: "role policy deficiency", tau: "1.0",
@@ -203,8 +239,13 @@ const TEAM8 = [
 ];
 
 // ============================================================== timing
-const T_END = 31.6, FADE0 = 30.9;
-const A = { task: 0.2, spawn: 1.5, flaw: 2.9, best: 4.3, eq: 5.5, dock: 9.5, s: [10.7, 14.5, 18.3], conv: 22.2, res: 24.5 };
+const T_END = 37.2, FADE0 = 36.5;
+const A = { task: 0.2, spawn: 1.5, flaw: 2.9, best: 4.3, eq: 5.5, dock: 9.5, s: [10.9, 16.5, 22.1], conv: 27.7, res: 30.0 };
+const WB = 3.0; // within a step: the LLM card's time; then back to the swarm
+const MV = 4.2; // the team moves along v
+const AP = MV;  // and the edit lands as it moves
+// the LLM card is up from a step's start until WB
+const wbVis = t => Math.max(...A.s.map((s0, j) => ramp(t, j ? s0 - 0.3 : A.dock + 0.7, j ? s0 + 0.1 : A.dock + 1.3) * (1 - ramp(t, s0 + WB, s0 + WB + 0.4))));
 
 // ============================================================== helpers
 const $ = id => document.getElementById(id);
@@ -304,20 +345,25 @@ const teams = TEAMS.map((T, i) => {
   const pull = el("path", { fill: "none", stroke: PAL.G, "stroke-width": 1.7, "stroke-linecap": "round", "marker-end": "url(#mG)" }, $("arrows"));
   return { g, halo, ring, bg, flash, tiles, roles, arrows, bz, crown, loops, tau, flaw, trail, dots, pull, focal };
 });
-// marks: the focal team's own best p* and its failed edit F
-const pMark = el("g", {}, $("marks")); el("circle", { r: 9, fill: "none", stroke: PAL.P, "stroke-width": 1.6, "stroke-dasharray": "3 2.4" }, pMark); el("circle", { r: 3, fill: PAL.P }, pMark);
-const fMark = el("g", {}, $("marks")); el("circle", { r: 9, fill: PAL.card, stroke: PAL.F, "stroke-width": 1.5 }, fMark); el("path", { d: "M-3.4 -3.4L3.4 3.4M3.4 -3.4L-3.4 3.4", stroke: PAL.F, "stroke-width": 1.7, "stroke-linecap": "round" }, fMark);
-const pLab = div("lab mk", `<span style="color:var(--P)">own best <i>p*</i></span><small>it. 1, SR 11%</small>`, $("labs"));
-const fLab = div("lab mk", `<span style="color:var(--F)">a failed edit <i>F</i></span><small><s>“Review all outputs from previous roles …”</s></small>`, $("labs"));
-const gQ = div("lab gq", `<b>swarm’s best g</b> · its integrator: “Review the entire plan for consistency and completeness.”`, $("labs"));
 const pol = div("lab pol", "$ budget compliance", $("labs"));
+// the move after each LLM card: the guide it followed, v as an arrow, the score it reached
+const MARK = {
+  p: (() => { const g = el("g", {}, $("marks")); el("circle", { r: 10, fill: "none", stroke: PAL.P, "stroke-width": 1.7, "stroke-dasharray": "3.2 2.6" }, g); el("circle", { r: 3.2, fill: PAL.P }, g); return g; })(),
+  f: (() => { const g = el("g", {}, $("marks")); el("circle", { r: 10, fill: PAL.card, stroke: PAL.F, "stroke-width": 1.6 }, g); el("path", { d: "M-3.6 -3.6L3.6 3.6M3.6 -3.6L-3.6 3.6", stroke: PAL.F, "stroke-width": 1.8, "stroke-linecap": "round" }, g); return g; })()
+};
+const mLab = { p: div("lab mk", `<span style="color:var(--P)">own best <i>p*</i></span><small>it. 1, SR 11%</small>`, $("labs")),
+  f: div("lab mk", `<span style="color:var(--F)">a failed edit <i>F</i></span><small>SR stayed at 22%</small>`, $("labs")) };
+const guide = { G: el("path", { fill: "none", stroke: PAL.G, "stroke-width": 1.7, "stroke-dasharray": "4 3", "stroke-linecap": "round", "marker-end": "url(#mG)" }, $("arrows")),
+  P: el("path", { fill: "none", stroke: PAL.P, "stroke-width": 1.7, "stroke-dasharray": "4 3", "stroke-linecap": "round", "marker-end": "url(#mP)" }, $("arrows")),
+  F: el("path", { fill: "none", stroke: PAL.F, "stroke-width": 1.7, "stroke-dasharray": "4 3", "stroke-linecap": "round", "marker-end": "url(#mF)" }, $("arrows")) };
+const vArr = el("path", { fill: "none", stroke: PAL.ink, "stroke-width": 2.6, "stroke-linecap": "round", "marker-end": "url(#mV)" }, $("arrows"));
+const vPill = div("lab vpill", "", $("labs")), srPill = div("lab srpill", "", $("labs"));
+const MOVE = [
+  { key: "G", c: "var(--G)", from: 0, to: 1, v: "Add Role · Quality Assurance Specialist", sr: "SR 11%" },
+  { key: "P", c: "var(--P)", from: 2, to: 3, v: "Add Step · cross-verify the accommodations", sr: "SR 22%" },
+  { key: "F", c: "var(--F)", from: 7, to: 8, v: "Modify Role · a QA checklist, within budget", sr: "SR 33%" }
+];
 const ripples = [0, 1, 2].map(() => el("circle", { fill: "none", stroke: PAL.honey, "stroke-width": 1.4 }, $("rip")));
-// the forces on the focal team, and its move v
-const fArr = { G: el("path", { fill: "none", stroke: PAL.G, "stroke-width": 1.8, "stroke-linecap": "round", "marker-end": "url(#mG)" }, $("arrows")),
-  P: el("path", { fill: "none", stroke: PAL.P, "stroke-width": 1.8, "stroke-linecap": "round", "stroke-dasharray": "4 3", "marker-end": "url(#mP)" }, $("arrows")),
-  F: el("path", { fill: "none", stroke: PAL.F, "stroke-width": 1.8, "stroke-linecap": "round", "marker-end": "url(#mF)" }, $("arrows")),
-  V: el("path", { fill: "none", stroke: PAL.ink, "stroke-width": 2.2, "stroke-linecap": "round", "marker-end": "url(#mV)" }, $("arrows")) };
-const vLab = el("text", { "font-style": "italic", "font-weight": 700, "font-size": 11, fill: PAL.ink }, $("arrows")); vLab.textContent = "v";
 
 // result: the best team it found
 const flowEls = [], fpos = [];
@@ -366,18 +412,18 @@ function eqScreen(px, py, k, ty) { return [EQ.left + EQ.ox + (px - EQ.ox) * k, E
 const CAMS = {
   wide: { fx: 380, fy: 210, s: 1.0 },
   eq: { fx: 400, fy: 322, s: 0.72 },
-  s1: { fx: 330, fy: 215, s: 1.2 },
-  s2: { fx: 295, fy: 230, s: 1.3 },
-  s3: { fx: 400, fy: 230, s: 1.28 },
+  m0: { fx: 330, fy: 228, s: 1.15 },
+  m1: { fx: 248, fy: 262, s: 1.4 },
+  m2: { fx: 386, fy: 262, s: 1.3 },
   end: { fx: 404, fy: 196, s: 1.02 }
 };
 const mixCam = (a, b, k) => ({ fx: lerp(a.fx, b.fx, k), fy: lerp(a.fy, b.fy, k), s: lerp(a.s, b.s, k) });
 function camAt(t) {
   let c = { fx: CAMS.wide.fx + 10 * (1 - eio(ramp(t, 0.8, 5.5))), fy: CAMS.wide.fy + 8 * (1 - eio(ramp(t, 0.8, 5.5))), s: 1.0 + 0.06 * (1 - eio(ramp(t, 0.8, 5.5))) };
   c = mixCam(c, CAMS.eq, eio(ramp(t, A.eq - 0.3, A.eq + 0.7)));
-  c = mixCam(c, CAMS.s1, eio(ramp(t, A.dock, A.dock + 1.3)));
-  c = mixCam(c, CAMS.s2, eio(ramp(t, A.s[1] - 0.2, A.s[1] + 0.7)));
-  c = mixCam(c, CAMS.s3, eio(ramp(t, A.s[2] - 0.2, A.s[2] + 0.7)));
+  c = mixCam(c, CAMS.m0, eio(ramp(t, A.dock, A.dock + 1.3)));
+  c = mixCam(c, CAMS.m1, eio(ramp(t, A.s[1] - 0.3, A.s[1] + 0.2)));
+  c = mixCam(c, CAMS.m2, eio(ramp(t, A.s[2] - 0.3, A.s[2] + 0.2)));
   c = mixCam(c, CAMS.end, eio(ramp(t, A.conv, A.conv + 1.4)));
   return c;
 }
@@ -386,39 +432,95 @@ const P = (x, y) => [(x - CAM.fx) * CAM.s + 368, (y - CAM.fy) * CAM.s + 230];
 
 // the swarm's iteration clock (the focal team's steps set the pace)
 function iterAt(t) {
-  const S = A.s;
-  if (t < S[0] + 1.5) return 0;
-  if (t < S[0] + 2.3) return eio(ramp(t, S[0] + 1.5, S[0] + 2.3));
-  if (t < S[1] + 0.1) return 1;
-  if (t < S[1] + 0.9) return 1 + eio(ramp(t, S[1] + 0.1, S[1] + 0.9));
-  if (t < S[1] + 1.7) return 2;
-  if (t < S[1] + 2.4) return 2 + eio(ramp(t, S[1] + 1.7, S[1] + 2.4));
-  if (t < S[2] + 0.1) return 3;
-  if (t < S[2] + 1.2) return 3 + 4 * eio(ramp(t, S[2] + 0.1, S[2] + 1.2));
-  if (t < S[2] + 2.1) return 7;
-  if (t < S[2] + 2.8) return 7 + eio(ramp(t, S[2] + 2.1, S[2] + 2.8));
-  if (t < A.conv + 0.3) return 8;
-  return 8 + 2 * eio(ramp(t, A.conv + 0.3, A.conv + 2.0));
+  const S = A.s, e = (a, b) => eio(ramp(t, a, b));
+  if (t < S[1]) return e(S[0] + MV, S[0] + MV + 0.7);
+  if (t < S[1] + MV) return 1 + e(S[1] + 0.2, S[1] + 0.8);
+  if (t < S[2]) return 2 + e(S[1] + MV, S[1] + MV + 0.7);
+  if (t < S[2] + MV) return 3 + 4 * e(S[2] + 0.2, S[2] + 1.0);
+  if (t < A.conv + 0.3) return 7 + e(S[2] + MV, S[2] + MV + 0.7);
+  return 8 + 2 * e(A.conv + 0.3, A.conv + 2.0);
 }
 
-// the call-out for each step
-const CALLS = [
-  { n: "it. 1", lead: `led by the swarm’s best <i style="color:var(--G)">g</i>`, sr: "SR 11%", role: "Q", op: "add", change: "Quality Assurance Specialist", note: "“Introduce the Quality Assurance Specialist role and add a verification step for the accommodations.”", call: `<i>c</i><sub>g</sub><i>r</i><sub>g</sub>(<i>g</i> − <i>x</i>) = LLM<sub>glob</sub>(<i>x</i>, <i>g</i>, <i>f</i>)` },
-  { n: "it. 3", lead: `led by its own best <i style="color:var(--P)">p*</i>`, sr: "SR 22%", role: "A", op: "add", change: "a verification step for the Accommodation Coordinator", note: "“Add verification step to confirm accommodations meet preferences and budget.”", call: `<i>c</i><sub>p</sub><i>r</i><sub>p</sub>(<i>p</i>* − <i>x</i>) = LLM<sub>pers</sub>(<i>x</i>, <i>p</i>*, <i>f</i>)` },
-  { n: "it. 8", lead: `away from a failed edit <i style="color:var(--F)">F</i>`, sr: "SR 33%", role: "Q", op: "mod", change: "Quality Assurance Specialist enforces the budget", note: "“Update Quality Assurance Specialist to ensure budget compliance.”", call: `<i>c</i><sub>f</sub><i>r</i><sub>f</sub><i>F</i>(<i>v</i>) = LLM<sub>fail</sub>(<i>v</i>, <i>f</i>, <i>f</i>′)` }
+// ============================================================== the close-up: one LLM call per step, laid open
+// App. E.1: what LLM_glob, LLM_pers and LLM_fail were given, the flaw each
+// found, and the edit each proposed from the update prompt's operations
+// (App. D: Add / Modify / Delete Role; Add Step, Modify Input / Output, Delete Step).
+const W7 = [
+  { key: "G", c: "var(--G)", it: 1, who: "learn from the swarm’s best <i>g</i>",
+    fm: `<i>c</i><sub>g</sub><i>r</i><sub>g</sub>(<i>g</i> − <i>x</i>) = LLM<sub>glob</sub>(<i>x</i>, <i>g</i>, <i>f</i>)`,
+    ref: `<span>g, the swarm’s best team</span>${["Pl", "A", "R", "I"].map(r => tileSvg(r, 15)).join("")}`,
+    quote: `its Travel Plan Integrator: <mark>“Review the entire plan for consistency and completeness.”</mark>`, vs: "team <i>x</i> has no such review",
+    flaw: "No final review checks that every constraint is met before the plan is confirmed.",
+    op: ["role", "Add"], pay: `<span class="opn">Add Role</span><b>Quality Assurance Specialist</b>: reviews the entire plan against all constraints before it is final` },
+  { key: "P", c: "var(--P)", it: 3, who: "learn from its own best <i>p</i>*",
+    fm: `<i>c</i><sub>p</sub><i>r</i><sub>p</sub>(<i>p</i>* − <i>x</i>) = LLM<sub>pers</sub>(<i>x</i>, <i>p</i>*, <i>f</i>)`,
+    ref: `<span>p*, this team at its best so far</span>${["T", "A", "R", "At", "Q", "I"].map(r => tileSvg(r, 15)).join("")}`,
+    quote: `its Accommodation Coordinator: <mark>“Verify minimum stay requirements for all accommodations.”</mark>`, vs: "team <i>x</i> no longer checks the options against the user",
+    flaw: "A missing step: the accommodations are not cross-checked against the user’s requirements.",
+    op: ["step", "Add"], pay: `<span class="opn">Add Step</span><b>after step 2</b>: the Accommodation Coordinator cross-verifies the options against user requirements` },
+  { key: "F", c: "var(--F)", it: 8, who: "learn from a failed edit <i>F</i>",
+    fm: `<i>c</i><sub>f</sub><i>r</i><sub>f</sub><i>F</i>(<i>v</i>) = LLM<sub>fail</sub>(<i>v</i>, <i>f</i>, <i>f</i>′)`,
+    ref: `<span>an earlier edit, Modify Role, that did not help</span>`,
+    quote: `<s>QA: “Review all outputs from previous roles for consistency and completeness.”</s>`, vs: "the success rate stayed at 22%",
+    flaw: "The QA policy has no concrete check, so budget errors still slip through.",
+    op: ["role", "Modify"], pay: `<span class="opn">Modify Role</span><b>Quality Assurance Specialist</b>: a mandatory checklist that every output is accurate, complete and within budget` }
 ];
-// add / modify, drawn (Source Serif 4 has no ⊕ or ✎)
-const OPI = {
-  add: `<svg width="13" height="13" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="var(--honeyd)" stroke-width="1.5"/><path d="M7 4v6M4 7h6" stroke="var(--honeyd)" stroke-width="1.5" stroke-linecap="round"/></svg>`,
-  mod: `<svg width="13" height="13" viewBox="0 0 24 24"><path d="M4 20l4.5-1.2L19.4 7.9a2 2 0 0 0-2.8-2.8L5.7 16l-1.2 4z" fill="none" stroke="var(--honeyd)" stroke-width="2.2" stroke-linejoin="round"/></svg>`
-};
-const callEls = CALLS.map(c => {
-  const d = document.createElement("div");
-  d.innerHTML = `<div class="ch"><span class="n">${c.n}</span><span>${c.lead}</span><span class="sr">${c.sr}</span></div><div class="cx">${OPI[c.op]}${tileSvg(c.role, 16)}<span>${c.change}</span></div><div class="cn">${c.note}</div>`;
-  return d.innerHTML;
+const OPS7 = { role: ["Add", "Modify", "Delete"], step: ["Add", "Modify input", "Modify output", "Delete"] };
+const llmSteps = W7.map(w => {
+  const d = document.createElement("div"); d.className = "step"; d.style.setProperty("--c", w.c);
+  const menu = Object.entries(OPS7).map(([k, ops]) => `<span class="k">${k}</span><span class="ch7">${ops.map(o => `<span class="op7${w.op[0] === k && w.op[1] === o ? " pick" : ""}">${o}</span>`).join("")}</span>`).join("");
+  d.innerHTML = `<div class="hd"><span class="fm" style="color:${w.c}">${w.fm}</span><span class="who">it. ${w.it} · ${w.who}</span></div>
+    <div class="sec" style="top:48px"><div class="lab7"><em>1</em>compare</div><div><div class="ref">${w.ref}</div><div class="quote">${w.quote}</div><div class="vs">${w.vs}</div></div></div>
+    <div class="sec" style="top:140px"><div class="lab7"><em>2</em>flaw</div><div class="flaw7">${w.flaw}</div></div>
+    <div class="sec" style="top:188px"><div class="lab7"><em>3</em>edit <i>v</i></div><div><div class="menu">${menu}</div><div class="pay">${w.pay}</div></div></div>`;
+  $("llm").appendChild(d); return d;
 });
-// where each call-out sits (screen), chosen per step to stay clear of the arrows
-const CALLPOS = [[452, 286], [452, 286], [452, 286]];
+// team x as its workflow; a row joins when its step's edit lands
+const ROWS7 = [
+  { r: "T", name: "Transportation Planner", sub: "transportation plan" },
+  { r: "A", name: "Accommodation Coordinator", sub: "accommodation plan" },
+  { r: "A", name: "Accommodation Coordinator", sub: "cross-verifies against user requirements", add: 1 },
+  { r: "R", name: "Restaurant Advisor", sub: "restaurant recommendations" },
+  { r: "At", name: "Attraction Specialist", sub: "attraction recommendations" },
+  { r: "Q", name: "Quality Assurance Specialist", sub: "reviews the whole plan before it is final", add: 0, mod: 2, sub2: "a mandatory checklist, within budget" },
+  { r: "I", name: "Travel Plan Integrator", sub: "the final travel plan" }
+];
+const rowEls = ROWS7.map(rw => {
+  const d = document.createElement("div"); d.className = "row7";
+  d.innerHTML = `<span class="hi"></span><span class="nb"></span>${tileSvg(rw.r, 20)}<span class="tx"><b>${rw.name}</b><span class="sub"><span class="s1">${rw.sub}</span>${rw.sub2 ? `<span class="s2">${rw.sub2}</span>` : ""}</span></span>`;
+  $("rows").appendChild(d); return { d, hi: d.querySelector(".hi"), nb: d.querySelector(".nb"), s1: d.querySelector(".s1"), s2: d.querySelector(".s2") };
+});
+function workbench(t, gF) {
+  const k = wbVis(t);
+  $("wb").style.opacity = k * gF;
+  const slide = 1 - eout(k);
+  $("team").style.transform = `translateX(${slide * -14}px)`; $("llm").style.transform = `translateX(${slide * 14}px)`;
+  // the LLM card: one step at a time; compare, then the flaw, then the edit picked from the menu
+  llmSteps.forEach((d, j) => {
+    const s0 = A.s[j], s1 = A.s[j + 1] || A.conv;
+    d.style.opacity = ramp(t, s0 - 0.3, s0 + 0.1) * (1 - ramp(t, s0 + WB + 0.3, s0 + WB + 0.4));
+    const sec = [ramp(t, s0 + 0.25, s0 + 0.6), ramp(t, s0 + 1.05, s0 + 1.4), ramp(t, s0 + 1.8, s0 + 2.15)];
+    d.querySelectorAll(".sec").forEach((e, q) => { e.style.opacity = sec[q]; e.style.transform = `translateY(${(1 - eout(sec[q])) * 5}px)`; });
+    const pick = ramp(t, s0 + 2.3, s0 + 2.55);
+    d.querySelectorAll(".op7.pick").forEach(e => e.classList.toggle("on", pick > 0.5));
+    d.querySelector(".pay").style.opacity = pick;
+  });
+  // the team: rows make room for the new ones; numbers follow the workflow order
+  const it = iterAt(t), n = Math.min(10, Math.floor(it + 1e-6));
+  $("itn").textContent = "it. " + n; $("srn").textContent = "SR " + SR[n] + "%";
+  let y = 36, num = 0;
+  ROWS7.forEach((rw, q) => {
+    const e = rowEls[q];
+    const pres = rw.add === undefined ? 1 : eio(ramp(t, A.s[rw.add + 1] - 0.1, A.s[rw.add + 1] + 0.5));
+    e.d.style.top = y + "px"; e.d.style.opacity = rw.add === undefined ? 1 : clamp((pres - 0.6) / 0.4); e.d.style.transform = `scale(${0.96 + 0.04 * pres})`;
+    if (pres > 0.5) num++;
+    e.nb.textContent = num;
+    const flash = t0 => ramp(t, t0, t0 + 0.3) * (1 - ramp(t, t0 + 1.4, t0 + 2.0));
+    e.hi.style.opacity = Math.max(rw.add === undefined ? 0 : flash(A.s[rw.add + 1] + 0.2), rw.mod === undefined ? 0 : flash(A.s[rw.mod] + MV));
+    if (e.s2) { const m = ramp(t, A.s[rw.mod] + AP, A.s[rw.mod] + AP + 0.4); e.s1.style.opacity = 1 - m; e.s2.style.opacity = m; }
+    y += 37 * pres;
+  });
+}
 
 // ============================================================== seek
 function arrowFrom(path, x1, y1, x2, y2, k) {
@@ -438,6 +540,7 @@ function seek(t) {
   const it = iterAt(t);
   const close = ramp(t, A.dock, A.dock + 1.0) * (1 - ramp(t, A.conv, A.conv + 1.0));
   const res = eio(ramp(t, A.res, A.res + 1.0));
+  const wbk = wbVis(t);
   const stepK = A.s.map((s, k) => ramp(t, s, s + 0.3) * (1 - ramp(t, (A.s[k + 1] || A.conv) - 0.25, (A.s[k + 1] || A.conv) + 0.05)));
 
   // ---- the opening
@@ -456,7 +559,7 @@ function seek(t) {
     let ord = tm.roles, n = ord.length, qk = 1;
     const tx = {};
     if (tm.focal) {
-      qk = eio(ramp(t, A.s[0] + 2.1, A.s[0] + 2.7));
+      qk = eio(ramp(t, A.s[0] + AP, A.s[0] + AP + 0.6));
       const x5 = r => -cardW(5) / 2 + PAD + TILE / 2 + ["T", "A", "R", "At", "I"].indexOf(r) * (TILE + GAP);
       const x6 = r => -cardW(6) / 2 + PAD + TILE / 2 + ord.indexOf(r) * (TILE + GAP);
       ord.forEach(r => tx[r] = r === "Q" ? x6("Q") : lerp(x5(r), x6(r), qk));
@@ -480,7 +583,7 @@ function seek(t) {
     tm.g.setAttribute("transform", `translate(${x},${y}) scale(${Math.max(0.001, ap)})`);
     tm.g.style.opacity = clamp(ap) * focusDim * resDim * gF;
     // the failed edit flashes red on the card
-    tm.flash.style.opacity = tm.focal ? 0.22 * Math.sin(Math.PI * ramp(t, A.s[2] + 1.15, A.s[2] + 1.75)) : 0;
+    tm.flash.style.opacity = 0;
     // τ, then the flaw each team was scored with
     const [sx, sy] = P(x, y + CH / 2);
     tm.tau.style.left = sx + "px"; tm.tau.style.top = sy + 7 + "px";
@@ -503,60 +606,60 @@ function seek(t) {
   });
   ripples.forEach((r, k) => { const p = ramp(t, A.best + 0.15 + k * 0.28, A.best + 1.35 + k * 0.28); r.setAttribute("cx", gpos[0]); r.setAttribute("cy", gpos[1]); r.setAttribute("r", 30 + p * 150); r.style.opacity = (p > 0 && p < 1 ? (1 - p) * 0.55 : 0) * gF; });
 
-  // ---- the focal team's three steps
-  const F = teams[FOCAL], [fx, fy] = F.pos, fw = F.w, Gt = teams[GBEST];
-  // step 1: the pull toward g
-  const a1 = ramp(t, A.s[0] + 0.45, A.s[0] + 0.95) * (1 - ramp(t, A.s[0] + 1.6, A.s[0] + 1.9));
-  {
-    const [ex, ey, ux, uy] = edgePoint(fx, fy, fw, CH, gpos[0] - fx, gpos[1] - fy, 6);
-    arrowFrom(fArr.G, ex, ey, ex + ux * 62, ey + uy * 62, eout(a1)); fArr.G.style.opacity *= a1 * gF;
-  }
-  // step 2: own best p* (where it scored 11%), then the pull back toward it
-  const pm = ramp(t, A.s[1] + 0.6, A.s[1] + 1.0) * (1 - ramp(t, A.conv, A.conv + 0.6));
-  const pp = TEAMS[FOCAL].path[1];
-  pMark.setAttribute("transform", `translate(${pp[0]},${pp[1]}) scale(${Math.max(0.001, eback(clamp(pm * 1.3)))})`); pMark.style.opacity = pm * (1 - res) * gF;
-  { const [sx, sy] = P(pp[0], pp[1]); pLab.style.left = sx - 14 + "px"; pLab.style.top = sy + "px"; pLab.style.opacity = pm * (1 - ramp(t, A.s[2], A.s[2] + 0.4)) * gF; }
-  const a2 = ramp(t, A.s[1] + 0.95, A.s[1] + 1.35) * (1 - ramp(t, A.s[1] + 1.75, A.s[1] + 2.0));
-  {
-    const [ex, ey, ux, uy] = edgePoint(fx, fy, fw, CH, pp[0] - fx, pp[1] - fy, 6);
-    const L = Math.max(0, Math.hypot(pp[0] - ex, pp[1] - ey) - 13);
-    arrowFrom(fArr.P, ex, ey, ex + ux * L, ey + uy * L, eout(a2)); fArr.P.style.opacity *= a2 * gF;
-  }
-  // step 3: the failed edit at it. 7 stays behind as F; the update moves away from it
-  const fpp = TEAMS[FOCAL].path[7];
-  const fm = ramp(t, A.s[2] + 1.35, A.s[2] + 1.7) * (1 - ramp(t, A.conv, A.conv + 0.6));
-  fMark.setAttribute("transform", `translate(${fpp[0]},${fpp[1] + 34}) scale(${Math.max(0.001, eback(clamp(fm * 1.3)))})`); fMark.style.opacity = fm * (1 - res) * gF;
-  { const [sx, sy] = P(fpp[0], fpp[1] + 34); fLab.style.left = sx - 16 + "px"; fLab.style.top = sy + "px"; fLab.style.opacity = fm * (1 - ramp(t, A.conv, A.conv + 0.4)) * gF; }
-  const a3 = ramp(t, A.s[2] + 1.75, A.s[2] + 2.1) * (1 - ramp(t, A.s[2] + 2.6, A.s[2] + 2.9));
-  {
-    const [ex, ey, ux, uy] = edgePoint(fx, fy, fw, CH, fx - fpp[0], fy - (fpp[1] + 34), 6);
-    arrowFrom(fArr.F, ex, ey, ex + ux * 46, ey + uy * 46, eout(a3)); fArr.F.style.opacity *= a3 * gF;
-  }
-  // v: the move the LLM settles on, drawn just before the team takes it
-  const moves = [[0, 1, A.s[0] + 1.0, A.s[0] + 1.9], [2, 3, A.s[1] + 1.35, A.s[1] + 2.0], [7, 8, A.s[2] + 2.0, A.s[2] + 2.75]];
-  let vk = 0, vseg = null;
-  moves.forEach(([u0, u1, t0, t1]) => { const k = ramp(t, t0, t0 + 0.3) * (1 - ramp(t, t1 - 0.2, t1)); if (k > vk) { vk = k; vseg = [u0, u1, t0]; } });
-  if (vseg) {
-    const p0 = TEAMS[FOCAL].path[vseg[0]], p1 = TEAMS[FOCAL].path[vseg[1]];
-    const [ex, ey, ux, uy] = edgePoint(p0[0], p0[1], fw, CH, p1[0] - p0[0], p1[1] - p0[1], 4);
-    const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) * 0.75;
-    arrowFrom(fArr.V, ex, ey, ex + ux * L, ey + uy * L, eout(ramp(t, vseg[2], vseg[2] + 0.3)));
-    fArr.V.style.opacity *= vk * gF;
-    vLab.setAttribute("x", ex + ux * L * 0.55 - uy * 9); vLab.setAttribute("y", ey + uy * L * 0.55 + ux * 9 + 4); vLab.style.opacity = vk * gF;
-  } else { fArr.V.style.opacity = 0; vLab.style.opacity = 0; }
+  // ---- the focal card keeps up with the close-up
+  const F = teams[FOCAL], [fx, fy] = F.pos;
   // the verification loops on the Accommodation Coordinator, the budget policy on the QA
   F.loops.forEach((lg, k) => {
-    const tA = k ? A.s[1] + 2.2 : A.s[0] + 2.4, p = eback(ramp(t, tA, tA + 0.45));
+    const tA = A.s[1] + AP + 0.2, p = k ? 0 : eback(ramp(t, tA, tA + 0.45));
     const ax = (F.tiles.A && parseFloat(F.tiles.A.getAttribute("transform").match(/translate\(([-\d.]+)/)[1])) || 0;
-    lg.setAttribute("transform", `translate(${ax + (k ? 8 : -8)},${-CH / 2 + 7}) scale(${Math.max(0.001, p)})`); lg.style.opacity = clamp(p);
+    lg.setAttribute("transform", `translate(${ax},${-CH / 2 + 7}) scale(${Math.max(0.001, p)})`); lg.style.opacity = clamp(p);
   });
   {
     const qx = parseFloat(F.tiles.Q.getAttribute("transform").match(/translate\(([-\d.]+)/)[1]);
-    const [sx, sy] = P(fx + qx, fy + CH / 2); const p = ramp(t, A.s[2] + 2.55, A.s[2] + 2.9);
-    pol.style.left = sx + "px"; pol.style.top = sy + 5 + "px"; pol.style.opacity = p * (1 - res) * gF; pol.style.transform = `translate(-50%, ${(1 - eout(p)) * 4}px)`;
+    const [sx, sy] = P(fx + qx, fy + CH / 2); const p = ramp(t, A.s[2] + AP + 0.2, A.s[2] + AP + 0.6);
+    pol.style.left = sx + "px"; pol.style.top = sy + 5 + "px"; pol.style.opacity = p * (1 - res) * (1 - wbk) * gF; pol.style.transform = `translate(-50%, ${(1 - eout(p)) * 4}px)`;
   }
-  // the swarm's best: its integrator's line, while it leads
-  { const [sx, sy] = P(Gt.pos[0], Gt.pos[1] + CH / 2); gQ.style.left = sx + "px"; gQ.style.top = sy + 9 + "px"; gQ.style.opacity = ramp(t, A.s[0] + 0.5, A.s[0] + 0.9) * (1 - ramp(t, A.s[1] - 0.2, A.s[1] + 0.2)) * gF; }
+  // ---- the move: after each LLM card, the team moves along v on the landscape
+  {
+    const FP = TEAMS[FOCAL].path, gp = at(TEAMS[GBEST].path, it), w = F.w;
+    Object.values(guide).forEach(g => g.style.opacity = 0); vArr.style.opacity = 0; vPill.style.opacity = 0; srPill.style.opacity = 0;
+    MOVE.forEach((m, j) => {
+      const s0 = A.s[j], s1 = A.s[j + 1] || A.conv;
+      const on = ramp(t, s0 + WB, s0 + WB + 0.4) * (1 - ramp(t, s1 - 0.5, s1 - 0.1));
+      if (on <= 0) return;
+      const a = FP[m.from], b = FP[m.to];
+      // the guide: toward g, back toward p*, away from F
+      const tgt = m.key === "G" ? gp : m.key === "P" ? FP[1] : [a[0], a[1] + 34];
+      const dx = m.key === "F" ? a[0] - tgt[0] : tgt[0] - a[0], dy = m.key === "F" ? a[1] - tgt[1] : tgt[1] - a[1];
+      const g1 = ramp(t, s0 + WB + 0.15, s0 + WB + 0.5);
+      const [ex, ey, ux, uy] = edgePoint(a[0], a[1], w, CH, dx, dy, 6);
+      const L = m.key === "P" ? Math.max(0, Math.hypot(tgt[0] - ex, tgt[1] - ey) - 14) : 50;
+      arrowFrom(guide[m.key], ex, ey, ex + ux * L, ey + uy * L, eout(g1));
+      guide[m.key].style.opacity = g1 * on * (1 - ramp(t, s0 + MV + 0.2, s0 + MV + 0.7)) * gF;
+      // v: the edit, drawn as the move it makes
+      const v1 = ramp(t, s0 + WB + 0.4, s0 + WB + 0.8);
+      const [vx, vy, vux, vuy] = edgePoint(a[0], a[1], w, CH, b[0] - a[0], b[1] - a[1], 4);
+      const VL = Math.max(18, Math.hypot(b[0] - a[0], b[1] - a[1]) * 0.95);
+      arrowFrom(vArr, vx, vy, vx + vux * VL, vy + vuy * VL, eout(v1));
+      vArr.style.opacity = v1 * on * (1 - ramp(t, s0 + MV + 0.5, s0 + MV + 0.9)) * gF;
+      // v's label sits beside the arrow, on the side away from where the team came from
+      const side = m.key === "F" ? 1 : -1, ox = side * vuy * 24, oy = -side * vux * 24;
+      const [px, py] = P(vx + vux * VL * 0.55 + ox, vy + vuy * VL * 0.55 + oy);
+      vPill.innerHTML = `<i>v</i>${m.v}`; vPill.style.setProperty("--c", m.c);
+      vPill.style.left = px + "px"; vPill.style.top = py + "px"; vPill.style.transform = ox >= 0 ? "translate(0, -50%)" : "translate(-100%, -50%)";
+      vPill.style.opacity = v1 * on * (1 - ramp(t, s0 + MV + 0.2, s0 + MV + 0.45)) * gF;
+      // the score it reaches
+      const sp = ramp(t, s0 + MV + 0.6, s0 + MV + 0.9) * (1 - ramp(t, s1 - 0.6, s1 - 0.3));
+      const [qx, qy] = P(F.pos[0] + w / 2 + 6, F.pos[1] - CH / 2 - 4);
+      srPill.textContent = m.sr; srPill.style.left = qx + "px"; srPill.style.top = qy + "px"; srPill.style.opacity = sp * on * gF;
+    });
+    const pOn = ramp(t, A.s[1] + WB + 0.1, A.s[1] + WB + 0.5) * (1 - ramp(t, A.s[2] - 0.5, A.s[2] - 0.1));
+    MARK.p.setAttribute("transform", `translate(${FP[1][0]},${FP[1][1]}) scale(${Math.max(0.001, eback(clamp(pOn * 1.3)))})`); MARK.p.style.opacity = pOn * gF;
+    { const [sx, sy] = P(FP[1][0], FP[1][1]); mLab.p.style.left = sx - 16 + "px"; mLab.p.style.top = sy + "px"; mLab.p.style.opacity = pOn * (1 - ramp(t, A.s[1] + MV, A.s[1] + MV + 0.3)) * gF; }
+    const fOn = ramp(t, A.s[2] + WB + 0.1, A.s[2] + WB + 0.5) * (1 - ramp(t, A.conv - 0.5, A.conv - 0.1));
+    MARK.f.setAttribute("transform", `translate(${FP[7][0]},${FP[7][1] + 34}) scale(${Math.max(0.001, eback(clamp(fOn * 1.3)))})`); MARK.f.style.opacity = fOn * gF;
+    { const [sx, sy] = P(FP[7][0], FP[7][1] + 34); mLab.f.style.left = sx - 16 + "px"; mLab.f.style.top = sy + "px"; mLab.f.style.opacity = fOn * gF; }
+  }
 
   // ---- the update rule: centred, then docked under the swarm
   {
@@ -575,11 +678,11 @@ function seek(t) {
     document.querySelectorAll("#sa > .t0").forEach(e => { if (e.id !== "saL" && e.id !== "saR") e.style.opacity = ramp(t, A.eq + 0.7, A.eq + 1.1); });
     // which term is at work: g at it. 1, p* at it. 3, F at it. 8; all of them as the swarm converges
     const allOn = ramp(t, A.conv, A.conv + 0.5);
-    const act = { G: stepK[0], P: stepK[1], F: stepK[2], X: 0 };
+    const act = { G: stepK[0], P: stepK[1], F: stepK[2], X: Math.max(...A.s.map(s0 => ramp(t, s0 + AP - 0.1, s0 + AP + 0.2) * (1 - ramp(t, s0 + AP + 1.4, s0 + AP + 1.8)))) };
     ["F", "P", "G", "X"].forEach((key, j) => {
       const tm = EQ.terms[key], appear = key === "X" ? ramp(t, A.eq + 2.5, A.eq + 2.9) : ramp(t, A.eq + 0.9 + j * 0.35, A.eq + 1.3 + j * 0.35);
       const lit = Math.max(act[key], allOn);
-      tm.el.style.opacity = appear * (dk > 0.5 ? 0.5 + 0.5 * Math.max(lit, key === "X" ? allOn : 0, 1 - close) : 1);
+      tm.el.style.opacity = appear * (dk > 0.5 ? 0.5 + 0.5 * Math.max(lit, 1 - close) : 1);
       tm.el.style.transform = `translateY(${(1 - eout(appear)) * 8}px)`;
       tm.hl.style.opacity = lit * dk;
       tm.gl.style.opacity = ramp(t, A.eq + 1.9 + j * 0.2, A.eq + 2.3 + j * 0.2);
@@ -596,19 +699,8 @@ function seek(t) {
     bg.style.opacity = ap * out * gF;
   }
 
-  // ---- the call-out of the current step
-  {
-    let k = -1, v = 0; stepK.forEach((s, j) => { if (s > v) { v = s; k = j; } });
-    const call = $("call");
-    if (k >= 0) {
-      if (call.dataset.k !== String(k)) { call.innerHTML = callEls[k]; call.dataset.k = k; }
-      const sh = ramp(t, A.s[k] + 2.3, A.s[k] + 2.7); // what changed, once the team has moved
-      call.querySelector(".cx").style.opacity = sh; call.querySelector(".cn").style.opacity = sh;
-      call.querySelector(".sr").style.opacity = sh;
-      call.style.left = CALLPOS[k][0] + "px"; call.style.top = CALLPOS[k][1] + "px";
-      call.style.opacity = v * gF; call.style.transform = `translateY(${(1 - eout(v)) * 8}px)`;
-    } else call.style.opacity = 0;
-  }
+  // ---- the close-up
+  workbench(t, gF);
 
   // ---- the result
   $("res").style.opacity = gF;
@@ -618,7 +710,7 @@ function seek(t) {
   const nm = ramp(t, A.res + 1.3, A.res + 1.7); const num = $("res").querySelector(".num"); num.style.opacity = nm; num.style.transform = `translateY(${(1 - eout(nm)) * 10}px)`;
   const bp = eout(ramp(t, A.res + 1.7, A.res + 2.7)); $("b1").style.width = 32.2 / 40 * 100 * bp + "%"; $("b2").style.width = 8.9 / 40 * 100 * bp + "%";
   const tkp = ramp(t, A.res + 2.6, A.res + 3.1); const take = $("res").querySelector(".take"); take.style.opacity = tkp; take.style.transform = `translateY(${(1 - eout(tkp)) * 6}px)`;
-  $("world").style.filter = res > 0 ? `blur(${2.5 * res}px)` : "none";
+  const blur = Math.max(2.5 * res, 3.5 * wbk); $("world").style.filter = blur > 0.01 ? `blur(${blur}px)` : "none"; $("world").style.opacity = 1 - 0.45 * wbk;
   $("land").style.opacity = parseFloat($("land").style.opacity) * (1 - 0.6 * res);
 }
 
