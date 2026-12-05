@@ -19,17 +19,6 @@ profile_photo: /assets/img/avatar/alps-chest-square.jpg
 subtitle_source: Sunset
 subtitle_source_by: Caroline Polachek
 
-# A song at the foot of the page (_includes/song_player.liquid): a little record beside the
-# visitor globe that plays the 30-second Apple Music preview on a click, never on its own.
-# preview, apple and cover come from the iTunes Search API (Happiness is a butterfly,
-# from Norman Fucking Rockwell!); the cover is saved in assets/img/music/.
-song_player:
-  song: Happiness is a butterfly
-  artist: Lana Del Rey
-  preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/35/a7/1d/35a71d3f-e086-d51d-7063-835f19f1beae/mzaf_18187205917829236026.plus.aac.p.m4a
-  apple: https://music.apple.com/us/album/happiness-is-a-butterfly/1474669063?i=1474669295
-  cover: /assets/img/music/happiness-is-a-butterfly.jpg
-
 selected_papers: true # includes a list of papers marked as "selected={true}"
 
 announcements:

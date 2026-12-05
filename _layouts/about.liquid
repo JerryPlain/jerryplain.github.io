@@ -158,9 +158,9 @@ layout: default
   <script src="{{ '/assets/js/photo-strip.js' | relative_url | bust_file_cache }}" defer></script>
 
   {% comment %}
-    The finale: the visitor globe alone at the foot of the page, and the
-    little record (song_player.liquid) beside it on the right, level with
-    the globe; on narrow screens the record sits above the globe instead.
+    The finale: the visitor globe alone at the foot of the page. The little
+    record (song_player.liquid) can sit beside it again: it shows when the
+    page sets `song_player` (removed 2026-12-05).
   {% endcomment %}
   <div class="pg-finale">
     {% if page.song_player %}
