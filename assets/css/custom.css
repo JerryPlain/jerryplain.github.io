@@ -1343,13 +1343,14 @@ html[data-theme="dark"] .chat-cta:hover {
   color: var(--pg-text);
 }
 /* The authors, always shown under the title (title, authors, venue, as in a
-   reference): the names quiet and evenly wrapped, my own picked out in baby
+   reference): the names quiet, each line filled, my own picked out in baby
    blue (after liyitang22.github.io), then the equal-contribution note. */
 .rc__authors {
   margin: 0 0 0.45rem;
   font-size: var(--fs-small);
   line-height: 1.7;
-  text-wrap: pretty;
+  /* plain wrapping: each line fills up to the last whole name that fits */
+  text-wrap: wrap;
   color: var(--pg-muted);
 }
 /* A name never breaks across two lines */
