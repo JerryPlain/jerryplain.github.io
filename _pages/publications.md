@@ -11,6 +11,8 @@ nav_order: 3
 
 <!-- Bibsearch Feature -->
 
+{% include pub_stars.liquid %}
+
 {% include bib_search.liquid %}
 
 <div class="publications">

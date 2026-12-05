@@ -24,6 +24,5 @@ Every project in _data/open_source.yml as a research card
       {% endfor %}
     </ol>
   {% endfor %}
-  {% include star_ask.liquid %}
 </div>
 <script src="{{ '/assets/js/projects.js' | relative_url | bust_file_cache }}" defer></script>

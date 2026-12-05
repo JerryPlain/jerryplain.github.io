@@ -47,6 +47,8 @@ I am Shijie Zhou, a Master's student in Robotics, Cognition, Intelligence at the
 
 The question that drives me: _how can we build a scalable robot-learning flywheel that unifies perception, whole-body control and dexterous manipulation?_
 
+<details class="pg-beyond">
+<summary>Beyond academics and research…</summary>
 <p class="pg-hobbies">
   Away from the lab, I enjoy
   <span class="pg-hobby"><i class="fa-solid fa-headphones" aria-hidden="true"></i>music</span>,
@@ -57,3 +59,4 @@ The question that drives me: _how can we build a scalable robot-learning flywhee
   and my
   <a class="pg-hobbies__link" href="https://jerryplain.github.io/photography/">photography gallery</a>.
 </p>
+</details>

@@ -20,10 +20,50 @@ layout: default
       >
     </div>
     <div class="pg-intro__body">
+      {% comment %}
+        The name in English and Chinese, crossfading every 10 s (after
+        liyitang22.github.io); the pill switches at once and stops the
+        rotation. Noto Serif SC is fetched for these three characters only.
+      {% endcomment %}
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@800&text=%E5%91%A8%E4%B8%96%E6%9D%B0&display=swap"
+      >
       <h1 class="pg-intro__name">
-        {{ site.first_name }}
-        {{ site.last_name }}
+        <span class="pg-intro__names">
+          <span class="pg-intro__en">
+            {{- site.first_name }}
+            {{ site.last_name -}}
+          </span>
+          <span class="pg-intro__zh" lang="zh-Hans" aria-hidden="true">周世杰</span>
+        </span>
+        <button class="pg-intro__lang" type="button" aria-label="See my Chinese name">中文</button>
       </h1>
+      <script>
+        (function () {
+          var h = document.currentScript.previousElementSibling;
+          var btn = h.querySelector('.pg-intro__lang'),
+            en = h.querySelector('.pg-intro__en'),
+            zh = h.querySelector('.pg-intro__zh');
+          function set(isZh) {
+            h.classList.toggle('is-zh', isZh);
+            en.setAttribute('aria-hidden', isZh ? 'true' : 'false');
+            zh.setAttribute('aria-hidden', isZh ? 'false' : 'true');
+            btn.textContent = isZh ? 'EN' : '中文';
+            btn.setAttribute('aria-label', isZh ? 'See my English name' : 'See my Chinese name');
+          }
+          var timer = null;
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            timer = setInterval(function () {
+              if (document.visibilityState === 'visible') set(!h.classList.contains('is-zh'));
+            }, 10000);
+          }
+          btn.addEventListener('click', function () {
+            clearInterval(timer);
+            set(!h.classList.contains('is-zh'));
+          });
+        })();
+      </script>
       {% if page.subtitle %}
         <p class="pg-intro__motto">
           <span class="pg-intro__quote">{{ page.subtitle | strip_html }}</span>
@@ -58,6 +98,7 @@ layout: default
       <h2 class="pg-section__title" data-reveal>
         <a href="{{ '/publications/' | relative_url }}">Research</a>
       </h2>
+      {% include pub_stars.liquid %}
       <div class="research">
         {% bibliography --template research_card --group_by none --query @*[selected=true]* %}
       </div>
@@ -85,7 +126,6 @@ layout: default
           {% endfor %}
         </ol>
       </div>
-      {% include star_ask.liquid %}
       <p class="pg-more" data-reveal>
         <a href="{{ '/projects/' | relative_url }}">All projects <span aria-hidden="true">&rarr;</span></a>
       </p>

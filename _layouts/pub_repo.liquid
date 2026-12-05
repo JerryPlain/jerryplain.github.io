@@ -1,0 +1,12 @@
+---
+---
+{% comment %}
+  One paper's GitHub repository, for the stars total over all publications
+  (assets/js/projects.js): rendered by jekyll-scholar through
+  `{% bibliography --template pub_repo --group_by none %}` into a hidden list,
+  so the home page counts the papers it does not show as well.
+{% endcomment %}
+{%- if entry.code contains 'github.com/' -%}
+  {%- assign pr = entry.code | split: 'github.com/' | last | remove: '.git' | split: '/' -%}
+  <span data-pub-repo="{{ pr[0] }}/{{ pr[1] }}"></span>
+{%- endif -%}
