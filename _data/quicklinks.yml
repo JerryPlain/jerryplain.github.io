@@ -4,8 +4,9 @@
 # An entry with an empty `url` renders as a greyed-out placeholder that holds
 # its spot in the row — fill the url in and it becomes a live link.
 #
-# `icon` is a Font Awesome 7 or Academicons class. `glyph` is text shown in
-# place of an icon, for marks Font Awesome has no icon for.
+# `icon` is a Font Awesome 7 or Academicons class. `svg` names an icon in
+# _includes/icons/ (drawn in the text colour like the others), for marks
+# Font Awesome has no icon for; `glyph` is text shown in place of an icon.
 
 - label: CV
   icon: fa-regular fa-file-lines
@@ -30,7 +31,7 @@
 # RedNote opens a QR card image rather than a profile page — the pattern
 # tx-leo.github.io uses for that network.
 - label: RedNote
-  glyph: 小红书
+  svg: xiaohongshu
   url: /assets/img/rednote.jpg
 
 - label: Twitter

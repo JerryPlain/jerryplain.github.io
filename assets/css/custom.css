@@ -1004,6 +1004,16 @@ html[data-theme="dark"] .post article a:where(:not(.quicklink, .thumbnail-hover-
 .quicklink i.ai {
   font-size: 1.12em;
 }
+/* an icon Font Awesome lacks (RedNote's 小红书 tile, after Simple Icons, CC0),
+   in the text colour like the rest */
+.quicklink__svg {
+  display: inline-flex;
+  font-size: 1.02em;
+  transform: translateY(1px);
+}
+.quicklink__svg svg {
+  display: block;
+}
 .quicklink__glyph {
   font-size: 0.8em;
   letter-spacing: 0.02em;
@@ -1283,23 +1293,21 @@ html[data-theme="dark"] .chat-cta:hover {
 }
 .rc__role {
   position: absolute;
-  top: 16px;
-  left: 16px;
+  top: 14px;
+  left: 14px;
   z-index: 2;
-  padding: 4px 12px;
+  padding: 1px 9px;
   border-radius: 999px;
-  /* baby blue, the site's own sky, bright against the navy clips */
-  background: linear-gradient(135deg, rgb(214 234 252 / 0.96), rgb(170 207 243 / 0.96));
+  /* a quiet label: dark glass with a baby-blue line and baby-blue text */
+  background: rgb(14 20 28 / 0.5);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  border: 1px solid rgb(255 255 255 / 0.6);
-  color: #17426e;
-  font-size: var(--fs-small);
-  font-weight: 600;
-  line-height: 1.25rem;
-  box-shadow:
-    0 2px 10px rgb(0 0 0 / 0.22),
-    0 0 0 3px rgb(var(--pg-sky-rgb) / 0.18);
+  border: 1px solid rgb(162 204 244 / 0.38);
+  color: #bcdcf8;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.15rem;
   pointer-events: none;
 }
 .rc__authors sup {
@@ -1837,10 +1845,10 @@ html[data-theme="dark"] .rc__links a {
     scroll-snap-align: center;
   }
   .rc__role {
-    top: 12px;
-    left: 12px;
-    padding: 2px 10px;
-    font-size: 0.75rem;
+    top: 10px;
+    left: 10px;
+    padding: 0 8px;
+    font-size: 0.6875rem;
   }
   .rc {
     flex-direction: column;

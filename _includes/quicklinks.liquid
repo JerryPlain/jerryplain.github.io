@@ -7,7 +7,7 @@
   <div class="quicklinks">
     {% for link in site.data.quicklinks %}
       {% capture link_inner %}
-        {% if link.icon %}<i class="{{ link.icon }}" aria-hidden="true"></i>{% elsif link.glyph %}<span class="quicklink__glyph" aria-hidden="true">{{ link.glyph }}</span>{% endif %}
+        {% if link.icon %}<i class="{{ link.icon }}" aria-hidden="true"></i>{% elsif link.svg %}{% capture icon_file %}icons/{{ link.svg }}.svg{% endcapture %}<span class="quicklink__svg" aria-hidden="true">{% include {{ icon_file }} %}</span>{% elsif link.glyph %}<span class="quicklink__glyph" aria-hidden="true">{{ link.glyph }}</span>{% endif %}
         <span>{{ link.label }}</span>
       {% endcapture %}
       {% if link.url and link.url != '' %}
