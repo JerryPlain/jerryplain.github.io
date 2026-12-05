@@ -43,9 +43,7 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I am Shijie Zhou, a Master's student in Robotics, Cognition, Intelligence at the [Technical University of Munich](https://www.tum.de/en/). I work on **robot learning, embodied intelligence and learning-based control**, towards general-purpose robots that act reliably in the real world.
-
-The question that drives me: _how can we build a scalable robot-learning flywheel that unifies perception, whole-body control and dexterous manipulation?_
+I am Shijie Zhou, a Master's student in Robotics, Cognition, Intelligence at the [Technical University of Munich](https://www.tum.de/en/). My research goal is a scalable robot-learning flywheel for general-purpose robots that act reliably in the real world. I am particularly interested in **embodied intelligence**, from perception to **learning-based whole-body control** and **dexterous manipulation**.
 
 <details class="pg-beyond">
 <summary>Beyond academics and research…</summary>
