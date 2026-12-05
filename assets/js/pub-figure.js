@@ -144,7 +144,10 @@
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-label", alt || "Figure");
     var card = document.createElement("figure");
-    card.className = "pub-lightbox__card" + (isVideo ? " pub-lightbox__card--video" : "");
+    card.className =
+      "pub-lightbox__card" +
+      (isVideo ? " pub-lightbox__card--video" : "") +
+      (cardClip && cardClip.closest(".rc:not(.rc--project)") ? " pub-lightbox__card--navy" : "");
     var media;
     if (isVideo) {
       media = document.createElement("video");

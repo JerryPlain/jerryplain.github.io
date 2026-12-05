@@ -4,9 +4,10 @@ Sources of the looping teaser clips on the paper cards (Research on the home
 page, /publications/). Each page is a deterministic animation: `seek(t)` draws
 the frame for time `t`, so a headless browser can step through it frame by
 frame. Open a page with `?play` to watch it live, or `?t=12.5` for one frame;
-add `&theme=dark` for the night cut. Each clip is cut twice, on the homepage's
-day paper and on its night navy, and the card shows the one that matches the
-page (`preview_dark` and friends in papers.bib).
+add `&theme=dark` for the night cut. The site shows the night cut (navy
+ground) in both themes, since 2026-12-05; the day cut is kept here for previews
+only. (research_card.liquid can still switch cuts by theme with `preview_dark`
+and friends in papers.bib.)
 
 | Page | Clip | Poster frame |
 | --- | --- | --- |
@@ -23,7 +24,7 @@ Render and encode (headless Chrome with `--remote-debugging-port=9222`, Docker):
 
 Render one clip at a time: two tabs capturing at once can corrupt a frame.
 
-then copy `out/<name>.mp4`, `<name>-hd.mp4` and `<name>.jpg` (and the `-night` set) to
+then copy the `-night` set (`out/<name>-night.mp4`, `-night-hd.mp4`, `-night.jpg`) to
 `assets/img/publication_preview/`. The card URLs are content-hashed, so a
 re-cut clip reaches returning visitors. Don't commit `frames_*/` or `out/`.
 
