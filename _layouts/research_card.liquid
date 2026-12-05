@@ -19,10 +19,10 @@
   Review"; with no badge and no venue the pill says "Preprint"),
   author_note (shown after the authors), venue + venue_year, tldr, website, pdf / doi /
   url / arxiv, code (with a live GitHub star count when it is a GitHub
-  repository, _includes/gh_star.liquid), poster (URL or a file in
-  assets/pdf/), video. The Cite button shows the paper's arXiv BibTeX from
-  _data/arxiv_bibtex.json. role and abstract are not shown: the author
-  list and its note say the first, the TL;DR stands in for the second.
+  repository, _includes/gh_star.liquid). The links are four at most:
+  Website, arXiv, Code and Star. role, abstract, poster, video and the
+  BibTeX are not shown: the author list and its note say the first, the
+  TL;DR stands in for the second, and the website carries the rest.
 {% endcomment %}
 
 {% comment %} Title target and the "Paper" link: the same rules as _layouts/bib.liquid {% endcomment %}
@@ -173,61 +173,22 @@
     {% if entry.tldr %}
       <p class="rc__tldr">TL;DR: {{ entry.tldr }}</p>
     {% endif %}
-    {% comment %}
-      Links: the paper's own first, then Code, Cite and Star, the star count
-      last where it stands out. Cite shows the BibTeX entry exactly as arXiv
-      exports it (arxiv.org/bibtex/<id>), kept unchanged in
-      _data/arxiv_bibtex.json.
-    {% endcomment %}
-    {% assign arxiv_bib = null %}
-    {% if entry.arxiv %}
-      {% assign arxiv_bib = site.data.arxiv_bibtex[entry.arxiv] %}
-    {% endif %}
+    {% comment %} Links: Website, arXiv, Code, and Star with its live count, last where it stands out {% endcomment %}
     {% capture rc_links %}
       {%- if entry.website -%}
         <a href="{{ entry.website }}"><i class="fa-solid fa-globe" aria-hidden="true"></i>Website</a>
       {%- endif -%}
-      {%- if paper_url != '' and paper_url != entry.website -%}
-        <a href="{{ paper_url }}"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Paper</a>
-      {%- endif -%}
-      {%- if entry.arxiv and paper_url != entry.arxiv -%}
+      {%- if entry.arxiv -%}
         <a href="https://arxiv.org/abs/{{ entry.arxiv }}"><i class="ai ai-arxiv" aria-hidden="true"></i>arXiv</a>
-      {%- endif -%}
-      {%- if entry.poster -%}
-        {%- if entry.poster contains '://' -%}
-          {%- assign poster_url = entry.poster -%}
-        {%- else -%}
-          {%- assign poster_url = entry.poster | prepend: '/assets/pdf/' | relative_url -%}
-        {%- endif -%}
-        <a href="{{ poster_url }}"><i class="fa-regular fa-image" aria-hidden="true"></i>Poster</a>
-      {%- endif -%}
-      {%- if entry.video and entry.video contains '://' -%}
-        <a href="{{ entry.video }}"><i class="fa-regular fa-circle-play" aria-hidden="true"></i>Video</a>
       {%- endif -%}
       {%- if entry.code -%}
         <a href="{{ entry.code }}"><i class="fa-solid fa-code" aria-hidden="true"></i>Code</a>
-      {%- endif -%}
-      {%- if arxiv_bib -%}
-        <button type="button" class="rc__more" aria-expanded="false" aria-controls="{{ entry.key }}-cite">
-          <i class="fa-solid fa-quote-right" aria-hidden="true"></i>Cite
-        </button>
-      {%- endif -%}
-      {%- if entry.code -%}
         {%- include gh_star.liquid url=entry.code -%}
       {%- endif -%}
     {% endcapture %}
     {% assign rc_links = rc_links | strip %}
     {% if rc_links != '' %}
       <div class="rc__links">{{ rc_links }}</div>
-    {% endif %}
-    {% if arxiv_bib %}
-      <div class="rc__panel rc__panel--cite" id="{{ entry.key }}-cite" hidden>
-        <p class="rc__cite-note">
-          BibTeX from <a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv:{{ entry.arxiv }}</a>:
-        </p>
-        <button type="button" class="rc__copy" data-copy="{{ entry.key }}-bib">Copy</button>
-        <pre id="{{ entry.key }}-bib"><code>{{ arxiv_bib | escape }}</code></pre>
-      </div>
     {% endif %}
   </div>
 </article>

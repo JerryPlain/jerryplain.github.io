@@ -52,14 +52,17 @@
 
 (function () {
   var links = document.querySelectorAll("[data-gh-repo]");
-  // every publication's repository, for the stars total (_includes/pub_stars.liquid)
-  var pubRepos = [];
-  document.querySelectorAll("[data-pub-repo]").forEach(function (el) {
-    var r = el.getAttribute("data-pub-repo").toLowerCase();
-    if (pubRepos.indexOf(r) < 0) pubRepos.push(r);
+  // the repositories behind each stars total, by group (_includes/stars_total.liquid)
+  var groups = {};
+  var totalRepos = [];
+  document.querySelectorAll("[data-total-repo]").forEach(function (el) {
+    var r = el.getAttribute("data-total-repo").toLowerCase();
+    var g = (groups[el.getAttribute("data-group")] = groups[el.getAttribute("data-group")] || []);
+    if (g.indexOf(r) < 0) g.push(r);
+    if (totalRepos.indexOf(r) < 0) totalRepos.push(r);
   });
-  var summary = document.querySelector(".pub-stars");
-  if (!links.length && !pubRepos.length) return;
+  var summaries = document.querySelectorAll(".pub-stars[data-group]");
+  if (!links.length && !totalRepos.length) return;
   var EVERY = 60 * 1000; // poll interval while the page is open
   var FRESH = 20 * 1000; // counts this recent are not asked for again
   var pausedUntil = 0;
@@ -100,24 +103,27 @@
     var repo = link.getAttribute("data-gh-repo").toLowerCase();
     (byRepo[repo] = byRepo[repo] || []).push(link);
   });
-  pubRepos.forEach(function (r) {
+  totalRepos.forEach(function (r) {
     byRepo[r] = byRepo[r] || [];
   });
   var repos = Object.keys(byRepo);
   var counts = {};
 
-  // the line under the headings: shown once every publication's repository has a count
+  // each line under the headings: shown once every repository in its group has a count
   function total() {
-    if (!summary || !pubRepos.length) return;
-    var sum = 0;
-    for (var i = 0; i < pubRepos.length; i++) {
-      if (typeof counts[pubRepos[i]] !== "number") return;
-      sum += counts[pubRepos[i]];
-    }
-    summary.querySelector(".pub-stars__n").textContent = sum.toLocaleString("en-US");
-    summary.querySelector(".pub-stars__k").textContent = pubRepos.length;
-    summary.querySelector(".pub-stars__unit").textContent = pubRepos.length === 1 ? "repository" : "repositories";
-    summary.hidden = false;
+    summaries.forEach(function (line) {
+      var repos = groups[line.getAttribute("data-group")] || [];
+      if (!repos.length) return;
+      var sum = 0;
+      for (var i = 0; i < repos.length; i++) {
+        if (typeof counts[repos[i]] !== "number") return;
+        sum += counts[repos[i]];
+      }
+      line.querySelector(".pub-stars__n").textContent = sum.toLocaleString("en-US");
+      line.querySelector(".pub-stars__k").textContent = repos.length;
+      line.querySelector(".pub-stars__unit").textContent = repos.length === 1 ? "repository" : "repositories";
+      line.hidden = false;
+    });
   }
 
   function apply(repo, n) {

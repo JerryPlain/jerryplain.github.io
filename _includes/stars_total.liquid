@@ -1,0 +1,36 @@
+{% comment %}
+  One line with the GitHub stars of a whole group of repositories, live
+  (after liyitang22.github.io). include.group:
+    pub  every entry in papers.bib with a GitHub `code` link
+         (_layouts/pub_repo.liquid), under Research and on /publications/
+    oss  every project in _data/open_source.yml, under Open-Source Projects
+         and on /projects/
+  Both lists are built from the data, so a page counts what it does not show
+  too. assets/js/projects.js fetches the counts, keeps them live and unhides
+  the line once every repository in the group has a count.
+{% endcomment %}
+{% if include.group == 'oss' %}
+  {% assign stars_label = 'All open-source projects' %}
+{% else %}
+  {% assign stars_label = 'All publications' %}
+{% endif %}
+<p class="pub-stars" data-group="{{ include.group }}" hidden aria-live="polite">
+  <i class="fa-solid fa-star" aria-hidden="true"></i>
+  <span>{{ stars_label }}:</span>
+  <strong class="pub-stars__n"></strong>
+  <span>stars across</span>
+  <strong class="pub-stars__k"></strong>
+  <span class="pub-stars__unit">repositories</span>
+</p>
+<div class="pub-stars__repos" hidden>
+  {%- if include.group == 'oss' -%}
+    {%- for p in site.data.open_source -%}
+      {%- if p.code contains 'github.com/' -%}
+        {%- assign pr = p.code | split: 'github.com/' | last | remove: '.git' | split: '/' -%}
+        <span data-total-repo="{{ pr[0] }}/{{ pr[1] }}" data-group="oss"></span>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- else -%}
+    {% bibliography --template pub_repo --group_by none %}
+  {%- endif -%}
+</div>

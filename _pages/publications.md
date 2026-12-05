@@ -11,7 +11,7 @@ nav_order: 3
 
 <!-- Bibsearch Feature -->
 
-{% include pub_stars.liquid %}
+{% include stars_total.liquid group='pub' %}
 
 {% include bib_search.liquid %}
 

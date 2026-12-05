@@ -3,7 +3,9 @@ layout: default
 ---
 {% comment %}
   Home page, "paper & glass" (after wenlixiao.com): the portrait beside the
-  intro, then News, Research and Background as frosted cards on warm paper.
+  intro, then News, Research and Open-Source Projects as frosted cards on
+  warm paper. (The Background timeline left the home page on 2026-12-05; it
+  is still _includes/background_timeline.liquid, and /experience/ has it all.)
   Styles: assets/css/custom.css. Behaviour (scroll reveal, news box,
   timeline): assets/js/home-effects.js.
 {% endcomment %}
@@ -98,7 +100,7 @@ layout: default
       <h2 class="pg-section__title" data-reveal>
         <a href="{{ '/publications/' | relative_url }}">Research</a>
       </h2>
-      {% include pub_stars.liquid %}
+      {% include stars_total.liquid group='pub' %}
       <div class="research">
         {% bibliography --template research_card --group_by none --query @*[selected=true]* %}
       </div>
@@ -119,6 +121,7 @@ layout: default
       <h2 class="pg-section__title" data-reveal>
         <a href="{{ '/projects/' | relative_url }}">Open-Source Projects</a>
       </h2>
+      {% include stars_total.liquid group='oss' %}
       <div class="research">
         <ol class="rc-list">
           {% for p in oss %}
@@ -131,15 +134,6 @@ layout: default
       </p>
     </section>
     <script src="{{ '/assets/js/projects.js' | relative_url | bust_file_cache }}" defer></script>
-  {% endif %}
-
-  {% if site.data.experience %}
-    <section class="pg-section" id="background">
-      <h2 class="pg-section__title" data-reveal>
-        <a href="{{ '/experience/' | relative_url }}">Background</a>
-      </h2>
-      <div data-reveal>{% include background_timeline.liquid %}</div>
-    </section>
   {% endif %}
 
   {% comment %}

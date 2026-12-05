@@ -15,6 +15,8 @@ Every project in _data/open_source.yml as a research card
 
 {% assign by_year = site.data.open_source | group_by: 'year' | sort: 'name' | reverse %}
 
+{% include stars_total.liquid group='oss' %}
+
 <div class="projects-page">
   {% for group in by_year %}
     <h2 class="rc-year">{{ group.name }}</h2>

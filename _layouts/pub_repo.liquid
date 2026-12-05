@@ -8,5 +8,5 @@
 {% endcomment %}
 {%- if entry.code contains 'github.com/' -%}
   {%- assign pr = entry.code | split: 'github.com/' | last | remove: '.git' | split: '/' -%}
-  <span data-pub-repo="{{ pr[0] }}/{{ pr[1] }}"></span>
+  <span data-total-repo="{{ pr[0] }}/{{ pr[1] }}" data-group="pub"></span>
 {%- endif -%}
