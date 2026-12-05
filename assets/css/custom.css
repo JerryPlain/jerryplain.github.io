@@ -601,7 +601,6 @@ footer.sticky-bottom a:hover {
 .pg-card,
 .chat-invite,
 .rc,
-.tl__card,
 .news--page .news-list,
 .experience__entry {
   background: var(--pg-card);
@@ -1251,15 +1250,18 @@ html[data-theme="dark"] .chat-cta:hover {
   z-index: 2;
   padding: 4px 12px;
   border-radius: 999px;
-  background: rgb(10 10 12 / 0.78);
+  /* baby blue, the site's own sky, bright against the navy clips */
+  background: linear-gradient(135deg, rgb(214 234 252 / 0.96), rgb(170 207 243 / 0.96));
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  border: 1px solid rgb(255 255 255 / 0.16);
-  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.6);
+  color: #17426e;
   font-size: var(--fs-small);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.25rem;
-  box-shadow: 0 2px 10px rgb(0 0 0 / 0.18);
+  box-shadow:
+    0 2px 10px rgb(0 0 0 / 0.22),
+    0 0 0 3px rgb(var(--pg-sky-rgb) / 0.18);
   pointer-events: none;
 }
 .rc__authors sup {
@@ -1332,8 +1334,9 @@ html[data-theme="dark"] .chat-cta:hover {
   font-style: italic;
   color: var(--pg-faint);
 }
-/* Under the Research and Publications headings: the GitHub stars of every
-   publication's code, live (assets/js/projects.js; _includes/pub_stars.liquid) */
+/* Under the Research and Open-Source Projects headings (and atop
+   /publications/ and /projects/): the GitHub stars of a whole group of
+   repositories, live (assets/js/projects.js; _includes/stars_total.liquid) */
 .pub-stars {
   display: flex;
   flex-wrap: wrap;
@@ -1891,12 +1894,6 @@ html[data-theme="dark"] .rc__links a {
    Pill tabs, then either a vertical rail (below 1024px, or without JS) or, once
    home-effects.js adds .tl--chart, a horizontal axis with one coloured bar
    per entry and the cards pinned above and below it. */
-.tl__tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 32px;
-}
 .tl__tab {
   padding: 0.5rem 1rem;
   border-radius: 999px;
@@ -1951,82 +1948,7 @@ html[data-theme="dark"] .tl__tab.is-active {
 }
 
 /* The card, shared by both layouts */
-.tl__card {
-  display: flex;
-  gap: 12px;
-  padding: 16px;
-  border-radius: 16px;
-  transition:
-    transform 0.3s var(--pg-ease),
-    box-shadow 0.3s ease,
-    opacity 0.3s ease;
-}
-.tl__logo {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgb(var(--pg-shade-rgb) / 0.07);
-  overflow: hidden;
-}
-.tl__logo img {
-  display: block;
-  max-width: 32px;
-  max-height: 32px;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-.tl__text {
-  min-width: 0;
-}
 /* a dot in the entry's colour ties each card to its bar */
-.tl__dates::before {
-  content: "";
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin: 0 7px 1px 0;
-  border-radius: 50%;
-  background: var(--tl-color, var(--pg-accent-soft));
-  vertical-align: middle;
-}
-.tl__dates {
-  font-size: var(--fs-small);
-  line-height: 1.35;
-  font-variant-numeric: tabular-nums;
-  color: var(--pg-muted);
-}
-.tl__role {
-  margin-top: 2px;
-  font-size: var(--fs-meta);
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--pg-ink);
-}
-.tl__org {
-  font-size: var(--fs-small);
-  line-height: 1.4;
-  color: var(--pg-text);
-}
-.tl__org a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-.tl__org a:hover {
-  color: var(--pg-accent);
-}
-.tl__people {
-  margin-top: 6px;
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  color: var(--pg-faint);
-}
 
 /* Vertical rail (default) */
 .tl__list {
@@ -2080,23 +2002,8 @@ html[data-theme="dark"] .tl__tab.is-active {
   margin: 0;
   z-index: 1;
 }
-.tl--chart .tl__card {
-  height: 100%;
-  box-shadow: 0 4px 20px rgb(var(--pg-shade-rgb) / 0.06);
-}
-html[data-theme="dark"] .tl--chart .tl__card {
-  box-shadow: 0 4px 24px rgb(0 0 0 / 0.2);
-}
 .tl--chart .tl__item:hover {
   z-index: 3;
-}
-.tl--chart .tl__item:hover .tl__card,
-.tl--chart .tl__item.is-hot .tl__card {
-  transform: translateY(-3px);
-  box-shadow: var(--pg-shadow-hover);
-}
-.tl--focus .tl__item:not(.is-hot) .tl__card {
-  opacity: 0.55;
 }
 .tl__svg {
   position: absolute;
@@ -3160,9 +3067,6 @@ html[data-theme="dark"] .ss-meter.is-on .ss-meter__bar i.on {
   transition:
     opacity 0.25s ease,
     background-color 0.2s ease;
-}
-.tl__tabs.ss-tabs {
-  margin-bottom: 28px;
 }
 .ss-year {
   padding-top: 8px;
