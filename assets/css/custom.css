@@ -1234,21 +1234,6 @@ html[data-theme="dark"] .chat-cta:hover {
    would otherwise outrank it: .rc__visual sets display further down, and
    on /publications/ main.css has ".publications ol.bibliography li
    .preview { display: inline-block }", which showed both cuts there. */
-.rc__media--themed {
-  background: #f4f7fa;
-}
-.rc__visual--night {
-  display: none !important;
-}
-:root[data-theme="dark"] .rc__media--themed {
-  background: #10161e;
-}
-:root[data-theme="dark"] .rc__visual--day {
-  display: none !important;
-}
-:root[data-theme="dark"] .rc__visual--night {
-  display: block !important;
-}
 .rc:hover .rc__media {
   transform: scale(1.02);
 }
