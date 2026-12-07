@@ -1,8 +1,7 @@
 ---
 ---
 {% comment %}
-  One research card (after wenlixiao.com): the teaser on the left with a
-  venue pill in its corner; on the right the title, the authors (always
+  One research card (after wenlixiao.com): the teaser on the left; on the right the title, the authors (always
   shown, my own name highlighted in baby blue, then the equal-contribution
   note), the venue, a one-line TL;DR and icon links. Rendered by jekyll-scholar through
   `{% bibliography --template research_card %}`, for the selected papers on
@@ -15,8 +14,6 @@
   preview_full, its HD cut, in the lightbox; preview_dark,
   preview_full_dark and preview_poster_dark are the same clip cut for the
   night theme, and CSS shows the one that matches the page),
-  badge (the pill's text when it is not the venue: "Preprint", "Under
-  Review"; with no badge and no venue the pill says "Preprint"),
   author_note (shown after the authors), venue + venue_year, tldr, website, pdf / doi /
   url / arxiv, code (with a live GitHub star count when it is a GitHub
   repository, _includes/gh_star.liquid). The links are four at most:
@@ -52,17 +49,6 @@
   {% capture venue_line %}{{ entry.venue }}, {{ venue_year }}{% endcapture %}
 {% else %}
   {% assign venue_line = venue_year %}
-{% endif %}
-
-{% comment %} The teaser's pill: the venue and year, or the paper's status {% endcomment %}
-{% if entry.badge %}
-  {% assign badge_text = entry.badge %}
-{% elsif entry.venue contains '(' %}
-  {% capture badge_text %}{{ venue_short }} {{ venue_year }}{% endcapture %}
-{% elsif entry.venue %}
-  {% capture badge_text %}{{ entry.venue }} {{ venue_year }}{% endcapture %}
-{% else %}
-  {% assign badge_text = 'Preprint' %}
 {% endif %}
 
 {% comment %} The author list, my own name marked; always shown, under the title {% endcomment %}
@@ -149,7 +135,6 @@
         alt="{{ entry.title | strip_html | escape }}"
       >
     {% endif %}
-    <span class="rc__role">{{ badge_text | strip }}</span>
     {% if preview_is_video %}
       <span class="rc__progress" aria-hidden="true"></span>
     {% endif %}

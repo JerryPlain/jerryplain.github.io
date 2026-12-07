@@ -5,7 +5,6 @@
 # its teaser.
 #
 #   title       the card title (links to `demo` if there is one, else `code`)
-#   area        the pill on the clip
 #   tagline     the blue line under the title, where a paper has its venue:
 #               robot · simulator · method, in that order on every card,
 #               short enough for one line in the phone pill (~36 characters)
@@ -26,7 +25,6 @@
   year: 2026
   selected: true
   title: "AiNexGym: Reinforcement Learning for Humanoid Locomotion"
-  area: Humanoid Locomotion
   tagline: Hiwonder AiNex · Genesis · PPO
   tldr: >-
     AiNexGym trains a 40 cm humanoid to walk with PPO in Genesis, traces the first policy's walk in
@@ -47,7 +45,6 @@
   year: 2026
   selected: true
   title: "DeepUS-Sim: Robotic Ultrasound Simulation from CBCT"
-  area: Robotic Ultrasound
   tagline: FR3 · Genesis · CT–US Registration
   tldr: >-
     DeepUS-Sim registers robot-collected ultrasound sweeps to the CBCT of a phantom, renders new
@@ -69,7 +66,6 @@
   year: 2026
   selected: true
   title: "SoftTwinBench: Benchmarking Vision-Identified Physics Twins for Soft Robot Control"
-  area: Soft Robotics
   tagline: Soft Gripper · PyBullet · MPC / RL
   tldr: >-
     SoftTwinBench identifies physics twins of a soft three-finger gripper from camera images and
