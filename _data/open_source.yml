@@ -45,15 +45,15 @@
   year: 2026
   selected: true
   title: "DeepUS-Sim: Robotic Ultrasound Simulation from CBCT"
-  tagline: FR3 · Genesis · CT–US Registration
+  tagline: FR3 · Genesis · CBCT–US Registration
   tldr: >-
     DeepUS-Sim registers robot-collected ultrasound sweeps to the CBCT of a phantom, renders new
-    labelled ultrasound views from the CT with physics-based and learned renderers, and tests whether
+    labelled ultrasound views from the CBCT with physics-based and learned renderers, and tests whether
     they help liver segmentation on real scans.
   takeaways:
-    - "Real ultrasound can be lined up with the CT pixel for pixel, so every frame gets its organ labels for free."
+    - "Real ultrasound can be lined up with the CBCT pixel for pixel, so every frame gets its organ labels for free."
     - "One simple constraint fixed a 10 cm error: the probe has to sit on the skin, so the registration puts it there."
-    - "Tilting the probe at real contact points gives new views (236 of them) that stay inside the CT and close to how the probe was really held."
+    - "Tilting the probe at real contact points gives new views (236 of them) that stay inside the CBCT and close to how the probe was really held."
     - "Making the images look real is the bottleneck: a classifier tells every renderer apart from real ultrasound. The learned one misses the darkening with depth, the physics one misses the texture."
     - "So the generated images do not improve segmentation yet; a renderer that passes these realism checks is the next step."
   code: https://github.com/JerryPlain/DeepUS-Sim
