@@ -61,6 +61,9 @@
       {%- endif -%}
       {%- if p.code -%}
         <a href="{{ p.code }}"><i class="fa-solid fa-code" aria-hidden="true"></i>Code</a>
+        {%- if p.dataset -%}
+          <a href="{{ p.dataset }}"><i class="fa-solid fa-database" aria-hidden="true"></i>Dataset</a>
+        {%- endif -%}
         <button
           type="button"
           class="rc__more"

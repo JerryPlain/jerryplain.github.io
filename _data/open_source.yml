@@ -10,7 +10,7 @@
 #               short enough for one line in the phone pill (~36 characters)
 #   tldr        what was done and how, after "TL;DR:" (like a paper's)
 #   takeaways   the key findings as short points, behind the Takeaways button
-#   code / demo links
+#   code / demo / dataset links (dataset: where the data can be downloaded)
 #   clip        the card's loop, in assets/video/projects/ (960x600)
 #   clip_hd     the same loop at 1472x920, opened when the clip is clicked
 #   poster      a still of the loop, in assets/img/projects/
@@ -20,6 +20,28 @@
 # title bar, captions or closing title. The one text kept is the row of
 # labels under DeepUS-Sim's four ultrasound panels, re-set in Source Serif 4
 # (the site's serif) in place of the trailer's own.
+
+- key: deepus-nav
+  year: 2026
+  selected: true
+  title: "DeepUS-Nav: Towards Fully Autonomous Robotic Ultrasound Navigation"
+  tagline: FR3 · CT-based US sim · Atlas vs WM
+  tldr: >-
+    DeepUS-Nav steers a robotic ultrasound probe to the imaging plane through L4 on patients it has
+    never seen, from B-mode frames and its own motion alone, and compares a representative atlas, which
+    places each view in a canonical spine frame, with latent world models that imagine the next view.
+  takeaways:
+    - "On 83 unseen patients both controllers find the target region, but the representative atlas ends over the right vertebra twice as often: 62.7% against 30.9%."
+    - "Anatomy beats appearance: what L4 looks like also fits L3 and L5, so the world model ends on the target vertebra about as often as random actions do."
+    - "The atlas imagines nothing and plans in 1.45 s per step, against 6.72 s for the world model."
+    - "A population prior has a floor: neither controller fixes the lateral offset, because where L4 lies across the body varies by about 20 mm between patients."
+    - "Moved unchanged to a Franka FR3 on a lumbar phantom, the atlas closed 70 mm to 1.2 mm along the spine; the world model drifted away."
+  code: https://github.com/JerryPlain/DeepUS-Nav
+  demo: https://jerryplain.github.io/DeepUS-Nav/
+  dataset: https://huggingface.co/collections/jerryplain13/deepus-nav-6b187a350eb69c71b14a4ee2
+  clip: deepus-nav.mp4
+  clip_hd: deepus-nav-hd.mp4
+  poster: deepus-nav.jpg
 
 - key: ainexgym
   year: 2026
