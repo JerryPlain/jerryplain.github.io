@@ -5,9 +5,11 @@
 # its teaser.
 #
 #   title       the card title (links to `demo` if there is one, else `code`)
-#   venue       optional: where the project's paper appeared (e.g. ICRA 2027),
-#               the blue line under the title, as on a publication card;
-#               left out until there is one, never a row of keywords
+#   topic       the blue pill under the title: the research topic, a few
+#               words and nothing else (the same topics as the news item)
+#   venue       optional: where the project's paper appeared (e.g. ICRA 2027);
+#               once set, the pill shows it in place of the topic, as on a
+#               publication card
 #   tldr        what was done and how, after "TL;DR:" (like a paper's)
 #   takeaways   the key findings as short points, behind the Takeaways button
 #   code / demo / dataset links (dataset: where the data can be downloaded)
@@ -25,6 +27,7 @@
   year: 2026
   selected: true
   title: "DeepUS-Nav: Towards Fully Autonomous Robotic Ultrasound Navigation"
+  topic: Robotic Ultrasound
   tldr: >-
     DeepUS-Nav steers a robotic ultrasound probe to the imaging plane through L4 on patients it has
     never seen, from B-mode frames and its own motion alone, and compares a representative atlas, which
@@ -46,6 +49,7 @@
   year: 2026
   selected: true
   title: "DeepUS-Sim: Robotic Ultrasound Simulation from CBCT"
+  topic: Robotic Ultrasound
   tldr: >-
     DeepUS-Sim registers robot-collected ultrasound sweeps to the CBCT of a phantom, renders new
     labelled ultrasound views from the CBCT with physics-based and learned renderers, and tests whether
@@ -66,6 +70,7 @@
   year: 2026
   selected: true
   title: "AiNexGym: Reinforcement Learning for Humanoid Locomotion"
+  topic: Humanoid Locomotion
   tldr: >-
     AiNexGym trains a 40 cm humanoid to walk with PPO in Genesis, traces the first policy's walk in
     circles to ten fixable problems, and measures what each fix is worth with ablations.
@@ -85,6 +90,7 @@
   year: 2026
   selected: true
   title: "SoftTwinBench: Benchmarking Vision-Identified Physics Twins for Soft Robot Control"
+  topic: Soft Robotics
   tldr: >-
     SoftTwinBench identifies physics twins of a soft three-finger gripper from camera images and
     benchmarks eight controllers that use them, from PID and MPC to PPO and SAC, on the simulator.

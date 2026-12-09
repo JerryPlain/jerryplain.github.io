@@ -1,6 +1,6 @@
 {% comment %}
   One open-source project as a research card (the markup and styles of
-  _layouts/research_card.liquid): a looping clip on the left; the title, the venue once the project's paper has one, the TL;DR and
+  _layouts/research_card.liquid): a looping clip on the left; the title, its topic (or the venue once the project's paper has one), the TL;DR and
   the links on the right; next to Code, a Star link with the repository's live star count,
   a Takeaways button that unfolds the key findings under the links, and a
   Cite button with the BibTeX entry (assets/js/projects.js). Clicking the clip opens the same loop in HD (assets/js/pub-figure.js),
@@ -39,8 +39,9 @@
     <h3 class="rc__title">
       <a href="{{ title_url }}">{{ p.title }}</a>
     </h3>
-    {% if p.venue %}
-      <div class="rc__venue">{{ p.venue }}</div>
+    {% assign pill = p.venue | default: p.topic %}
+    {% if pill %}
+      <div class="rc__venue">{{ pill }}</div>
     {% endif %}
     {% if p.tldr %}
       <p class="rc__tldr">TL;DR: {{ p.tldr }}</p>
