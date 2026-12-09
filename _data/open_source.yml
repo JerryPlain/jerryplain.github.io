@@ -43,26 +43,6 @@
   clip_hd: deepus-nav-hd.mp4
   poster: deepus-nav.jpg
 
-- key: ainexgym
-  year: 2026
-  selected: true
-  title: "AiNexGym: Reinforcement Learning for Humanoid Locomotion"
-  tagline: Hiwonder AiNex · Genesis · PPO
-  tldr: >-
-    AiNexGym trains a 40 cm humanoid to walk with PPO in Genesis, traces the first policy's walk in
-    circles to ten fixable problems, and measures what each fix is worth with ablations.
-  takeaways:
-    - "The RL algorithm was not the problem: the first policy failed because of the simulated robot, its motors and how the task was posed."
-    - "Simulate the robot that exists: hidden hip parts collided and the knees could bend backwards. Fixing both made the knees bend forward again."
-    - "A joint is a spring, not a switch: with stiff PD gains the motors sat at their torque limit 57% of the time; softer gains bring that down to 10%."
-    - "A policy only learns the commands it is given: the first one never saw a turn command, so it could not turn. Asking for turns took turn tracking from −3% to 76%."
-    - "Randomising friction, mass, motors and pushes is what stops the falls: from 56% of robots to none."
-  code: https://github.com/JerryPlain/AiNexGym
-  demo: https://jerryplain.github.io/AiNexGym/
-  clip: ainexgym.mp4
-  clip_hd: ainexgym-hd.mp4
-  poster: ainexgym.jpg
-
 - key: deepus-sim
   year: 2026
   selected: true
@@ -83,6 +63,26 @@
   clip: deepus-sim.mp4
   clip_hd: deepus-sim-hd.mp4
   poster: deepus-sim.jpg
+
+- key: ainexgym
+  year: 2026
+  selected: true
+  title: "AiNexGym: Reinforcement Learning for Humanoid Locomotion"
+  tagline: Hiwonder AiNex · Genesis · PPO
+  tldr: >-
+    AiNexGym trains a 40 cm humanoid to walk with PPO in Genesis, traces the first policy's walk in
+    circles to ten fixable problems, and measures what each fix is worth with ablations.
+  takeaways:
+    - "The RL algorithm was not the problem: the first policy failed because of the simulated robot, its motors and how the task was posed."
+    - "Simulate the robot that exists: hidden hip parts collided and the knees could bend backwards. Fixing both made the knees bend forward again."
+    - "A joint is a spring, not a switch: with stiff PD gains the motors sat at their torque limit 57% of the time; softer gains bring that down to 10%."
+    - "A policy only learns the commands it is given: the first one never saw a turn command, so it could not turn. Asking for turns took turn tracking from −3% to 76%."
+    - "Randomising friction, mass, motors and pushes is what stops the falls: from 56% of robots to none."
+  code: https://github.com/JerryPlain/AiNexGym
+  demo: https://jerryplain.github.io/AiNexGym/
+  clip: ainexgym.mp4
+  clip_hd: ainexgym-hd.mp4
+  poster: ainexgym.jpg
 
 - key: softtwinbench
   year: 2026
