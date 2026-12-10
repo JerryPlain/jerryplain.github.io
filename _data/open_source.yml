@@ -21,7 +21,9 @@
 # picture area only (y 132-948 of the 1920x1080 frame, cropped to 8:5): no
 # title bar, captions or closing title. The one text kept is the row of
 # labels under DeepUS-Sim's four ultrasound panels, re-set in Source Serif 4
-# (the site's serif) in place of the trailer's own.
+# (the site's serif) in place of the trailer's own. DeepUS-Nav is the
+# exception: its clip_hd is that repository's docs/assets/hero.mp4 as it is,
+# live panel included.
 
 - key: deepus-nav
   year: 2026
