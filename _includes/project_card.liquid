@@ -1,9 +1,11 @@
 {% comment %}
   One open-source project as a research card (the markup and styles of
   _layouts/research_card.liquid): a looping clip on the left; the title, its topic (or the venue once the project's paper has one), the TL;DR and
-  the links on the right; next to Code, a Star link with the repository's live star count,
-  a Takeaways button that unfolds the key findings under the links, and a
-  Cite button with the BibTeX entry (assets/js/projects.js). Clicking the clip opens the same loop in HD (assets/js/pub-figure.js),
+  the links on the right. Blog, the project's write-up, comes first: until
+  there is one it opens /blog/, which says "Coming soon".
+  Next to Code are a Cite button that unfolds the BibTeX entry under the
+  links and a Star link with the repository's live star count
+  (assets/js/projects.js). Clicking the clip opens the same loop in HD (assets/js/pub-figure.js),
   picked up where the card was. Data: _data/open_source.yml, passed in as
   `project`.
 {% endcomment %}
@@ -47,18 +49,9 @@
       <p class="rc__tldr">TL;DR: {{ p.tldr }}</p>
     {% endif %}
     <div class="rc__links">
+      <a href="{{ p.blog | default: '/blog/' | relative_url }}"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>Blog</a>
       {%- if p.demo -%}
         <a href="{{ p.demo }}"><i class="fa-solid fa-display" aria-hidden="true"></i>Demo</a>
-      {%- endif -%}
-      {%- if p.takeaways -%}
-        <button
-          type="button"
-          class="rc__more"
-          aria-expanded="false"
-          aria-controls="{{ p.key }}-takeaways"
-        >
-          <i class="fa-regular fa-lightbulb" aria-hidden="true"></i>Takeaways
-        </button>
       {%- endif -%}
       {%- if p.code -%}
         <a href="{{ p.code }}"><i class="fa-solid fa-code" aria-hidden="true"></i>Code</a>
@@ -76,15 +69,6 @@
         {%- include gh_star.liquid url=p.code -%}
       {%- endif -%}
     </div>
-    {% if p.takeaways %}
-      <div class="rc__panel" id="{{ p.key }}-takeaways" hidden>
-        <ul>
-          {% for t in p.takeaways %}
-            <li>{{ t }}</li>
-          {% endfor %}
-        </ul>
-      </div>
-    {% endif %}
     {% if p.code %}
       {% comment %} The same BibTeX entry as the repository's README and CITATION.cff {% endcomment %}
       {% assign name_part = p.title | split: ': ' | first %}

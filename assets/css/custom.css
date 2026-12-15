@@ -1,12 +1,13 @@
 /* Site customizations for Shijie's homepage — "paper & glass"
    ==========================================================================
-   After wenlixiao.com: a porcelain ground, a patch of baby-blue sky glowing
-   behind the top of the page, frosted glass cards with a soft slate-blue
-   shadow, Source Serif 4 for everything, and content that rises into place
+   After wenlixiao.com: a pale ground, a patch of sky glowing behind the top
+   of the page, frosted glass cards with a soft shadow, Source Serif 4 for everything, and content that rises into place
    as it scrolls in. Kept from the site's own style: the SZ monogram, the
-   baby-blue accent (caramel until 2026-11), the
    Caroline Polachek motto, the "Let's chat" card, the QR-code quick links
    and the visitor globe.
+
+   Two skies: apricot daylight on warm white by day (since 2026-12-15; baby
+   blue on porcelain before), a deep blue night with stars after dark.
 
    Map of this file:
      1. Tokens (light, then dark)
@@ -23,33 +24,35 @@
    `:root:root` outspecifies the theme's own `:root` block, which loads
    later; the dark block below outspecifies the theme's dark block too. */
 :root:root {
-  --pg-bg: #f4f7fa;
-  --pg-bg-rgb: 244 247 250;
+  --pg-bg: #faf8f5;
+  --pg-bg-rgb: 250 248 245;
   --pg-card: rgb(255 255 255 / 0.72);
   --pg-card-hover: rgb(255 255 255 / 0.9);
-  --pg-card-flat: #fafbfd; /* the card as an opaque colour, for edge fades */
+  --pg-card-flat: #fefdfb; /* the card as an opaque colour, for edge fades */
   --pg-pill: rgb(255 255 255 / 0.8);
   --pg-border: rgb(255 255 255 / 0.6);
   --pg-border-hi: rgb(255 255 255 / 0.85);
   --pg-shadow: 0 8px 40px rgb(var(--pg-shade-rgb) / 0.08), 0 2px 8px rgb(var(--pg-shade-rgb) / 0.04);
   --pg-shadow-hover: 0 12px 48px rgb(var(--pg-shade-rgb) / 0.14), 0 4px 12px rgb(var(--pg-shade-rgb) / 0.06);
   --pg-shadow-sm: 0 2px 8px rgb(var(--pg-shade-rgb) / 0.06);
-  --pg-ink: #1a2332;
-  --pg-text: #4a5568;
-  --pg-body: #374151;
-  --pg-muted: #6b7a8d;
-  --pg-faint: #8b95a5;
+  --pg-ink: #2a211a;
+  --pg-ink-rgb: 42 33 26;
+  --pg-text: #5a4e45;
+  --pg-body: #43382f;
+  --pg-muted: #817263;
+  --pg-faint: #a09385;
+  --pg-line-rgb: 160 147 133; /* the timeline's axis, ticks and year labels */
   --pg-rule: rgb(var(--pg-shade-rgb) / 0.09);
-  /* Baby blue in three strengths: --pg-sky is the colour itself (glow,
+  /* Apricot in three strengths: --pg-sky is the colour itself (glow,
      selection, highlighter); --pg-accent-soft a step deeper so small glyphs
-     and rules still register on paper; --pg-accent a denim deep enough to
-     read as text (5.1:1 on the paper). */
-  --pg-shade-rgb: 44 70 108; /* shadows: slate with a little blue in it */
-  --pg-sky-rgb: 178 213 246;
+     and rules still register on paper; --pg-accent a burnt orange deep
+     enough to read as text (4.8:1 on the paper). */
+  --pg-shade-rgb: 104 70 40; /* shadows: a soft brown */
+  --pg-sky-rgb: 255 217 182;
   --pg-sky: rgb(var(--pg-sky-rgb));
-  --pg-accent-rgb: 54 108 164;
+  --pg-accent-rgb: 171 87 27;
   --pg-accent: rgb(var(--pg-accent-rgb));
-  --pg-accent-soft-rgb: 118 174 228;
+  --pg-accent-soft-rgb: 240 168 108;
   --pg-accent-soft: rgb(var(--pg-accent-soft-rgb));
   --pg-glow-rgb: var(--pg-sky-rgb);
   --pg-glow-a: 0.62;
@@ -68,18 +71,18 @@
   --fs-small: 0.875rem;
   --fs-micro: 0.75rem;
 
-  --global-bg-color: #f4f7fa;
-  --global-text-color: #1a2332;
-  --global-text-color-light: #6b7a8d;
+  --global-bg-color: #faf8f5;
+  --global-text-color: #2a211a;
+  --global-text-color-light: #817263;
   --global-divider-color: rgb(var(--pg-shade-rgb) / 0.1);
   --global-card-bg-color: #ffffff;
-  --global-theme-color: #366ca4;
-  --global-hover-color: #366ca4;
+  --global-theme-color: #ab571b;
+  --global-hover-color: #ab571b;
   --global-footer-bg-color: transparent;
-  --global-footer-text-color: #8b95a5;
-  --global-footer-link-color: #6b7a8d;
-  --site-accent: #366ca4;
-  --site-heading-color: #1a2332;
+  --global-footer-text-color: #a09385;
+  --global-footer-link-color: #817263;
+  --site-accent: #ab571b;
+  --site-heading-color: #2a211a;
   --site-font-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
   --site-font-sans: var(--site-font-serif);
 }
@@ -100,10 +103,12 @@
   --pg-shadow-hover: 0 12px 48px rgb(0 0 0 / 0.32);
   --pg-shadow-sm: 0 2px 8px rgb(0 0 0 / 0.2);
   --pg-ink: rgb(255 255 255 / 0.9);
+  --pg-ink-rgb: 26 35 50;
   --pg-text: rgb(255 255 255 / 0.58);
   --pg-body: rgb(255 255 255 / 0.74);
   --pg-muted: rgb(255 255 255 / 0.45);
   --pg-faint: rgb(255 255 255 / 0.32);
+  --pg-line-rgb: 148 163 184;
   --pg-rule: rgb(255 255 255 / 0.07);
   --pg-shade-rgb: 0 0 0;
   --pg-sky-rgb: 162 204 244;
@@ -161,7 +166,7 @@ strong {
   background: rgb(var(--pg-sky-rgb) / 0.6);
 }
 
-/* Baby-blue daylight washing down from the top of the page and easing into
+/* Daylight (apricot; a blue glow at night) washing down from the top of the page and easing into
    the paper (one hue, cosine-eased stops, so there is no edge or band; it
    scrolls away with the intro rather than following the reader), and a
    faint paper grain over the whole ground. Both sit behind the content
@@ -508,7 +513,7 @@ html[data-theme="dark"] #navbar .navbar-brand.title::before {
   }
 }
 
-/* Reading-progress bar under the navbar: a hairline of baby blue */
+/* Reading-progress bar under the navbar: a hairline of sky */
 progress#progress {
   top: 64px;
   height: 2px;
@@ -958,6 +963,8 @@ html[data-theme="dark"] .pg-intro__bio a.pg-hobbies__link {
 }
 /* Underlined text links in prose. Research cards (.rc) keep their own
    plain titles and icon links, also on /publications/. */
+/* purgecss start ignore: the deploy's PurgeCSS cannot read :where(:not(…)) and
+   dropped the sub-page links' rules, so the live pages lost them */
 .pg-intro__bio a,
 .chat-invite a:not(.chat-cta),
 .news-entry__text a,
@@ -984,6 +991,7 @@ html[data-theme="dark"] .post article a:where(:not(.quicklink, .thumbnail-hover-
   color: var(--pg-accent);
   text-decoration-color: currentColor;
 }
+/* purgecss end ignore */
 
 /* Quick links: CV, Scholar, GitHub, LinkedIn, and the RedNote / WeChat QR
    cards. An entry still waiting on a URL holds its place, dashed. */
@@ -1048,7 +1056,7 @@ html[data-theme="dark"] .post article a:where(:not(.quicklink, .thumbnail-hover-
 .chat-invite__text b {
   color: var(--pg-ink);
 }
-/* The closing line is a personal aside: quieter, set off by a baby-blue rule */
+/* The closing line is a personal aside: quieter, set off by a sky rule */
 .chat-invite__note {
   grid-area: note;
   margin: 0;
@@ -1073,13 +1081,13 @@ html[data-theme="dark"] .post article a:where(:not(.quicklink, .thumbnail-hover-
   padding: 0.65rem 1.35rem;
   border-radius: 999px;
   border: 0;
-  background: rgb(26 35 50 / 0.92);
+  background: rgb(var(--pg-ink-rgb) / 0.92);
   color: #fff !important;
   font-size: var(--fs-meta);
   font-weight: 500;
   text-decoration: none !important;
   white-space: nowrap;
-  box-shadow: 0 2px 12px rgb(26 35 50 / 0.15);
+  box-shadow: 0 2px 12px rgb(var(--pg-ink-rgb) / 0.15);
   transition:
     background-color 0.25s ease,
     transform 0.25s var(--pg-ease),
@@ -1262,6 +1270,8 @@ html[data-theme="dark"] .chat-cta:hover {
    would otherwise outrank it: .rc__visual sets display further down, and
    on /publications/ main.css has ".publications ol.bibliography li
    .preview { display: inline-block }", which showed both cuts there. */
+/* the day cut's own paper, baked into the clips (they were cut for the
+   porcelain ground) */
 .rc__media--themed {
   background: #f4f7fa;
 }
@@ -1439,8 +1449,21 @@ html[data-theme="dark"] .rc__links .rc__star-count {
     transform: scale(1);
   }
 }
-/* Takeaways: a link-styled button; its panel unfolds under the links like
-   the Abstract panel on /publications/, the findings as short points */
+/* /blog/ before the first write-up: one quiet glass card */
+.blog-soon {
+  margin: 0;
+  padding: 4.5rem 1.5rem;
+  border: 1px solid var(--pg-border);
+  border-radius: 24px;
+  background: var(--pg-card);
+  box-shadow: var(--pg-shadow);
+  font-size: var(--fs-lead);
+  font-style: italic;
+  text-align: center;
+  color: var(--pg-muted);
+}
+/* Cite: a link-styled button; its panel unfolds under the links like the
+   Abstract panel on /publications/ */
 .rc__links .rc__more {
   display: inline-flex;
   align-items: center;
@@ -1449,7 +1472,7 @@ html[data-theme="dark"] .rc__links .rc__star-count {
   border: 0;
   background: none;
   font: inherit;
-  color: #4b5563;
+  color: var(--pg-text);
   cursor: pointer;
   transition: color 0.2s ease;
 }
@@ -1488,33 +1511,6 @@ html[data-theme="dark"] .rc__panel {
 .rc__panel.is-open {
   opacity: 1;
   transform: none;
-}
-.rc__panel ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.rc__panel li {
-  position: relative;
-  margin: 0;
-  padding-left: 16px;
-  font-size: var(--fs-small);
-  line-height: 1.7;
-  text-wrap: pretty;
-  color: var(--pg-text);
-}
-.rc__panel li + li {
-  margin-top: 6px;
-}
-.rc__panel li::before {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: 0.68em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--pg-accent-soft);
 }
 @media (max-width: 767.98px) {
   .rc__links .rc__more {
@@ -1588,7 +1584,7 @@ html[data-theme="dark"] .rc__panel {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #4b5563;
+  color: var(--pg-text);
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -1944,10 +1940,10 @@ html[data-theme="dark"] .tl__tab {
   color: var(--pg-ink);
 }
 .tl__tab.is-active {
-  background: rgb(26 35 50 / 0.9);
+  background: rgb(var(--pg-ink-rgb) / 0.9);
   border-color: transparent;
   color: #fff;
-  box-shadow: 0 2px 12px rgb(26 35 50 / 0.15);
+  box-shadow: 0 2px 12px rgb(var(--pg-ink-rgb) / 0.15);
 }
 html[data-theme="dark"] .tl__tab.is-active {
   background: rgb(255 255 255 / 0.9);
@@ -2064,7 +2060,7 @@ html[data-theme="dark"] .tl__tab.is-active {
   bottom: 12px;
   width: 2px;
   border-radius: 2px;
-  background: linear-gradient(180deg, rgb(148 163 184 / 0.45), rgb(148 163 184 / 0.12));
+  background: linear-gradient(180deg, rgb(var(--pg-line-rgb) / 0.45), rgb(var(--pg-line-rgb) / 0.12));
 }
 .tl__item {
   position: relative;
@@ -2125,7 +2121,7 @@ html[data-theme="dark"] .tl--chart .tl__card {
   z-index: 0;
 }
 .tl__axis {
-  stroke: rgb(148 163 184 / 0.28);
+  stroke: rgb(var(--pg-line-rgb) / 0.28);
   stroke-width: 2;
   stroke-linecap: round;
 }
@@ -2133,7 +2129,7 @@ html[data-theme="dark"] .tl__axis {
   stroke: rgb(255 255 255 / 0.08);
 }
 .tl__tick {
-  stroke: rgb(148 163 184 / 0.35);
+  stroke: rgb(var(--pg-line-rgb) / 0.35);
   stroke-width: 1;
 }
 /* Year labels just above the axis; the paper-coloured halo lets a dashed
@@ -2142,7 +2138,7 @@ html[data-theme="dark"] .tl__axis {
   font-family: var(--site-font-serif);
   font-size: 12px;
   font-weight: 600;
-  fill: #9aa3af;
+  fill: rgb(var(--pg-line-rgb));
   text-anchor: middle;
   paint-order: stroke;
   stroke: var(--pg-bg);
@@ -2743,10 +2739,12 @@ h2.exp-section i {
   line-height: 1.35;
   color: var(--pg-ink);
 }
-.post article .experience__org a {
+.post article .experience__org a,
+html[data-theme="dark"] .post article .experience__org a {
   text-decoration-color: transparent;
 }
-.post article .experience__entry:hover .experience__org a {
+.post article .experience__entry:hover .experience__org a,
+html[data-theme="dark"] .post article .experience__entry:hover .experience__org a {
   color: var(--pg-accent);
   text-decoration-color: currentColor;
 }
@@ -2770,6 +2768,10 @@ h2.exp-section i {
   font-size: 0.9rem;
   line-height: 1.55;
   color: var(--pg-faint);
+}
+/* people's names: still links, but without the underline */
+.post article .experience__note a {
+  text-decoration-line: none;
 }
 @media (max-width: 575px) {
   .experience__entry {
@@ -3306,8 +3308,11 @@ html[data-theme="dark"] .ss-meter.is-on .ss-meter__bar i.on {
   position: absolute;
   inset: 33%;
   border-radius: 50%;
-  background: radial-gradient(circle at 36% 30%, #d6e9f9, #86b6e0);
+  background: radial-gradient(circle at 36% 30%, #ffecdb, #f2b98a);
   box-shadow: 0 0 0 3px #0e1319;
+}
+html[data-theme="dark"] .ss-vinyl::before {
+  background: radial-gradient(circle at 36% 30%, #d6e9f9, #86b6e0);
 }
 /* light catching the grooves */
 .ss-vinyl::after {

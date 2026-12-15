@@ -1,7 +1,7 @@
 // The project and paper cards (_includes/project_card.liquid,
 // _layouts/research_card.liquid):
-//   1. the Takeaways and Cite buttons unfold their panel under the links,
-//      one at a time per card, and Copy puts the BibTeX on the clipboard;
+//   1. the Cite button unfolds its panel under the links, and Copy puts the
+//      BibTeX on the clipboard;
 //   2. every Star link with data-gh-repo="owner/name" (_includes/gh_star.liquid)
 //      gets the repository's live star count in its badge. One GitHub search
 //      request (repo:a/b repo:c/d ...) brings every count on the page at once:
@@ -26,7 +26,7 @@
   document.querySelectorAll(".rc__more[aria-controls]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var open = btn.getAttribute("aria-expanded") !== "true";
-      // one panel at a time in a card: Takeaways or Cite
+      // one panel at a time in a card
       var card = btn.closest(".rc");
       if (open && card) {
         card.querySelectorAll(".rc__more[aria-expanded='true']").forEach(function (other) {

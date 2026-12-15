@@ -4,7 +4,7 @@ permalink: /photography/
 title: Photography
 description: A few frames I liked enough to keep.
 nav: true
-nav_order: 5
+nav_order: 6
 ---
 
 <!-- Drop .jpg or .png files into assets/img/photography/ and they appear here,

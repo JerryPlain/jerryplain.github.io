@@ -11,7 +11,9 @@
 #               once set, the pill shows it in place of the topic, as on a
 #               publication card
 #   tldr        what was done and how, after "TL;DR:" (like a paper's)
-#   takeaways   the key findings as short points, behind the Takeaways button
+#   blog        the project's write-up, the card's first link (e.g.
+#               /blog/2026/ainexgym/); left empty, the link opens
+#               the Blogs page (/blog/)
 #   code / demo / dataset links (dataset: where the data can be downloaded)
 #   clip        the card's loop, in assets/video/projects/ (960x600)
 #   clip_hd     the same loop at 1472x920, opened when the clip is clicked
@@ -34,12 +36,7 @@
     DeepUS-Nav steers a robotic ultrasound probe to the imaging plane through L4 on patients it has
     never seen, from B-mode frames and its own motion alone, and compares a representative atlas, which
     places each view in a canonical spine frame, with latent world models that imagine the next view.
-  takeaways:
-    - "On 83 unseen patients both controllers find the target region, but the representative atlas ends over the right vertebra twice as often: 62.7% against 30.9%."
-    - "Anatomy beats appearance: what L4 looks like also fits L3 and L5, so the world model ends on the target vertebra about as often as random actions do."
-    - "The atlas imagines nothing and plans in 1.45 s per step, against 6.72 s for the world model."
-    - "A population prior has a floor: neither controller fixes the lateral offset, because where L4 lies across the body varies by about 20 mm between patients."
-    - "Moved unchanged to a Franka FR3 on a lumbar phantom, the atlas closed 70 mm to 1.2 mm along the spine; the world model drifted away."
+  blog:
   code: https://github.com/JerryPlain/DeepUS-Nav
   demo: https://jerryplain.github.io/DeepUS-Nav/
   dataset: https://huggingface.co/collections/jerryplain13/deepus-nav-6b187a350eb69c71b14a4ee2
@@ -56,12 +53,7 @@
     DeepUS-Sim registers robot-collected ultrasound sweeps to the CBCT of a phantom, renders new
     labelled ultrasound views from the CBCT with physics-based and learned renderers, and tests whether
     they help liver segmentation on real scans.
-  takeaways:
-    - "Real ultrasound can be lined up with the CBCT pixel for pixel, so every frame gets its organ labels for free."
-    - "One simple constraint fixed a 10 cm error: the probe has to sit on the skin, so the registration puts it there."
-    - "Tilting the probe at real contact points gives new views (236 of them) that stay inside the CBCT and close to how the probe was really held."
-    - "Making the images look real is the bottleneck: a classifier tells every renderer apart from real ultrasound. The learned one misses the darkening with depth, the physics one misses the texture."
-    - "So the generated images do not improve segmentation yet; a renderer that passes these realism checks is the next step."
+  blog:
   code: https://github.com/JerryPlain/DeepUS-Sim
   demo: https://jerryplain.github.io/DeepUS-Sim/
   clip: deepus-sim.mp4
@@ -76,12 +68,7 @@
   tldr: >-
     AiNexGym trains a 40 cm humanoid to walk with PPO in Genesis, traces the first policy's walk in
     circles to ten fixable problems, and measures what each fix is worth with ablations.
-  takeaways:
-    - "The RL algorithm was not the problem: the first policy failed because of the simulated robot, its motors and how the task was posed."
-    - "Simulate the robot that exists: hidden hip parts collided and the knees could bend backwards. Fixing both made the knees bend forward again."
-    - "A joint is a spring, not a switch: with stiff PD gains the motors sat at their torque limit 57% of the time; softer gains bring that down to 10%."
-    - "A policy only learns the commands it is given: the first one never saw a turn command, so it could not turn. Asking for turns took turn tracking from −3% to 76%."
-    - "Randomising friction, mass, motors and pushes is what stops the falls: from 56% of robots to none."
+  blog:
   code: https://github.com/JerryPlain/AiNexGym
   demo: https://jerryplain.github.io/AiNexGym/
   clip: ainexgym.mp4
@@ -96,12 +83,7 @@
   tldr: >-
     SoftTwinBench identifies physics twins of a soft three-finger gripper from camera images and
     benchmarks eight controllers that use them, from PID and MPC to PPO and SAC, on the simulator.
-  takeaways:
-    - "Cameras alone are enough to build a usable model of each soft finger: all 18 twins recover the design stiffness ratio within 0.3–13%."
-    - "A model that fits worse can control better: the camera-tracked twin had the worst fit but gave the best tracking of the benchmark, 0.84 mm."
-    - "What made the difference is correcting the offset: plain MPC inherits the model's gain error as a steady 13–17 mm offset, and an offset-free MPC removes it."
-    - "Policies trained only on the twin carry over: PPO stays within about 1 mm of a tuned PID on the simulator."
-    - "Sampling-based MPC (MPPI) lands between PID and offset-free MPC, at half the compute."
+  blog:
   code: https://github.com/JerryPlain/SoftTwinBench
   demo: https://jerryplain.github.io/SoftTwinBench/
   clip: softtwinbench.mp4
