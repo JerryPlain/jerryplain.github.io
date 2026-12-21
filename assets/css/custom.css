@@ -2366,8 +2366,20 @@ h2.exp-section i {
   flex-basis: 4.2rem;
 }
 
-/* /experience/: one glass card per entry, a white logo plate on the left;
-   organisation in bold, then role, then advisors; dates to the right */
+/* /experience/ (after breadli428.github.io): two columns, Research
+   Experience and Education; one compact glass card per entry: a white logo
+   plate, then the dates in the accent (a pulsing dot when it runs to "Present"), the
+   title, the organisation, and the lab "with" the people. The cards rise in
+   one after another (--i, set per card), CSS only. */
+.exp-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  align-items: start;
+}
+.exp-cols h2.exp-section {
+  margin-top: 0.5rem;
+}
 .experience {
   display: grid;
   gap: 16px;
@@ -2377,14 +2389,25 @@ h2.exp-section i {
 }
 .experience__entry {
   display: grid;
-  grid-template-columns: 84px 1fr;
-  column-gap: 20px;
-  align-items: center;
-  padding: 18px 24px;
+  grid-template-columns: 60px minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: start;
+  padding: 20px 22px;
   border-radius: 20px;
   transition:
     transform 0.3s var(--pg-ease),
     box-shadow 0.3s ease;
+  animation: exp-rise 0.7s var(--pg-ease) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+}
+.exp-cols > section + section .experience__entry {
+  animation-delay: calc(var(--i, 0) * 70ms + 160ms);
+}
+@keyframes exp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
 }
 .experience__entry:hover {
   transform: translateY(-2px);
@@ -2394,16 +2417,17 @@ h2.exp-section i {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 56px;
-  padding: 8px 10px;
-  border-radius: 14px;
+  width: 60px;
+  height: 60px;
+  padding: 9px;
+  border-radius: 34%;
   background: #fff;
   box-shadow: 0 0 0 1px rgb(var(--pg-shade-rgb) / 0.06);
 }
 .experience__logo img {
   display: block;
   max-width: 100%;
-  max-height: 40px;
+  max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -2411,14 +2435,52 @@ h2.exp-section i {
 .experience__body {
   min-width: 0;
 }
-.experience__org {
-  font-size: 1.0625rem;
+.experience__dates {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  color: var(--pg-accent);
+}
+.experience__dates--now {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.experience__dates--now::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: exp-now 2.4s ease-out infinite;
+}
+@keyframes exp-now {
+  0% {
+    box-shadow: 0 0 0 0 rgb(var(--pg-accent-rgb) / 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px rgb(var(--pg-accent-rgb) / 0);
+  }
+}
+.experience__title {
+  margin-top: 0.3rem;
+  font-size: 1.125rem;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.3;
   color: var(--pg-ink);
+}
+.experience__org {
+  margin-top: 0.15rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--pg-text);
 }
 .post article .experience__org a,
 html[data-theme="dark"] .post article .experience__org a {
+  color: var(--pg-text);
   text-decoration-color: transparent;
 }
 .post article .experience__entry:hover .experience__org a,
@@ -2426,57 +2488,50 @@ html[data-theme="dark"] .post article .experience__entry:hover .experience__org 
   color: var(--pg-accent);
   text-decoration-color: currentColor;
 }
-.experience__dates {
-  float: right;
-  margin: 0.15rem 0 0.25rem 0.9rem;
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  color: var(--pg-muted);
-}
-.experience__role {
-  margin-top: 0.15rem;
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--pg-text);
-}
 .experience__note {
-  margin-top: 0.15rem;
-  max-width: 48rem;
+  margin-top: 0.45rem;
   font-size: 0.9rem;
   line-height: 1.55;
-  color: var(--pg-faint);
+  color: var(--pg-muted);
 }
-/* people's names: still links, but without the underline */
+/* people's names: still links, but without the underline; the lab keeps a
+   faint one */
 .post article .experience__note a {
+  color: inherit;
   text-decoration-line: none;
+}
+.post article .experience__note a.experience__lab {
+  text-decoration-line: underline;
+  text-decoration-color: rgb(var(--pg-accent-rgb) / 0.4);
+  text-underline-offset: 3px;
+}
+.post article .experience__note a:hover {
+  color: var(--pg-accent);
+}
+@media (max-width: 991.98px) {
+  .exp-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exp-cols > section + section {
+    margin-top: 2.5rem;
+  }
 }
 @media (max-width: 575px) {
   .experience__entry {
-    grid-template-columns: 1fr;
-    row-gap: 12px;
-    padding: 18px;
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 14px;
+    padding: 16px;
   }
   .experience__logo {
-    width: min(12rem, 100%);
+    width: 48px;
+    height: 48px;
+    padding: 7px;
   }
-  .experience__body {
-    display: flex;
-    flex-direction: column;
-  }
-  .experience__dates {
-    order: 1;
-    float: none;
-    margin: 0.1rem 0 0.05rem;
-  }
-  .experience__org {
-    order: 0;
-  }
-  .experience__role {
-    order: 2;
-  }
-  .experience__note {
-    order: 3;
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience__entry,
+  .experience__dates--now::before {
+    animation: none;
   }
 }
 
