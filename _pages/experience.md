@@ -2,7 +2,7 @@
 layout: page
 title: Experience
 permalink: /experience/
-description: Where I have studied, researched and worked.
+description: Labs and teams I’ve had the privilege to learn from.
 nav: true
 nav_order: 2
 # epigraph: lyric lines under the heading, set like the Playlist page's,
@@ -20,7 +20,7 @@ One section per group in _data/experience.yml. A group with no entries is
 skipped, heading and all.
 {% endcomment %}
 
-{% assign groups = "education|Education|fa-graduation-cap,research|Research Experience|fa-flask,work|Work Experience|fa-briefcase" | split: "," %}
+{% assign groups = "education|Education|fa-graduation-cap,research|Research Experience|fa-flask" | split: "," %}
 
 {% comment %} The epigraph: the lyric in italics, lines parted by a light slash, then the credit if there is one (styles shared with the Playlist page). {% endcomment %}
 {% if page.epigraph %}

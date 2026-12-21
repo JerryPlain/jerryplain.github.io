@@ -3,7 +3,7 @@
 # Logos live in assets/img/logos/ (transparent 200px squares).
 # `people_label` is the word before the names: Advisors / Mentor / ...
 # `lab_url` links the lab named after "at" in `role` ("Research Assistant at
-# AIR Lab" → AIR Lab), on the home page and on the Experience page.
+# TRESP Lab" → TRESP Lab), on the home page and on the Experience page.
 
 education:
   - organization: Technical University of Munich
@@ -19,26 +19,42 @@ education:
     dates: Sep 2020 - Jul 2024
 
 research:
-  # - organization: Carnegie Mellon University
-  #   url: https://www.cmu.edu/
-  #   logo: cmu.png
-  #   role: Visiting Research Intern at Safe AI Lab
-  #   dates: Nov 2026 - Present
-  #   people_label: Advisors
-  #   people:
-  #     - name: Heng Zhang
-  #       url: https://alfredo-pearson.github.io/
-  #     - name: Ding Zhao
-  #       url: https://www.meche.engineering.cmu.edu/directory/bios/zhao-ding.html
-  #     - name: Douglas Weber
-  #       url: https://www.meche.engineering.cmu.edu/directory/bios/weber-douglas.html
+  # One list since 2026-12-21: Research Experience and Work Experience merged,
+  # entries, roles and dates as in the CV (resume_en_academic.tex).
+  - organization: Carnegie Mellon University
+    url: https://www.cmu.edu/
+    logo: cmu.png
+    role: Research Assistant at NeuroMechatronics Lab
+    lab_url: https://meche.engineering.cmu.edu/faculty/neuromechatronics-lab.html
+    dates: Sep 2026 - Present
+    people_label: Advisors
+    people:
+      - name: Heng Zhang
+        url: https://alfredo-pearson.github.io/
+      - name: Douglas Weber
+        url: https://www.meche.engineering.cmu.edu/directory/bios/weber-douglas.html
+      - name: Ding Zhao
+        url: https://www.meche.engineering.cmu.edu/directory/bios/zhao-ding.html
+
+  - organization: University of Cambridge
+    url: https://www.cam.ac.uk/
+    logo: cambridge.png
+    role: Research Assistant at Physical AI Lab
+    lab_url: https://physicalai.build/
+    dates: Apr 2026 - Present
+    people_label: Advisors
+    people:
+      - name: Zhengyang Ling
+        url: https://www.construction.cam.ac.uk/people/dr-zhengyang-ling
+      - name: Brian Sheil
+        url: https://www.construction.cam.ac.uk/people/dr-brian-sheil
 
   - organization: LMU Munich
     url: https://www.lmu.de/en/
     logo: lmu.png
     role: Research Assistant at TRESP Lab
     lab_url: https://tresp-lab.github.io/
-    dates: Apr 2026 - Nov 2026
+    dates: Mar 2026 - Nov 2026
     people_label: Advisors
     people:
       - name: Gengyuan Zhang
@@ -47,23 +63,18 @@ research:
         url: https://scholar.google.com/citations?user=T7BXBYkAAAAJ&hl=en
       - name: Volker Tresp
         url: https://www.dbs.ifi.lmu.de/~tresp/
-      - name: Nassir Navab
-        url: https://www.cs.cit.tum.de/camp/members/cv-nassir-navab/nassir-navab/
 
   - organization: Technical University of Munich
     url: https://www.tum.de/en/
     logo: tum.png
-    role: Research Assistant at AIR Lab
-    lab_url: https://www.ce.cit.tum.de/air/
-    dates: Oct 2025 - Nov 2026
-    people_label: Advisors
+    role: Research Assistant at CAMP
+    lab_url: https://www.cs.cit.tum.de/en/camp/research/robust-robotics-and-ultrasound/
+    dates: Apr 2026 - Sep 2026
+    people_label: Advisor
     people:
-      - name: Mohammadhossein Malmir
-        url: https://www.ce.cit.tum.de/air/people/mohammadhossein-malmir-msc/
-      - name: Alois Knoll
-        url: https://www.ce.cit.tum.de/air/people/prof-dr-ing-habil-alois-knoll/
+      - name: Nassir Navab
+        url: https://www.cs.cit.tum.de/camp/members/cv-nassir-navab/nassir-navab/
 
-work:
   - organization: Huawei Munich Research Center
     url: https://www.huawei.com/en/
     logo: huawei.png
