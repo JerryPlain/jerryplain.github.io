@@ -4,6 +4,8 @@
 # `people_label` is the word before the names: Advisors / Mentor / ...
 # `lab_url` links the lab named after "at" in `role` ("Research Assistant at
 # TRESP Lab" → TRESP Lab), on the home page and on the Experience page.
+# An entry with several labs lists them under `labs` (name + url) instead;
+# each is linked, joined by "and".
 
 education:
   - organization: Technical University of Munich
@@ -67,13 +69,19 @@ research:
   - organization: Technical University of Munich
     url: https://www.tum.de/en/
     logo: tum.png
-    role: Research Assistant at CAMP
-    lab_url: https://www.cs.cit.tum.de/en/camp/research/robust-robotics-and-ultrasound/
-    dates: Apr 2026 - Sep 2026
+    role: Research Assistant at AIR Lab and CAMP
+    labs:
+      - name: AIR Lab
+        url: https://www.ce.cit.tum.de/air/
+      - name: CAMP
+        url: https://www.cs.cit.tum.de/en/camp/research/robust-robotics-and-ultrasound/
+    dates: Oct 2025 - Nov 2026
     people_label: Advisors
     people:
       - name: Mohammadhossein Malmir
         url: https://www.ce.cit.tum.de/air/people/mohammadhossein-malmir-msc/
+      - name: Alois Knoll
+        url: https://www.ce.cit.tum.de/air/people/prof-dr-ing-habil-alois-knoll/
       - name: Nassir Navab
         url: https://www.cs.cit.tum.de/camp/members/cv-nassir-navab/nassir-navab/
 

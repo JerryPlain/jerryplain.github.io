@@ -34,7 +34,17 @@
           </div>
           {% if entry.role %}
             {% assign role_parts = entry.role | split: ' at ' %}
-            {% if entry.lab_url and role_parts.size > 1 %}
+            {% if entry.labs and role_parts.size > 1 %}
+              {% comment %} Several labs: each named and linked from `labs`, joined by "and" {% endcomment %}
+              {% assign role_title = role_parts | first %}
+              <div class="experience__role">
+                {{ role_title }} at
+                {% for lab in entry.labs -%}
+                  <a href="{{ lab.url }}" target="_blank" rel="noopener">{{- lab.name -}}</a>
+                  {%- unless forloop.last %} and {% endunless %}
+                {%- endfor %}
+              </div>
+            {% elsif entry.lab_url and role_parts.size > 1 %}
               {% assign role_title = role_parts | first %}
               {% assign role_unit = entry.role | remove_first: role_title | remove_first: ' at ' %}
               <div class="experience__role">
