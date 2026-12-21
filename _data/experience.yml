@@ -70,8 +70,10 @@ research:
     role: Research Assistant at CAMP
     lab_url: https://www.cs.cit.tum.de/en/camp/research/robust-robotics-and-ultrasound/
     dates: Apr 2026 - Sep 2026
-    people_label: Advisor
+    people_label: Advisors
     people:
+      - name: Mohammadhossein Malmir
+        url: https://www.ce.cit.tum.de/air/people/mohammadhossein-malmir-msc/
       - name: Nassir Navab
         url: https://www.cs.cit.tum.de/camp/members/cv-nassir-navab/nassir-navab/
 
