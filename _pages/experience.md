@@ -16,11 +16,12 @@ epigraph:
 ---
 
 {% comment %}
-One section per group in _data/experience.yml. A group with no entries is
-skipped, heading and all.
+One column per group in _data/experience.yml, side by side on wide screens
+(after breadli428.github.io): Research Experience on the left, Education on
+the right. A group with no entries is skipped, heading and all.
 {% endcomment %}
 
-{% assign groups = "education|Education|fa-graduation-cap,research|Research Experience|fa-flask" | split: "," %}
+{% assign groups = "research|Research Experience|fa-flask,education|Education|fa-graduation-cap" | split: "," %}
 
 {% comment %} The epigraph: the lyric in italics, lines parted by a light slash, then the credit if there is one (styles shared with the Playlist page). {% endcomment %}
 {% if page.epigraph %}
@@ -42,7 +43,7 @@ skipped, heading and all.
   </p>
 {% endif %}
 
-<div class="experience-page">
+<div class="experience-page exp-cols">
   {% for g in groups %}
     {% assign parts = g | split: "|" %}
     {% assign key = parts[0] %}

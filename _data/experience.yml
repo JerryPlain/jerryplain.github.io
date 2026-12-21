@@ -1,11 +1,12 @@
 # Experience page (_pages/experience.md), rendered group by group through
 # _includes/experience.liquid. Each group is a list, newest first.
 # Logos live in assets/img/logos/ (transparent 200px squares).
-# `people_label` is the word before the names: Advisors / Mentor / ...
-# `lab_url` links the lab named after "at" in `role` ("Research Assistant at
-# TRESP Lab" → TRESP Lab), on the home page and on the Experience page.
-# An entry with several labs lists them under `labs` (name + url) instead;
-# each is linked, joined by "and".
+# A research `role` reads "Research Assistant at TRESP Lab": the card shows
+# "Research Assistant" as the title and, under the organisation, the lab
+# "with" the `people`. `lab_url` links the lab; an entry with several labs
+# lists them under `labs` (name + url) instead, joined by "and".
+# `people_label` (Advisors / Mentor) is kept for the record; the cards
+# say "with".
 
 education:
   - organization: Technical University of Munich
@@ -23,33 +24,35 @@ education:
 research:
   # One list since 2026-12-21: Research Experience and Work Experience merged,
   # entries, roles and dates as in the CV (resume_en_academic.tex).
-  - organization: Carnegie Mellon University
-    url: https://www.cmu.edu/
-    logo: cmu.png
-    role: Research Assistant at NeuroMechatronics Lab
-    lab_url: https://meche.engineering.cmu.edu/faculty/neuromechatronics-lab.html
-    dates: Sep 2026 - Present
-    people_label: Advisors
-    people:
-      - name: Heng Zhang
-        url: https://alfredo-pearson.github.io/
-      - name: Douglas Weber
-        url: https://www.meche.engineering.cmu.edu/directory/bios/weber-douglas.html
-      - name: Ding Zhao
-        url: https://www.meche.engineering.cmu.edu/directory/bios/zhao-ding.html
+  # CMU and Cambridge: hidden for now (Jerry, 2026-12-21: "先comment掉 我之后再加");
+  # uncomment to bring them back.
+  # - organization: Carnegie Mellon University
+  #   url: https://www.cmu.edu/
+  #   logo: cmu.png
+  #   role: Research Assistant at NeuroMechatronics Lab
+  #   lab_url: https://meche.engineering.cmu.edu/faculty/neuromechatronics-lab.html
+  #   dates: Sep 2026 - Present
+  #   people_label: Advisors
+  #   people:
+  #     - name: Heng Zhang
+  #       url: https://alfredo-pearson.github.io/
+  #     - name: Douglas Weber
+  #       url: https://www.meche.engineering.cmu.edu/directory/bios/weber-douglas.html
+  #     - name: Ding Zhao
+  #       url: https://www.meche.engineering.cmu.edu/directory/bios/zhao-ding.html
 
-  - organization: University of Cambridge
-    url: https://www.cam.ac.uk/
-    logo: cambridge.png
-    role: Research Assistant at Physical AI Lab
-    lab_url: https://physicalai.build/
-    dates: Apr 2026 - Present
-    people_label: Advisors
-    people:
-      - name: Zhengyang Ling
-        url: https://www.construction.cam.ac.uk/people/dr-zhengyang-ling
-      - name: Brian Sheil
-        url: https://www.construction.cam.ac.uk/people/dr-brian-sheil
+  # - organization: University of Cambridge
+  #   url: https://www.cam.ac.uk/
+  #   logo: cambridge.png
+  #   role: Research Assistant at Physical AI Lab
+  #   lab_url: https://physicalai.build/
+  #   dates: Apr 2026 - Present
+  #   people_label: Advisors
+  #   people:
+  #     - name: Zhengyang Ling
+  #       url: https://www.construction.cam.ac.uk/people/dr-zhengyang-ling
+  #     - name: Brian Sheil
+  #       url: https://www.construction.cam.ac.uk/people/dr-brian-sheil
 
   - organization: LMU Munich
     url: https://www.lmu.de/en/

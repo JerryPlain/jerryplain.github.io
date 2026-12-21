@@ -1,16 +1,22 @@
 {% comment %}
-  Experience list with institution logos, after wenlonghuang.com: logo plate
-  on the left; organisation, role and advisors on the right; dates set to the
-  far right of the organisation line. Data: _data/experience.yml.
+  Experience cards, after the Experience section of breadli428.github.io:
+  a white logo plate; then the dates (a pulsing dot in front marks an entry that runs to "Present"), the
+  title, the organisation, and for a research post its lab(s) "with" the
+  people. Data: _data/experience.yml.
 
-  `include.group` names the list to render: education, research or work.
+  `include.group` names the list to render: education or research. A
+  research `role` reads "Research Assistant at TRESP Lab": the part before
+  " at " is the title, the lab after it is linked through `lab_url` (or,
+  for several labs, named and linked in `labs`).
 {% endcomment %}
 
 {% assign entries = site.data.experience[include.group] %}
 {% if entries and entries.size > 0 %}
   <ul class="experience">
     {% for entry in entries %}
-      <li class="experience__entry">
+      {% assign role_parts = entry.role | split: ' at ' %}
+      {% assign role_title = role_parts | first %}
+      <li class="experience__entry" style="--i: {{ forloop.index0 }}">
         <div class="experience__logo">
           {% if entry.logo %}
             <img
@@ -23,7 +29,14 @@
         </div>
         <div class="experience__body">
           {% if entry.dates %}
-            <div class="experience__dates">{{ entry.dates }}</div>
+            {% assign date_parts = entry.dates | split: ' - ' %}
+            <div class="experience__dates{% if date_parts[1] == 'Present' %} experience__dates--now{% endif %}">
+              {{ date_parts[0] }}
+              {%- if date_parts.size > 1 %} &ndash; {{ date_parts[1] }}{% endif %}
+            </div>
+          {% endif %}
+          {% if entry.role %}
+            <div class="experience__title">{{ role_title }}</div>
           {% endif %}
           <div class="experience__org">
             {% if entry.url %}
@@ -32,40 +45,32 @@
               {{ entry.organization }}
             {% endif %}
           </div>
-          {% if entry.role %}
-            {% assign role_parts = entry.role | split: ' at ' %}
-            {% if entry.labs and role_parts.size > 1 %}
-              {% comment %} Several labs: each named and linked from `labs`, joined by "and" {% endcomment %}
-              {% assign role_title = role_parts | first %}
-              <div class="experience__role">
-                {{ role_title }} at
-                {% for lab in entry.labs -%}
-                  <a href="{{ lab.url }}" target="_blank" rel="noopener">{{- lab.name -}}</a>
-                  {%- unless forloop.last %} and {% endunless %}
-                {%- endfor %}
-              </div>
-            {% elsif entry.lab_url and role_parts.size > 1 %}
-              {% assign role_title = role_parts | first %}
-              {% assign role_unit = entry.role | remove_first: role_title | remove_first: ' at ' %}
-              <div class="experience__role">
-                {{ role_title }} at
-                <a href="{{ entry.lab_url }}" target="_blank" rel="noopener">{{- role_unit -}}</a>
-              </div>
-            {% else %}
-              <div class="experience__role">{{ entry.role }}</div>
-            {% endif %}
-          {% endif %}
-          {% if entry.people and entry.people.size > 0 %}
+          {% if role_parts.size > 1 or entry.people.size > 0 %}
             <div class="experience__note">
-              {{ entry.people_label | default: 'Advisors' }}:
-              {% for person in entry.people -%}
-                {% if person.url -%}
-                  <a href="{{ person.url }}" target="_blank" rel="noopener">{{ person.name }}</a>
+              {%- if entry.labs -%}
+                {%- for lab in entry.labs -%}
+                  <a class="experience__lab" href="{{ lab.url }}" target="_blank" rel="noopener">{{ lab.name }}</a>
+                  {%- unless forloop.last %} and {% endunless -%}
+                {%- endfor -%}
+              {%- elsif role_parts.size > 1 -%}
+                {%- assign role_unit = entry.role | remove_first: role_title | remove_first: ' at ' -%}
+                {%- if entry.lab_url -%}
+                  <a class="experience__lab" href="{{ entry.lab_url }}" target="_blank" rel="noopener">{{ role_unit }}</a>
                 {%- else -%}
-                  {{- person.name -}}
-                {%- endif %}
-                {%- unless forloop.last %}, {% endunless %}
-              {%- endfor %}
+                  {{ role_unit }}
+                {%- endif -%}
+              {%- endif -%}
+              {%- if entry.people and entry.people.size > 0 -%}
+                {%- if entry.labs or role_parts.size > 1 -%}, with{%- else -%}With{%- endif %}
+                {% for person in entry.people -%}
+                  {%- if person.url -%}
+                    <a href="{{ person.url }}" target="_blank" rel="noopener">{{ person.name }}</a>
+                  {%- else -%}
+                    {{ person.name }}
+                  {%- endif -%}
+                  {%- if forloop.rindex == 2 %} and {% elsif forloop.last == false %}, {% endif -%}
+                {%- endfor -%}
+              {%- endif -%}
             </div>
           {% endif %}
         </div>
