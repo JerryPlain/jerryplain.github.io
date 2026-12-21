@@ -27,12 +27,17 @@
     {% endif %}
   </div>
 {% else %}
-  {% comment %} /news/: one section per year, each under its own heading {% endcomment %}
+  {% comment %}
+    /news/: a timeline. Each year is a row: the year set large on the left
+    (it stays in view while its entries scroll, and earlier years fade), the
+    entries on a hairline rail on the right, a dot per entry, the newest one
+    pulsing like "Present" on /experience/.
+  {% endcomment %}
   <div class="news news--page">
     {% assign news_years = news_items | group_by_exp: 'item', "item.date | date: '%Y'" %}
     {% for year in news_years %}
       <section class="news-year">
-        <h2 class="exp-section">{{ year.name }}</h2>
+        <h2 class="news-year__label">{{ year.name }}</h2>
         <ul class="news-list">
           {% for item in year.items %}
             {% include news_entry.liquid item=item format='%b %d' %}

@@ -607,7 +607,6 @@ footer.sticky-bottom a:hover {
 .chat-invite,
 .rc,
 .tl__card,
-.news--page .news-list,
 .experience__entry {
   background: var(--pg-card);
   -webkit-backdrop-filter: blur(12px);
@@ -1210,6 +1209,100 @@ html[data-theme="dark"] .chat-cta:hover {
 .news--scroll.news--more-above::before,
 .news--scroll.news--more-below::after {
   opacity: 1;
+}
+
+/* Home News card: the /news/ timeline, compact. The date on the left in the
+   accent, then a hairline rail with one dot per row (the newest pulsing, as
+   on /news/ and /experience/), then the text. On narrow screens the date
+   sits above the text and the rail moves to the left edge. */
+.pg-news {
+  --news-date-w: 5.75rem;
+}
+.pg-news .news-entry {
+  position: relative;
+  align-items: flex-start;
+  gap: 0;
+}
+.pg-news .news-entry__date {
+  flex: 0 0 var(--news-date-w);
+  padding-top: 0.2em;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pg-accent);
+}
+.pg-news .news-entry__text {
+  padding-left: 1.75rem;
+}
+.pg-news .news-entry::before,
+.pg-news .news-entry::after {
+  content: "";
+  position: absolute;
+}
+.pg-news .news-entry::after {
+  top: 0;
+  bottom: 0;
+  left: calc(var(--news-date-w) + 4.5px);
+  width: 1px;
+  background: var(--pg-rule);
+}
+.pg-news .news-entry:first-child::after {
+  top: 1.3rem;
+}
+.pg-news .news-entry:last-child::after {
+  bottom: calc(100% - 1.3rem);
+}
+.pg-news .news-entry::before {
+  z-index: 1;
+  top: calc(1.3rem - 5px);
+  left: var(--news-date-w);
+  width: 10px;
+  height: 10px;
+  border: 2px solid rgb(var(--pg-accent-rgb) / 0.55);
+  border-radius: 50%;
+  background: var(--pg-card-flat);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+.pg-news .news-entry:hover::before,
+.pg-news .news-entry:first-child::before {
+  border-color: var(--pg-accent);
+  background: var(--pg-accent);
+}
+.pg-news .news-entry:first-child::before {
+  animation: exp-now 2.4s ease-out infinite;
+}
+@media (max-width: 767.98px) {
+  .pg-news .news-entry {
+    padding-left: 1.6rem;
+  }
+  .pg-news .news-entry__date {
+    flex-basis: auto;
+    padding-top: 0;
+  }
+  .pg-news .news-entry__text {
+    padding-left: 0;
+  }
+  .pg-news .news-entry::after {
+    left: 4.5px;
+  }
+  .pg-news .news-entry::before {
+    top: calc(1.15rem - 5px);
+    left: 0;
+  }
+  .pg-news .news-entry:first-child::after {
+    top: 1.15rem;
+  }
+  .pg-news .news-entry:last-child::after {
+    bottom: calc(100% - 1.15rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-news .news-entry:first-child::before {
+    animation: none;
+  }
 }
 
 /* Research cards (markup: _layouts/research_card.liquid). The teaser on the
@@ -2680,12 +2773,102 @@ h2.exp-section i {
   scroll-margin-top: 5rem;
 }
 
-/* /news/: each year's rows in a glass card */
+/* /news/: a timeline (markup: _includes/news.liquid). The year large on the
+   left, sticky while its entries scroll, earlier years fainter; the entries
+   on a hairline rail, one dot each, the date in the accent above the text;
+   the newest dot pulses like "Present" on /experience/. */
+.news--page {
+  display: grid;
+  gap: 3.5rem;
+}
+.news--page .news-year {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0 2.5rem;
+  align-items: start;
+}
+.news-year__label {
+  position: sticky;
+  top: 6rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--site-font-serif);
+  font-size: 3.25rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums;
+  background: linear-gradient(160deg, var(--pg-accent) 20%, var(--pg-accent-soft));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.news--page .news-year + .news-year .news-year__label {
+  opacity: 0.45;
+}
 .news--page .news-list {
-  padding: 18px 28px;
+  margin: 0;
+  padding: 0.35rem 0 0.35rem 2rem;
+  border-left: 1px solid var(--pg-rule);
+}
+.news--page .news-entry {
+  position: relative;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0 0 1.75rem;
+}
+.news--page .news-entry:last-child {
+  padding-bottom: 0.2rem;
+}
+.news--page .news-entry::before {
+  content: "";
+  position: absolute;
+  top: 0.3rem;
+  left: calc(-2rem - 5.5px);
+  width: 10px;
+  height: 10px;
+  border: 2px solid rgb(var(--pg-accent-rgb) / 0.55);
+  border-radius: 50%;
+  background: var(--pg-card-flat);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+.news--page .news-entry:hover::before,
+.news--page .news-year:first-child .news-entry:first-child::before {
+  border-color: var(--pg-accent);
+  background: var(--pg-accent);
+}
+.news--page .news-year:first-child .news-entry:first-child::before {
+  animation: exp-now 2.4s ease-out infinite;
 }
 .news--page .news-entry__date {
-  flex-basis: 4.2rem;
+  flex: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pg-accent);
+}
+.news--page .news-entry__text {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+@media (max-width: 767.98px) {
+  .news--page .news-year {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .news-year__label {
+    position: static;
+    margin-bottom: 1.1rem;
+    font-size: 2.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .news--page .news-year:first-child .news-entry:first-child::before {
+    animation: none;
+  }
 }
 
 /* /experience/ (after breadli428.github.io): two columns, Research
