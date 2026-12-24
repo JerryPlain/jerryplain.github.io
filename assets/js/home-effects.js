@@ -14,8 +14,8 @@
   if (!root) return;
 
   /* ===== 1. Scroll reveal =====
-     After wenlixiao.com: opacity 0 → 1 and translateY(32px) → 0 over 0.7s
-     on cubic-bezier(0.16, 1, 0.3, 1); cards in a list stagger by 80ms in
+     After wenlixiao.com: opacity 0 → 1 and translateY(32px) → 0 over
+     --rise-time on --rise-ease (custom.css); cards in a list stagger by 140ms in
      threes, so a long list never waits on its tail. */
   if (!reduced && "IntersectionObserver" in window) {
     var targets = [];
@@ -24,14 +24,23 @@
       if (delayMs) el.style.setProperty("--sr-delay", delayMs / 1000 + "s");
       targets.push(el);
     };
+    /* during the opening (about.liquid) the intro has its own entrance, and
+       whatever else is on the first screen waits for it */
+    var opening = document.documentElement.classList.contains("pg-open");
+    var waits = 0;
     root.querySelectorAll("[data-reveal]").forEach(function (el) {
+      if (opening && el.classList.contains("pg-intro")) return;
+      if (opening && el.getBoundingClientRect().top < window.innerHeight) {
+        add(el, 1000 + 160 * waits++);
+        return;
+      }
       /* a card right under its heading follows it by a beat */
       var prev = el.previousElementSibling;
-      add(el, prev && prev.classList.contains("pg-section__title") ? 100 : 0);
+      add(el, prev && prev.classList.contains("pg-section__title") ? 160 : 0);
     });
     root.querySelectorAll(".research > ol").forEach(function (list) {
       Array.prototype.forEach.call(list.children, function (li, i) {
-        add(li, (i % 3) * 80);
+        add(li, (i % 3) * 140);
       });
     });
     var io = new IntersectionObserver(
@@ -42,7 +51,8 @@
           io.unobserve(en.target);
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+      /* starts a little below the screen, so nothing is scrolled to blank */
+      { threshold: 0, rootMargin: "0px 0px 240px 0px" }
     );
     targets.forEach(function (el) {
       io.observe(el);

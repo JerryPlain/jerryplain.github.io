@@ -62,11 +62,7 @@ research:
     dates: Mar 2026 - Nov 2026
     people_label: Advisors
     people:
-      - name: Gengyuan Zhang
-        url: https://gengyuanmax.github.io/
-      - name: Ghazal Ghazaei
-        url: https://scholar.google.com/citations?user=T7BXBYkAAAAJ&hl=en
-      - name: Volker Tresp
+      - name: Prof. Volker Tresp
         url: https://www.dbs.ifi.lmu.de/~tresp/
 
   - organization: Technical University of Munich
@@ -81,11 +77,9 @@ research:
     dates: Oct 2025 - Nov 2026
     people_label: Advisors
     people:
-      - name: Mohammadhossein Malmir
-        url: https://www.ce.cit.tum.de/air/people/mohammadhossein-malmir-msc/
-      - name: Alois Knoll
+      - name: Prof. Alois Knoll
         url: https://www.ce.cit.tum.de/air/people/prof-dr-ing-habil-alois-knoll/
-      - name: Nassir Navab
+      - name: Prof. Nassir Navab
         url: https://www.cs.cit.tum.de/camp/members/cv-nassir-navab/nassir-navab/
 
   - organization: Huawei Munich Research Center
@@ -96,5 +90,5 @@ research:
     dates: Oct 2025 - Apr 2026
     people_label: Mentor
     people:
-      - name: Krishna Kanth Nakka
+      - name: Dr. Krishna Kanth Nakka
         url: https://krishnakanthnakka.github.io/

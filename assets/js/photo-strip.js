@@ -197,21 +197,16 @@
       box.appendChild(frame(p));
     });
     box.closest("section").hidden = false;
-    // lazy pictures off to the side of a scroller can wait until they are
-    // dragged into view, so once the strip nears the screen load them all
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(
-        function (en) {
-          if (!en[0].isIntersecting) return;
-          io.disconnect();
-          box.querySelectorAll("img").forEach(function (img) {
-            img.loading = "eager";
-          });
-        },
-        { rootMargin: "600px 0px" }
-      );
-      io.observe(box);
-    }
+    // the strip must never be scrolled to empty: fetch and decode every
+    // picture as soon as the rest of the page has loaded
+    var fetchAll = function () {
+      box.querySelectorAll("img").forEach(function (img) {
+        img.loading = "eager";
+        if (img.decode) img.decode().catch(function () {});
+      });
+    };
+    if (document.readyState === "complete") fetchAll();
+    else window.addEventListener("load", fetchAll, { once: true });
     sync();
     box.addEventListener("scroll", sync, { passive: true });
     if ("ResizeObserver" in window) new ResizeObserver(sync).observe(box);

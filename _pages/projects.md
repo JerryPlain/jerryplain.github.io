@@ -2,7 +2,7 @@
 layout: page
 permalink: /projects/
 title: Projects
-description: Open-source robotics projects, the code and what each one taught me.
+description: Things I’ve built for robots, open for anyone to use.
 nav: true
 nav_order: 4
 ---

@@ -52,27 +52,27 @@
     function rand(a, b) {
       return a + Math.random() * (b - a);
     }
-    function fly() {
+    function fly(first) {
       var night = document.documentElement.getAttribute("data-theme") === "dark";
       if (night && !document.hidden && window.scrollY < 480) {
         var k = Math.min(1, sky.clientWidth / 1200); // shorter flights on phones
-        var fromLeft = Math.random() < 0.5;
-        var dip = rand(18, 32);
+        var fromLeft = first || Math.random() < 0.5;
+        var dip = first ? 9 : rand(18, 32);
         var m = document.createElement("i");
         m.className = "pg-meteor";
         m.style.cssText =
           "--x:" +
-          (fromLeft ? rand(4, 55) : rand(45, 96)).toFixed(1) +
+          (first ? 47 : fromLeft ? rand(4, 55) : rand(45, 96)).toFixed(1) +
           "%;--y:" +
-          Math.round(rand(40, 230)) +
+          (first ? 66 : Math.round(rand(40, 230))) +
           "px;--a:" +
           (fromLeft ? dip : 180 - dip).toFixed(1) +
           "deg;--len:" +
-          Math.round(rand(90, 160) * k) +
+          Math.round((first ? 220 : rand(90, 160)) * k) +
           "px;--d:" +
-          Math.round(rand(300, 460) * k) +
+          Math.round((first ? 620 : rand(300, 460)) * k) +
           "px;--t:" +
-          rand(0.9, 1.3).toFixed(2) +
+          (first ? 1.5 : rand(0.9, 1.3)).toFixed(2) +
           "s";
         m.addEventListener("animationend", function () {
           m.remove();
@@ -81,7 +81,12 @@
       }
       setTimeout(fly, rand(4000, 9000));
     }
-    setTimeout(fly, rand(1500, 4000));
+    // the home page's opening (about.liquid) gets a longer one right away
+    if (document.documentElement.classList.contains("pg-open")) {
+      setTimeout(function () {
+        fly(true);
+      }, 500);
+    } else setTimeout(fly, rand(1500, 4000));
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);

@@ -2,7 +2,7 @@
 layout: page
 title: News
 permalink: /news/
-description: What I have been up to, newest first.
+description: Milestones and moments along the way.
 nav: true
 nav_order: 1
 ---

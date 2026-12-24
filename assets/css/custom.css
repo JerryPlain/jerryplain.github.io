@@ -7,7 +7,8 @@
    and the visitor globe.
 
    Two skies: apricot daylight on warm white by day (since 2026-12-15; baby
-   blue on porcelain before), a deep blue night with stars after dark.
+   blue on porcelain before), a lavender night with a touch of pink and
+   stars after dark (since 2026-12-24; deep blue before).
 
    Map of this file:
      1. Tokens (light, then dark)
@@ -39,8 +40,8 @@
   --pg-ink-rgb: 42 33 26;
   --pg-text: #5a4e45;
   --pg-body: #43382f;
-  --pg-muted: #817263;
-  --pg-faint: #a09385;
+  --pg-muted: #6d5f53;
+  --pg-faint: #73655a;
   --pg-line-rgb: 160 147 133; /* the timeline's axis, ticks and year labels */
   --pg-rule: rgb(var(--pg-shade-rgb) / 0.09);
   /* Apricot in three strengths: --pg-sky is the colour itself (glow,
@@ -58,6 +59,10 @@
   --pg-glow-a: 0.62;
   --pg-grain-opacity: 0.035;
   --pg-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* content rising into place: slow and even, no rush at the start */
+  --rise-ease: cubic-bezier(0.3, 0.5, 0.25, 1);
+  --rise-time: 1.2s;
+  --rise-step: 140ms;
 
   /* Type scale: one step per role, so nothing jumps or shrinks out of line.
      36 name · 26 section · 22 card title · 18 lead · 16 body · 15 meta ·
@@ -73,29 +78,29 @@
 
   --global-bg-color: #faf8f5;
   --global-text-color: #2a211a;
-  --global-text-color-light: #817263;
+  --global-text-color-light: #6d5f53;
   --global-divider-color: rgb(var(--pg-shade-rgb) / 0.1);
   --global-card-bg-color: #ffffff;
   --global-theme-color: #ab571b;
   --global-hover-color: #ab571b;
   --global-footer-bg-color: transparent;
-  --global-footer-text-color: #a09385;
-  --global-footer-link-color: #817263;
+  --global-footer-text-color: #73655a;
+  --global-footer-link-color: #6d5f53;
   --site-accent: #ab571b;
   --site-heading-color: #2a211a;
   --site-font-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
   --site-font-sans: var(--site-font-serif);
 }
 
-/* Dark: a night-sky ink (#0e141c) under a faint blue glow, glass as a 4%
+/* Dark: a violet night (#17152a) under a lavender glow with a touch of pink, glass as a 4%
    white film, text in white at falling opacities. The theme's theme.js sets
    html[data-theme]; the navbar toggle cycles system → light → dark. */
 :root:root[data-theme="dark"] {
-  --pg-bg: #0e141c;
-  --pg-bg-rgb: 14 20 28;
+  --pg-bg: #17152a;
+  --pg-bg-rgb: 23 21 42;
   --pg-card: rgb(255 255 255 / 0.04);
   --pg-card-hover: rgb(255 255 255 / 0.06);
-  --pg-card-flat: #161d27;
+  --pg-card-flat: #211f36;
   --pg-pill: rgb(255 255 255 / 0.06);
   --pg-border: rgb(255 255 255 / 0.07);
   --pg-border-hi: rgb(255 255 255 / 0.1);
@@ -103,35 +108,37 @@
   --pg-shadow-hover: 0 12px 48px rgb(0 0 0 / 0.32);
   --pg-shadow-sm: 0 2px 8px rgb(0 0 0 / 0.2);
   --pg-ink: rgb(255 255 255 / 0.9);
-  --pg-ink-rgb: 26 35 50;
-  --pg-text: rgb(255 255 255 / 0.58);
-  --pg-body: rgb(255 255 255 / 0.74);
-  --pg-muted: rgb(255 255 255 / 0.45);
-  --pg-faint: rgb(255 255 255 / 0.32);
-  --pg-line-rgb: 148 163 184;
+  --pg-ink-rgb: 35 31 58;
+  --pg-text: rgb(255 255 255 / 0.7);
+  --pg-body: rgb(255 255 255 / 0.8);
+  --pg-muted: rgb(255 255 255 / 0.62);
+  --pg-faint: rgb(255 255 255 / 0.58);
+  --pg-line-rgb: 160 154 190;
   --pg-rule: rgb(255 255 255 / 0.07);
   --pg-shade-rgb: 0 0 0;
-  --pg-sky-rgb: 162 204 244;
-  --pg-accent-rgb: 162 204 244; /* at night the baby blue itself reads as text */
-  --pg-accent-soft-rgb: 118 174 228;
-  --pg-glow-rgb: 62 120 192;
-  --pg-glow-a: 0.28;
+  --pg-sky-rgb: 204 192 248;
+  --pg-accent-rgb: 204 192 248; /* at night the lavender itself reads as text */
+  --pg-accent-soft-rgb: 236 170 206; /* the touch of pink: rules, quote bar, progress bar */
+  --pg-glow-rgb: 124 106 206;
+  --pg-glow-a: 0.36;
+  --pg-blush-rgb: 240 150 196; /* a pink haze in the sky, upper right */
+  --pg-blush-a: 0.1;
   --pg-grain-opacity: 0.05;
-  --pg-star-core-rgb: 236 244 252;
+  --pg-star-core-rgb: 246 242 254;
   --pg-star-halo-rgb: var(--pg-sky-rgb);
 
-  --global-bg-color: #0e141c;
+  --global-bg-color: #17152a;
   --global-text-color: rgb(255 255 255 / 0.86);
-  --global-text-color-light: rgb(255 255 255 / 0.45);
+  --global-text-color-light: rgb(255 255 255 / 0.62);
   --global-divider-color: rgb(255 255 255 / 0.08);
-  --global-card-bg-color: #161d27;
-  --global-code-bg-color: #18212c;
-  --global-theme-color: #a2ccf4;
-  --global-hover-color: #a2ccf4;
+  --global-card-bg-color: #211f36;
+  --global-code-bg-color: #242139;
+  --global-theme-color: #ccc0f8;
+  --global-hover-color: #ccc0f8;
   --global-footer-bg-color: transparent;
-  --global-footer-text-color: rgb(255 255 255 / 0.32);
-  --global-footer-link-color: rgb(255 255 255 / 0.5);
-  --site-accent: #a2ccf4;
+  --global-footer-text-color: rgb(255 255 255 / 0.58);
+  --global-footer-link-color: rgb(255 255 255 / 0.68);
+  --site-accent: #ccc0f8;
   --site-heading-color: rgb(255 255 255 / 0.9);
 }
 
@@ -166,7 +173,7 @@ strong {
   background: rgb(var(--pg-sky-rgb) / 0.6);
 }
 
-/* Daylight (apricot; a blue glow at night) washing down from the top of the page and easing into
+/* Daylight (apricot; a lavender glow at night) washing down from the top of the page and easing into
    the paper (one hue, cosine-eased stops, so there is no edge or band; it
    scrolls away with the intro rather than following the reader), and a
    faint paper grain over the whole ground. Both sit behind the content
@@ -205,11 +212,78 @@ body::after {
   background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* Night: a pink haze over the lavender, upper right, and three very faint
+   washes further down, so the lower page keeps some colour */
+html[data-theme="dark"] body::before {
+  background:
+    radial-gradient(
+      ellipse 60% 85% at 82% 0%,
+      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 1)) 0%,
+      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 0.976)) 10%,
+      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 0.905)) 20%,
+      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 0.794)) 30%,
+      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 0.655)) 40%,
+      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 0.5)) 50%,
+      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 0.345)) 60%,
+      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 0.206)) 70%,
+      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 0.095)) 80%,
+      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 0.024)) 90%,
+      rgb(var(--pg-blush-rgb) / 0) 100%
+    ),
+    radial-gradient(
+      ellipse 85% 100% at 50% 0%,
+      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 1)) 0%,
+      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.976)) 10%,
+      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.905)) 20%,
+      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.794)) 30%,
+      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.655)) 40%,
+      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.5)) 50%,
+      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.345)) 60%,
+      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.206)) 70%,
+      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.095)) 80%,
+      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.024)) 90%,
+      rgb(var(--pg-glow-rgb) / 0) 100%
+    );
+}
+html[data-theme="dark"] {
+  background-image:
+    radial-gradient(
+      ellipse 70% 1100px at 92% 46%,
+      rgb(var(--pg-blush-rgb) / 0.05) 0%,
+      rgb(var(--pg-blush-rgb) / 0.047) 17%,
+      rgb(var(--pg-blush-rgb) / 0.038) 33%,
+      rgb(var(--pg-blush-rgb) / 0.025) 50%,
+      rgb(var(--pg-blush-rgb) / 0.013) 67%,
+      rgb(var(--pg-blush-rgb) / 0.003) 83%,
+      rgb(var(--pg-blush-rgb) / 0) 100%
+    ),
+    radial-gradient(
+      ellipse 70% 1100px at 6% 72%,
+      rgb(var(--pg-glow-rgb) / 0.13) 0%,
+      rgb(var(--pg-glow-rgb) / 0.121) 17%,
+      rgb(var(--pg-glow-rgb) / 0.098) 33%,
+      rgb(var(--pg-glow-rgb) / 0.065) 50%,
+      rgb(var(--pg-glow-rgb) / 0.033) 67%,
+      rgb(var(--pg-glow-rgb) / 0.009) 83%,
+      rgb(var(--pg-glow-rgb) / 0) 100%
+    ),
+    radial-gradient(
+      ellipse 70% 1100px at 50% 100%,
+      rgb(var(--pg-glow-rgb) / 0.16) 0%,
+      rgb(var(--pg-glow-rgb) / 0.149) 17%,
+      rgb(var(--pg-glow-rgb) / 0.12) 33%,
+      rgb(var(--pg-glow-rgb) / 0.08) 50%,
+      rgb(var(--pg-glow-rgb) / 0.04) 67%,
+      rgb(var(--pg-glow-rgb) / 0.011) 83%,
+      rgb(var(--pg-glow-rgb) / 0) 100%
+    );
+}
+
 /* Stardust: fifteen stars in the night sky, placed by hand in
    assets/js/stardust.js — small dots and four glints, kept to the open sky
    and the margins. Like the wash they sit behind everything (z -1), scroll
    away with the intro and fade out downward. Each twinkles slowly on its
-   own period and phase: a pale point in a baby-blue halo. Night only; by
+   own period and phase: a pale point in a lavender halo, the glints in a pink one. Night only; by
    day the sky is left clear. */
 :root:not([data-theme="dark"]) .pg-stars {
   display: none;
@@ -240,6 +314,7 @@ body::after {
   animation: pg-twinkle var(--t) ease-in-out var(--phase) infinite;
 }
 .pg-star--glint {
+  --pg-star-halo-rgb: 246 186 216;
   border-radius: 0;
   background: none;
   box-shadow: none;
@@ -298,7 +373,7 @@ body::after {
   }
 }
 /* A meteor (night only, spawned by stardust.js): a hairline tail brightening
-   to a pale head with a baby-blue halo. The box's right end is the head, at
+   to a pale head with a lavender halo. The box's right end is the head, at
    (--x, --y); it turns about the head to its heading (--a), then flies --d
    along it, fading in fast and out slowly. */
 .pg-meteor {
@@ -390,7 +465,7 @@ body > .container[role="main"] {
   box-shadow: 0 1px 0 rgb(var(--pg-shade-rgb) / 0.05);
 }
 html[data-theme="dark"] #navbar.navbar::before {
-  background: rgb(var(--pg-bg-rgb) / 0.6);
+  background: rgb(var(--pg-bg-rgb) / 0.92); /* white paper figures pass under it */
   border-bottom-color: rgb(255 255 255 / 0.06);
   box-shadow: none;
 }
@@ -622,7 +697,7 @@ footer.sticky-bottom a:hover {
 /* Section headings on the home page: small and bold, lots of air below,
    with a hairline of sky running out from the word and fading away */
 .pg-section {
-  padding: 64px 0;
+  padding: 42px 0;
   scroll-margin-top: 64px;
 }
 .pg-section__title {
@@ -708,13 +783,17 @@ html[data-theme="dark"] .pg-more a:hover {
 .sr {
   opacity: 0;
   transform: translateY(32px);
-  transition:
-    opacity 0.7s var(--pg-ease) var(--sr-delay, 0s),
-    transform 0.7s var(--pg-ease) var(--sr-delay, 0s);
 }
 .sr.sr-in {
   opacity: 1;
   transform: none;
+  animation: sr-rise var(--rise-time) var(--rise-ease) var(--sr-delay, 0s) backwards;
+}
+@keyframes sr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
 }
 
 /* ===== 5. Home ===== */
@@ -776,8 +855,7 @@ html[data-theme="dark"] .pg-intro__portrait {
   color: var(--pg-ink);
 }
 /* The name in English and in Chinese, crossfading every 10 s (after
-   liyitang22.github.io); both sit in one grid cell, so nothing moves. The
-   small 中文 / EN pill switches at once and stops the rotation. */
+   liyitang22.github.io); both sit in one grid cell, so nothing moves. */
 .pg-intro__name {
   display: flex;
   flex-wrap: wrap;
@@ -807,29 +885,138 @@ html[data-theme="dark"] .pg-intro__portrait {
   opacity: 1;
   transform: none;
 }
-.pg-intro__lang {
-  padding: 0.15rem 0.6rem;
-  border: 1px solid rgb(var(--pg-accent-rgb) / 0.25);
-  border-radius: 999px;
-  background: rgb(var(--pg-sky-rgb) / 0.35);
-  color: var(--pg-accent);
-  font-family: var(--site-font-serif);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  line-height: 1.4;
-  cursor: pointer;
-  transition: background 0.3s ease;
-}
-.pg-intro__lang:hover {
-  background: rgb(var(--pg-sky-rgb) / 0.6);
-}
-:root[data-theme="dark"] .pg-intro__lang {
-  background: rgb(var(--pg-sky-rgb) / 0.12);
-}
 @media (prefers-reduced-motion: reduce) {
   .pg-intro__names > span {
     transition: none;
+  }
+}
+/* The opening: about three seconds, only for someone landing on the home page
+   (about.liquid sets html.pg-open). The sky lights up and the stars come out,
+   the portrait comes into focus inside a halo, a four-point star runs along
+   the name and leaves it written behind, then the motto, the bio and the
+   links follow. Transform, opacity, mask and blur only; nothing moves the layout. */
+html.pg-open body::before {
+  transform-origin: 50% 0;
+  animation: open-sky 2.4s var(--rise-ease) backwards;
+}
+html.pg-open .pg-stars {
+  animation: open-fade 2.6s ease-out 0.2s backwards;
+}
+html.pg-open .pg-intro__portrait {
+  animation: open-portrait 1.7s var(--rise-ease) 0.1s backwards;
+}
+html.pg-open .pg-intro__en,
+html.pg-open .pg-intro__motto {
+  -webkit-mask: linear-gradient(90deg, #000 42%, transparent 58%) 0 0 / 250% 100% no-repeat;
+  mask: linear-gradient(90deg, #000 42%, transparent 58%) 0 0 / 250% 100% no-repeat;
+  animation: open-write 1.3s cubic-bezier(0.45, 0.1, 0.35, 1) 0.45s backwards;
+}
+html.pg-open .pg-intro__motto {
+  animation-duration: 1.4s;
+  animation-delay: 1.15s;
+}
+.pg-intro__names {
+  position: relative;
+}
+html.pg-open .pg-intro__names::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, rgb(var(--pg-accent-rgb)) 0 12%, rgb(232 132 58) 50%);
+  clip-path: polygon(50% 0, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0 50%, 44% 44%);
+  animation: open-star 1.75s cubic-bezier(0.45, 0.1, 0.35, 1) 0.45s;
+}
+html[data-theme="dark"].pg-open .pg-intro__names::after {
+  background: radial-gradient(circle, #fff 0 25%, rgb(246 186 216) 60%);
+}
+/* the rest of the first screen stays out of sight until home-effects.js
+   takes over (or until the opening ends, should it not load) */
+html.pg-open [data-reveal]:not(.pg-intro):not(.sr) {
+  opacity: 0;
+}
+html.pg-open .pg-intro__bio > *,
+html.pg-open .quicklinks > * {
+  animation: exp-rise var(--rise-time) var(--rise-ease) 1.2s backwards;
+}
+html.pg-open .pg-intro__bio > * + * {
+  animation-delay: 1.4s;
+}
+html.pg-open .quicklinks > * {
+  animation-delay: 1.5s;
+}
+html.pg-open .quicklinks > :nth-child(2) {
+  animation-delay: 1.58s;
+}
+html.pg-open .quicklinks > :nth-child(3) {
+  animation-delay: 1.66s;
+}
+html.pg-open .quicklinks > :nth-child(4) {
+  animation-delay: 1.74s;
+}
+html.pg-open .quicklinks > :nth-child(5) {
+  animation-delay: 1.82s;
+}
+html.pg-open .quicklinks > :nth-child(n + 6) {
+  animation-delay: 1.9s;
+}
+@keyframes open-sky {
+  from {
+    opacity: 0;
+    transform: scaleY(0.35);
+  }
+}
+@keyframes open-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes open-portrait {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+    filter: blur(14px);
+    box-shadow:
+      0 0 0 1px rgb(var(--pg-accent-soft-rgb) / 0.55),
+      0 0 90px 30px rgb(var(--pg-accent-soft-rgb) / 0.75),
+      0 18px 44px rgb(var(--pg-shade-rgb) / 0);
+  }
+}
+@keyframes open-write {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+}
+/* runs with the name's edge for the first 74% (1.3 s), then flares and goes */
+@keyframes open-star {
+  0% {
+    left: 0;
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  12% {
+    opacity: 1;
+  }
+  74% {
+    left: calc(100% + 14px);
+    opacity: 1;
+    transform: scale(1) rotate(90deg);
+  }
+  84% {
+    left: calc(100% + 14px);
+    opacity: 1;
+    transform: scale(1.7) rotate(90deg);
+  }
+  100% {
+    left: calc(100% + 14px);
+    opacity: 0;
+    transform: scale(0.2) rotate(180deg);
   }
 }
 /* The motto, credited like a quote: italic line, then a faint credit */
@@ -876,48 +1063,13 @@ html[data-theme="dark"] .pg-intro__portrait {
   color: var(--pg-ink);
 }
 /* Hobbies: an aside under a hairline, smaller and quieter than the bio,
-   each pastime with a small baby-blue glyph, and a way into the gallery,
-   plain blue at rest, with a highlighter stroke of sky that sweeps up
+   each pastime with a small accent glyph, and a way into the gallery,
+   plain accent at rest, with a highlighter stroke of sky that sweeps up
    behind it on hover */
-/* Beyond academics and research: the hobbies fold away under a rule
-   (after liyitang22.github.io), closed until clicked */
-.pg-beyond {
-  margin-top: 1.25rem;
+.pg-intro__bio p.pg-hobbies {
+  margin-top: 1.1rem;
   padding-top: 0.9rem;
   border-top: 1px solid var(--pg-rule);
-  text-align: left;
-}
-.pg-beyond > summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  list-style: none;
-  cursor: pointer;
-  font-size: var(--fs-body);
-  font-style: italic;
-  color: var(--pg-muted);
-  transition: color 0.25s ease;
-}
-.pg-beyond > summary::-webkit-details-marker {
-  display: none;
-}
-.pg-beyond > summary::before {
-  content: "";
-  width: 0.42em;
-  height: 0.42em;
-  border-right: 1.6px solid currentColor;
-  border-bottom: 1.6px solid currentColor;
-  transform: rotate(-45deg);
-  transition: transform 0.25s var(--pg-ease);
-}
-.pg-beyond[open] > summary::before {
-  transform: translateY(-0.12em) rotate(45deg);
-}
-.pg-beyond > summary:hover {
-  color: var(--pg-accent);
-}
-.pg-intro__bio p.pg-hobbies {
-  margin-top: 0.6rem;
   font-size: var(--fs-body);
   line-height: 1.75;
   color: var(--pg-muted);
@@ -1103,7 +1255,7 @@ html[data-theme="dark"] .post article a:where(:not(.quicklink, .thumbnail-hover-
 }
 html[data-theme="dark"] .chat-cta {
   background: rgb(255 255 255 / 0.9);
-  color: #1a2332 !important;
+  color: #231f3a !important;
 }
 html[data-theme="dark"] .chat-cta:hover {
   background: var(--pg-accent);
@@ -1209,6 +1361,24 @@ html[data-theme="dark"] .chat-cta:hover {
 .news--scroll.news--more-above::before,
 .news--scroll.news--more-below::after {
   opacity: 1;
+}
+/* at night the glass card takes its colour from the sky behind it, so an
+   opaque fade shows as a band: the list itself fades out instead */
+html[data-theme="dark"] .news--scroll::before,
+html[data-theme="dark"] .news--scroll::after {
+  display: none;
+}
+html[data-theme="dark"] .news--scroll .news__scroller {
+  --fade-top: 0rem;
+  --fade-bottom: 0rem;
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+  mask-image: linear-gradient(transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+}
+html[data-theme="dark"] .news--scroll.news--more-above .news__scroller {
+  --fade-top: 1.4rem;
+}
+html[data-theme="dark"] .news--scroll.news--more-below .news__scroller {
+  --fade-bottom: 1.4rem;
 }
 
 /* Home News card: the /news/ timeline, compact. The date on the left in the
@@ -1373,6 +1543,15 @@ html[data-theme="dark"] .chat-cta:hover {
 }
 :root[data-theme="dark"] .rc__media--themed {
   background: #10161e;
+}
+/* white paper figures are the brightest thing on the night page: dimmed to
+   a soft grey, back to full on hover */
+html[data-theme="dark"] .rc__media img.rc__visual {
+  filter: brightness(0.82);
+  transition: filter 0.3s ease;
+}
+html[data-theme="dark"] .rc:hover .rc__media img.rc__visual {
+  filter: none;
 }
 :root[data-theme="dark"] .rc__visual--day {
   display: none !important;
@@ -1570,7 +1749,7 @@ html[data-theme="dark"] .rc__links .rc__star-count {
   transition: color 0.2s ease;
 }
 html[data-theme="dark"] .rc__links .rc__more {
-  color: rgb(255 255 255 / 0.55);
+  color: rgb(255 255 255 / 0.66);
 }
 html[data-theme="dark"] .rc__links .rc__more:hover,
 html[data-theme="dark"] .rc__links .rc__more[aria-expanded="true"] {
@@ -1682,7 +1861,7 @@ html[data-theme="dark"] .rc__panel {
   transition: color 0.2s ease;
 }
 html[data-theme="dark"] .rc__links a {
-  color: rgb(255 255 255 / 0.55);
+  color: rgb(255 255 255 / 0.66);
 }
 .rc__links a:hover {
   color: var(--pg-accent);
@@ -2040,7 +2219,7 @@ html[data-theme="dark"] .tl__tab {
 }
 html[data-theme="dark"] .tl__tab.is-active {
   background: rgb(255 255 255 / 0.9);
-  color: #1a2332;
+  color: #231f3a;
 }
 .tl__tab:focus-visible {
   outline: 2px solid var(--pg-accent-soft);
@@ -2698,7 +2877,7 @@ html[data-theme="dark"] .tl__label {
     margin-top: 1.1rem;
   }
   .pg-section {
-    padding: 44px 0;
+    padding: 30px 0;
   }
   .pg-section__title {
     margin-bottom: 24px;
@@ -2902,11 +3081,11 @@ h2.exp-section i {
   transition:
     transform 0.3s var(--pg-ease),
     box-shadow 0.3s ease;
-  animation: exp-rise 0.7s var(--pg-ease) both;
-  animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+  animation: exp-rise var(--rise-time) var(--rise-ease) both;
+  animation-delay: calc(var(--i, 0) * var(--rise-step) + 100ms);
 }
 .exp-cols > section + section .experience__entry {
-  animation-delay: calc(var(--i, 0) * 70ms + 160ms);
+  animation-delay: calc(var(--i, 0) * var(--rise-step) + 240ms);
 }
 @keyframes exp-rise {
   from {
@@ -3036,6 +3215,52 @@ html[data-theme="dark"] .post article .experience__entry:hover .experience__org 
 @media (prefers-reduced-motion: reduce) {
   .experience__entry,
   .experience__dates--now::before {
+    animation: none;
+  }
+}
+
+/* The other sub-pages open the same way as /experience/: news rows, paper
+   and project cards, blog cards and the playlist's blocks rise in one after
+   another. "backwards", not "both", so the hover lifts still work after. */
+.news--page .news-entry,
+.publications ol.bibliography > li,
+.projects-page .rc-list > li,
+.essay-card,
+.blog-soon,
+.ss-block {
+  animation: exp-rise var(--rise-time) var(--rise-ease) backwards;
+  animation-delay: calc(var(--rise, 0) * var(--rise-step) + 100ms);
+}
+.news--page .news-entry:nth-child(2),
+.publications ol.bibliography > li:nth-child(2),
+.projects-page .rc-list > li:nth-child(2),
+.essay-card:nth-child(2),
+.ss-block:nth-of-type(2) {
+  --rise: 1;
+}
+.news--page .news-entry:nth-child(3),
+.publications ol.bibliography > li:nth-child(3),
+.projects-page .rc-list > li:nth-child(3),
+.essay-card:nth-child(3),
+.ss-block:nth-of-type(3) {
+  --rise: 2;
+}
+.news--page .news-entry:nth-child(n + 4),
+.publications ol.bibliography > li:nth-child(n + 4),
+.projects-page .rc-list > li:nth-child(n + 4),
+.essay-card:nth-child(n + 4) {
+  --rise: 3;
+}
+.news--page .news-year + .news-year .news-entry {
+  animation-delay: calc(var(--rise, 0) * var(--rise-step) + 520ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .news--page .news-entry,
+  .publications ol.bibliography > li,
+  .projects-page .rc-list > li,
+  .essay-card,
+  .blog-soon,
+  .ss-block {
     animation: none;
   }
 }
@@ -3389,15 +3614,15 @@ html[data-theme="dark"] .ss-meter__bar i {
     transform 0.6s var(--pg-ease) var(--d, 0s),
     box-shadow 0.3s ease;
 }
-/* at night: from a deep steel blue up to the baby blue */
+/* at night: from a deep violet up to the lavender */
 html[data-theme="dark"] .ss-meter__bar i.on {
   background: rgb(var(--pg-sky-rgb) / 0.75);
-  background: color-mix(in oklab, rgb(74 116 160), rgb(var(--pg-sky-rgb)) calc(var(--k) * 100%));
+  background: color-mix(in oklab, rgb(108 92 176), rgb(var(--pg-sky-rgb)) calc(var(--k) * 100%));
   box-shadow: 0 0 6px rgb(var(--pg-sky-rgb) / calc(0.12 + 0.3 * var(--k)));
 }
 /* the head of each row: its own blue, lit a little brighter, like a glint */
 html[data-theme="dark"] .ss-meter__bar i.peak {
-  background: color-mix(in oklab, color-mix(in oklab, rgb(74 116 160), rgb(var(--pg-sky-rgb)) calc(var(--k) * 100%)), #fff 38%);
+  background: color-mix(in oklab, color-mix(in oklab, rgb(108 92 176), rgb(var(--pg-sky-rgb)) calc(var(--k) * 100%)), #fff 38%);
   box-shadow:
     0 0 6px rgb(var(--pg-sky-rgb) / 0.55),
     0 0 14px rgb(var(--pg-sky-rgb) / 0.25);
@@ -3550,7 +3775,7 @@ html[data-theme="dark"] .ss-meter.is-on .ss-meter__bar i.on {
   box-shadow: 0 0 0 3px #0e1319;
 }
 html[data-theme="dark"] .ss-vinyl::before {
-  background: radial-gradient(circle at 36% 30%, #d6e9f9, #86b6e0);
+  background: radial-gradient(circle at 36% 30%, #e9e2fc, #a896dc);
 }
 /* light catching the grooves */
 .ss-vinyl::after {
@@ -3577,7 +3802,7 @@ html[data-theme="dark"] .ss-vinyl::before {
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #1a2332;
+  color: #231f3a;
 }
 /* the spindle hole */
 .ss-vinyl span::after {
@@ -4200,7 +4425,7 @@ html[data-theme="dark"] .ss a.ss-on__link:focus-visible {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #1a2332;
+  color: #231f3a;
 }
 .ss-show__title {
   margin-top: 12px;

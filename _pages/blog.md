@@ -2,7 +2,7 @@
 layout: page
 permalink: /blog/
 title: Blogs
-description: "How I built each project: what broke, how I found out why, and what I would do differently."
+description: Stories behind the projects, wrong turns included.
 nav: true
 nav_order: 5
 ---

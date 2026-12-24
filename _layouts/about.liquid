@@ -10,6 +10,26 @@ layout: default
   timeline): assets/js/home-effects.js.
 {% endcomment %}
 
+{% comment %}
+  The opening (custom.css, "The opening"): when someone lands on the home page
+  directly or reloads it, the sky lights up, a star writes the name and the
+  intro unfolds. Coming back from another page of the site skips it, as does
+  reduced motion. Set before the intro is painted, cleared once it is over.
+{% endcomment %}
+<script>
+  (function () {
+    var root = document.documentElement,
+      nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (location.hash || nav === 'back_forward') return;
+    if (nav !== 'reload' && document.referrer.indexOf(location.origin + '/') === 0) return;
+    root.classList.add('pg-open');
+    setTimeout(function () {
+      root.classList.remove('pg-open');
+    }, 5000);
+  })();
+</script>
+
 <div class="pg-home" id="about-content">
   <section class="pg-intro" data-reveal>
     <div class="pg-intro__portrait">
@@ -24,8 +44,7 @@ layout: default
     <div class="pg-intro__body">
       {% comment %}
         The name in English and Chinese, crossfading every 10 s (after
-        liyitang22.github.io); the pill switches at once and stops the
-        rotation. Noto Serif SC is fetched for these three characters only.
+        liyitang22.github.io). Noto Serif SC is fetched for these three characters only.
       {% endcomment %}
       <link
         rel="stylesheet"
@@ -39,31 +58,22 @@ layout: default
           </span>
           <span class="pg-intro__zh" lang="zh-Hans" aria-hidden="true">周世杰</span>
         </span>
-        <button class="pg-intro__lang" type="button" aria-label="See my Chinese name">中文</button>
       </h1>
       <script>
         (function () {
           var h = document.currentScript.previousElementSibling;
-          var btn = h.querySelector('.pg-intro__lang'),
-            en = h.querySelector('.pg-intro__en'),
+          var en = h.querySelector('.pg-intro__en'),
             zh = h.querySelector('.pg-intro__zh');
           function set(isZh) {
             h.classList.toggle('is-zh', isZh);
             en.setAttribute('aria-hidden', isZh ? 'true' : 'false');
             zh.setAttribute('aria-hidden', isZh ? 'false' : 'true');
-            btn.textContent = isZh ? 'EN' : '中文';
-            btn.setAttribute('aria-label', isZh ? 'See my English name' : 'See my Chinese name');
           }
-          var timer = null;
           if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            timer = setInterval(function () {
+            setInterval(function () {
               if (document.visibilityState === 'visible') set(!h.classList.contains('is-zh'));
             }, 10000);
           }
-          btn.addEventListener('click', function () {
-            clearInterval(timer);
-            set(!h.classList.contains('is-zh'));
-          });
         })();
       </script>
       {% if page.subtitle %}
@@ -144,14 +154,14 @@ layout: default
   {% endcomment %}
   {% assign photo_site = 'https://jerryplain.github.io/photography/' %}
   <section class="pg-section" id="photography" hidden>
-    <h2 class="pg-section__title" data-reveal>
+    <h2 class="pg-section__title">
       <a href="{{ photo_site }}">Photography</a>
     </h2>
-    <div class="pg-strip" data-reveal>
+    <div class="pg-strip">
       <div class="pg-photos" data-site="{{ photo_site }}"></div>
       <div class="pg-track" aria-hidden="true" hidden><span class="pg-track__thumb"></span></div>
     </div>
-    <p class="pg-more" data-reveal>
+    <p class="pg-more">
       <a href="{{ photo_site }}collection/">See the collection <span aria-hidden="true">&rarr;</span></a>
     </p>
   </section>

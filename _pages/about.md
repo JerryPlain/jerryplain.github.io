@@ -32,14 +32,11 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I am Shijie Zhou, a Master's student in Robotics, Cognition, Intelligence at the [Technical University of Munich](https://www.tum.de/en/). My research goal is a scalable robot-learning flywheel for general-purpose robots that act reliably in the real world. I am particularly interested in **embodied intelligence**, from perception to **learning-based whole-body control** and **dexterous manipulation**.
+I am Shijie Zhou, a Master's student in Robotics, Cognition, Intelligence at the [Technical University of Munich](https://www.tum.de/en/). I want to build robots that extend what people can do. I am interested in **sensorimotor intelligence** and **human–robot interaction**: how robots perceive and act in the physical world, and how they learn together with people.
 
-<details class="pg-beyond">
-<summary>Beyond academics and research…</summary>
 <p class="pg-hobbies">
   Away from the lab, I love
-  <span class="pg-hobby"><i class="fa-solid fa-earth-europe" aria-hidden="true"></i>exploring the world</span>.<br>
-  Along the way I have caught some beautiful moments, and I keep them in my
+  <span class="pg-hobby"><i class="fa-solid fa-earth-europe" aria-hidden="true"></i>exploring the world</span>,
+  and I keep the beautiful moments in my
   <a class="pg-hobbies__link" href="https://jerryplain.github.io/photography/">photography gallery</a>.
 </p>
-</details>
