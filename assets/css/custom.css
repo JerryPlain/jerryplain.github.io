@@ -1507,15 +1507,6 @@ html[data-theme="dark"] .news--scroll.news--more-below .news__scroller {
    .preview { display: inline-block }", which showed both cuts there. */
 /* the day cut's own paper, baked into the clips (they were cut for the
    porcelain ground) */
-/* white paper figures are the brightest thing on the night page: dimmed to
-   a soft grey, back to full on hover */
-html[data-theme="dark"] .rc__media img.rc__visual {
-  filter: brightness(0.82);
-  transition: filter 0.3s ease;
-}
-html[data-theme="dark"] .rc:hover .rc__media img.rc__visual {
-  filter: none;
-}
 .rc:hover .rc__media {
   transform: scale(1.02);
 }
