@@ -1544,15 +1544,6 @@ html[data-theme="dark"] .news--scroll.news--more-below .news__scroller {
 :root[data-theme="dark"] .rc__media--themed {
   background: #10161e;
 }
-/* white paper figures are the brightest thing on the night page: dimmed to
-   a soft grey, back to full on hover */
-html[data-theme="dark"] .rc__media img.rc__visual {
-  filter: brightness(0.82);
-  transition: filter 0.3s ease;
-}
-html[data-theme="dark"] .rc:hover .rc__media img.rc__visual {
-  filter: none;
-}
 :root[data-theme="dark"] .rc__visual--day {
   display: none !important;
 }
