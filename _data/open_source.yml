@@ -25,7 +25,24 @@
 # labels under DeepUS-Sim's four ultrasound panels, re-set in Source Serif 4
 # (the site's serif) in place of the trailer's own. DeepUS-Nav is the
 # exception: its clip_hd is that repository's docs/assets/hero.mp4 as it is,
-# live panel included.
+# live panel included. RecoveryLadder's clips are that repository's docs/assets/
+# clip.mp4 and clip-small.mp4 as they are: rendered at 1472x920, no text.
+
+- key: recoveryladder
+  year: 2026
+  selected: true
+  title: "RecoveryLadder: How Much Help Does a Failing Robot Policy Need?"
+  topic: Robot Manipulation
+  tldr: >-
+    RecoveryLadder watches a frozen vision-language-action policy, corrects a few of its steps with a
+    planner in a learned world model when it strays, notices when such small corrections no longer
+    deliver what they promise, and then hands the arm to an agent that looks again and writes code.
+  blog:
+  code: https://github.com/JerryPlain/RecoveryLadder
+  demo: https://jerryplain.github.io/RecoveryLadder/
+  clip: recoveryladder.mp4
+  clip_hd: recoveryladder-hd.mp4
+  poster: recoveryladder.jpg
 
 - key: deepus-nav
   year: 2026
