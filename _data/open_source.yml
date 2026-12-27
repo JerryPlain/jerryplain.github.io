@@ -26,11 +26,11 @@
 # (the site's serif) in place of the trailer's own. RecoveryLadder's clips are
 # that repository's docs/assets/clip.mp4 and clip-small.mp4 as they are:
 # rendered at 1472x920, no text.
-# TreeTutor's are the film of its demo page with titles only, 1472x920
-# (scripts/figures/render_film.py --brief --mp4).
 # DeepUS-Nav's, SoftTwinBench's, AiNexGym's and TalosWBC's are drawn from the
 # recorded simulation, in the look of the films on their demo pages and without
 # text, 1472x920. DeepUS-Nav's shows one recorded run on the test patient.
+# TreeTutor's is drawn in the same look from its small run: real solutions, 78
+# of its search trees, and the answers to the 300 test problems during GRPO.
 
 - key: recoveryladder
   year: 2026
@@ -135,8 +135,9 @@
   topic: LLM Reasoning
   tldr: >-
     TreeTutor post-trains a language model end to end, without human labels. A Monte Carlo tree search
-    writes the data, SymPy and a judge model check every step, a process reward model learns from them
-    to find the first mistake, and then helps to teach the solver itself with GRPO.
+    writes the data, SymPy and a judge model check every step, and a process reward model (PRM) learns
+    from them to find the first mistake. GRPO then teaches the solver itself: in a small run it goes from
+    36% to 90% correct answers on new problems.
   blog:
   code: https://github.com/JerryPlain/TreeTutor
   demo: https://jerryplain.github.io/TreeTutor/
