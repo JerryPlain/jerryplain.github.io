@@ -116,9 +116,9 @@
   title: "TalosWBC: Whole-Body Control and MPC Walking for a Humanoid Robot"
   topic: Humanoid Control
   tldr: >-
-    TalosWBC keeps a 90 kg humanoid on its feet in simulation without any learning: a whole-body
-    quadratic program computes all 30 joint torques, ankles, hips and a step answer pushes, and model
-    predictive control moves the footsteps while it walks.
+    TalosWBC runs a simulated 90 kg humanoid with one controller and no learning: it squats on one leg
+    while a hand draws circles, walks at 0.8 m/s, and answers pushes with its ankles, its hips or a
+    step. Whole-body control, model predictive footsteps, and ROS 2 nodes that anyone can steer.
   blog:
   code: https://github.com/JerryPlain/TalosWBC
   demo: https://jerryplain.github.io/TalosWBC/
