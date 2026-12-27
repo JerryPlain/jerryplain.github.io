@@ -94,7 +94,7 @@
   poster: softtwinbench.jpg
 
 - key: ainexgym
-  year: 2026
+  year: 2025
   selected: true
   title: "AiNexGym: Reinforcement Learning for Humanoid Locomotion"
   topic: Humanoid Locomotion
@@ -109,7 +109,7 @@
   poster: ainexgym.jpg
 
 - key: verdicttree
-  year: 2026
+  year: 2025
   selected: true
   title: "VerdictTree: MCTS-Guided Data Generation for Process Reward Models"
   topic: LLM Reasoning
