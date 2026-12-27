@@ -115,7 +115,7 @@
 - key: taloswbc
   year: 2025
   selected: true
-  title: "TalosWBC: Unified Whole-Body Control for a Humanoid Robot"
+  title: "TalosWBC: Whole-Body Humanoid Control from Push Recovery to One-Leg Squats"
   topic: Humanoid Control
   tldr: >-
     TalosWBC runs a simulated 90 kg humanoid with one controller and no learning: it squats on one leg
@@ -131,7 +131,7 @@
 - key: treetutor
   year: 2025
   selected: true
-  title: "TreeTutor: End-to-End LLM Post-Training with MCTS and Process Reward Models"
+  title: "TreeTutor: Post-Training LLMs to Reason with MCTS and PRMs"
   topic: LLM Reasoning
   tldr: >-
     TreeTutor post-trains a language model end to end, without human labels. A Monte Carlo tree search
