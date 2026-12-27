@@ -85,7 +85,7 @@
     if (document.documentElement.classList.contains("pg-open")) {
       setTimeout(function () {
         fly(true);
-      }, 500);
+      }, 300);
     } else setTimeout(fly, rand(1500, 4000));
   }
 

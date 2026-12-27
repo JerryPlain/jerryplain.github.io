@@ -15,7 +15,7 @@
 
   /* ===== 1. Scroll reveal =====
      After wenlixiao.com: opacity 0 → 1 and translateY(32px) → 0 over
-     --rise-time on --rise-ease (custom.css); cards in a list stagger by 140ms in
+     --rise-time on --rise-ease (custom.css); cards in a list stagger by 60ms in
      threes, so a long list never waits on its tail. */
   if (!reduced && "IntersectionObserver" in window) {
     var targets = [];
@@ -31,16 +31,16 @@
     root.querySelectorAll("[data-reveal]").forEach(function (el) {
       if (opening && el.classList.contains("pg-intro")) return;
       if (opening && el.getBoundingClientRect().top < window.innerHeight) {
-        add(el, 1000 + 160 * waits++);
+        add(el, 450 + 60 * waits++);
         return;
       }
       /* a card right under its heading follows it by a beat */
       var prev = el.previousElementSibling;
-      add(el, prev && prev.classList.contains("pg-section__title") ? 160 : 0);
+      add(el, prev && prev.classList.contains("pg-section__title") ? 60 : 0);
     });
     root.querySelectorAll(".research > ol").forEach(function (list) {
       Array.prototype.forEach.call(list.children, function (li, i) {
-        add(li, (i % 3) * 140);
+        add(li, (i % 3) * 60);
       });
     });
     var io = new IntersectionObserver(
