@@ -23,15 +23,14 @@
 # picture area only (y 132-948 of the 1920x1080 frame, cropped to 8:5): no
 # title bar, captions or closing title. The one text kept is the row of
 # labels under DeepUS-Sim's four ultrasound panels, re-set in Source Serif 4
-# (the site's serif) in place of the trailer's own. DeepUS-Nav is the
-# exception: its clip_hd is that repository's docs/assets/hero.mp4 as it is,
-# live panel included. RecoveryLadder's clips are that repository's docs/assets/
-# clip.mp4 and clip-small.mp4 as they are: rendered at 1472x920, no text.
+# (the site's serif) in place of the trailer's own. RecoveryLadder's clips are
+# that repository's docs/assets/clip.mp4 and clip-small.mp4 as they are:
+# rendered at 1472x920, no text.
 # TreeTutor's are the film of its demo page with titles only, 1472x920
 # (scripts/figures/render_film.py --brief --mp4).
-# SoftTwinBench's, AiNexGym's and TalosWBC's are drawn from the recorded
-# simulation, in the look of the films on their demo pages and without text,
-# 1472x920.
+# DeepUS-Nav's, SoftTwinBench's, AiNexGym's and TalosWBC's are drawn from the
+# recorded simulation, in the look of the films on their demo pages and without
+# text, 1472x920. DeepUS-Nav's shows one recorded run on the test patient.
 
 - key: recoveryladder
   year: 2026
