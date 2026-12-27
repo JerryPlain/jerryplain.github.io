@@ -83,7 +83,7 @@
 - key: softtwinbench
   year: 2026
   selected: true
-  title: "SoftTwinBench: Benchmarking Vision-Identified Physics Twins for Soft Robot Control"
+  title: "SoftTwinBench: Benchmarking Soft Robot Controllers with Vision-Identified Physics Twins"
   topic: Soft Robotics
   tldr: >-
     SoftTwinBench identifies physics twins of a soft three-finger gripper from camera images and
@@ -98,11 +98,12 @@
 - key: ainexgym
   year: 2025
   selected: true
-  title: "AiNexGym: Reinforcement Learning for Humanoid Locomotion"
+  title: "AiNexGym: Reinforcement Learning for Robust and Steerable Humanoid Walking"
   topic: Humanoid Locomotion
   tldr: >-
-    AiNexGym trains a 40 cm humanoid to walk with PPO in Genesis, traces the first policy's walk in
-    circles to ten fixable problems, and measures what each fix is worth with ablations.
+    AiNexGym trains one network with PPO in Genesis to make a 40 cm humanoid walk, turn and stand on
+    command. The robot holds its heading, stays on its feet under pushes and on slippery floors, and
+    ablations measure what each design choice is worth.
   blog:
   code: https://github.com/JerryPlain/AiNexGym
   demo: https://jerryplain.github.io/AiNexGym/
@@ -113,7 +114,7 @@
 - key: taloswbc
   year: 2025
   selected: true
-  title: "TalosWBC: Whole-Body Control and MPC Walking for a Humanoid Robot"
+  title: "TalosWBC: Unified Whole-Body Control for a Humanoid Robot"
   topic: Humanoid Control
   tldr: >-
     TalosWBC runs a simulated 90 kg humanoid with one controller and no learning: it squats on one leg
