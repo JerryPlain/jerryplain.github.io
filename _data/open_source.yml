@@ -28,6 +28,8 @@
 # live panel included. RecoveryLadder's clips are that repository's docs/assets/
 # clip.mp4 and clip-small.mp4 as they are: rendered at 1472x920, no text.
 # VerdictTree's are drawn by the search of its demo page, 1472x920, no text.
+# TalosWBC's are the scenes of its README film without the captions, 1472x920
+# (scripts/figures/render_film.py --clip).
 
 - key: recoveryladder
   year: 2026
@@ -107,6 +109,22 @@
   clip: ainexgym.mp4
   clip_hd: ainexgym-hd.mp4
   poster: ainexgym.jpg
+
+- key: taloswbc
+  year: 2025
+  selected: true
+  title: "TalosWBC: Whole-Body Control and MPC Walking for a Humanoid Robot"
+  topic: Humanoid Control
+  tldr: >-
+    TalosWBC keeps a 90 kg humanoid on its feet in simulation without any learning: a whole-body
+    quadratic program computes all 30 joint torques, ankles, hips and a step answer pushes, and model
+    predictive control moves the footsteps while it walks.
+  blog:
+  code: https://github.com/JerryPlain/TalosWBC
+  demo: https://jerryplain.github.io/TalosWBC/
+  clip: taloswbc.mp4
+  clip_hd: taloswbc-hd.mp4
+  poster: taloswbc.jpg
 
 - key: verdicttree
   year: 2025
