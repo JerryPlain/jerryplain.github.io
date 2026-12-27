@@ -59,10 +59,10 @@
   --pg-glow-a: 0.62;
   --pg-grain-opacity: 0.035;
   --pg-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  /* content rising into place: slow and even, no rush at the start */
+  /* content rising into place: even, and over before anyone waits for it */
   --rise-ease: cubic-bezier(0.3, 0.5, 0.25, 1);
-  --rise-time: 1.2s;
-  --rise-step: 140ms;
+  --rise-time: 0.6s;
+  --rise-step: 60ms;
 
   /* Type scale: one step per role, so nothing jumps or shrinks out of line.
      36 name · 26 section · 22 card title · 18 lead · 16 body · 15 meta ·
@@ -889,30 +889,29 @@ html[data-theme="dark"] .pg-intro__portrait {
     transition: none;
   }
 }
-/* The opening: about three seconds, only for someone landing on the home page
+/* The opening: a little over a second, only for someone landing on the home page
    (about.liquid sets html.pg-open). The sky lights up and the stars come out,
    the portrait comes into focus inside a halo, a four-point star runs along
    the name and leaves it written behind, then the motto, the bio and the
    links follow. Transform, opacity, mask and blur only; nothing moves the layout. */
 html.pg-open body::before {
   transform-origin: 50% 0;
-  animation: open-sky 2.4s var(--rise-ease) backwards;
+  animation: open-sky 0.9s var(--rise-ease) backwards;
 }
 html.pg-open .pg-stars {
-  animation: open-fade 2.6s ease-out 0.2s backwards;
+  animation: open-fade 1s ease-out 0.1s backwards;
 }
 html.pg-open .pg-intro__portrait {
-  animation: open-portrait 1.7s var(--rise-ease) 0.1s backwards;
+  animation: open-portrait 0.6s var(--rise-ease) backwards;
 }
 html.pg-open .pg-intro__en,
 html.pg-open .pg-intro__motto {
   -webkit-mask: linear-gradient(90deg, #000 42%, transparent 58%) 0 0 / 250% 100% no-repeat;
   mask: linear-gradient(90deg, #000 42%, transparent 58%) 0 0 / 250% 100% no-repeat;
-  animation: open-write 1.3s cubic-bezier(0.45, 0.1, 0.35, 1) 0.45s backwards;
+  animation: open-write 0.55s cubic-bezier(0.45, 0.1, 0.35, 1) 0.1s backwards;
 }
 html.pg-open .pg-intro__motto {
-  animation-duration: 1.4s;
-  animation-delay: 1.15s;
+  animation-delay: 0.3s;
 }
 .pg-intro__names {
   position: relative;
@@ -929,7 +928,7 @@ html.pg-open .pg-intro__names::after {
   opacity: 0;
   background: radial-gradient(circle, rgb(var(--pg-accent-rgb)) 0 12%, rgb(232 132 58) 50%);
   clip-path: polygon(50% 0, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0 50%, 44% 44%);
-  animation: open-star 1.75s cubic-bezier(0.45, 0.1, 0.35, 1) 0.45s;
+  animation: open-star 0.74s cubic-bezier(0.45, 0.1, 0.35, 1) 0.1s;
 }
 html[data-theme="dark"].pg-open .pg-intro__names::after {
   background: radial-gradient(circle, #fff 0 25%, rgb(246 186 216) 60%);
@@ -941,28 +940,28 @@ html.pg-open [data-reveal]:not(.pg-intro):not(.sr) {
 }
 html.pg-open .pg-intro__bio > *,
 html.pg-open .quicklinks > * {
-  animation: exp-rise var(--rise-time) var(--rise-ease) 1.2s backwards;
+  animation: exp-rise var(--rise-time) var(--rise-ease) 0.35s backwards;
 }
 html.pg-open .pg-intro__bio > * + * {
-  animation-delay: 1.4s;
+  animation-delay: 0.4s;
 }
 html.pg-open .quicklinks > * {
-  animation-delay: 1.5s;
+  animation-delay: 0.45s;
 }
 html.pg-open .quicklinks > :nth-child(2) {
-  animation-delay: 1.58s;
+  animation-delay: 0.48s;
 }
 html.pg-open .quicklinks > :nth-child(3) {
-  animation-delay: 1.66s;
+  animation-delay: 0.51s;
 }
 html.pg-open .quicklinks > :nth-child(4) {
-  animation-delay: 1.74s;
+  animation-delay: 0.54s;
 }
 html.pg-open .quicklinks > :nth-child(5) {
-  animation-delay: 1.82s;
+  animation-delay: 0.57s;
 }
 html.pg-open .quicklinks > :nth-child(n + 6) {
-  animation-delay: 1.9s;
+  animation-delay: 0.6s;
 }
 @keyframes open-sky {
   from {
@@ -992,7 +991,7 @@ html.pg-open .quicklinks > :nth-child(n + 6) {
     mask-position: 100% 0;
   }
 }
-/* runs with the name's edge for the first 74% (1.3 s), then flares and goes */
+/* runs with the name's edge for the first 74% (0.55 s), then flares and goes */
 @keyframes open-star {
   0% {
     left: 0;
@@ -2751,10 +2750,10 @@ h2.exp-section i {
     transform 0.3s var(--pg-ease),
     box-shadow 0.3s ease;
   animation: exp-rise var(--rise-time) var(--rise-ease) both;
-  animation-delay: calc(var(--i, 0) * var(--rise-step) + 100ms);
+  animation-delay: calc(var(--i, 0) * var(--rise-step) + 30ms);
 }
 .exp-cols > section + section .experience__entry {
-  animation-delay: calc(var(--i, 0) * var(--rise-step) + 240ms);
+  animation-delay: calc(var(--i, 0) * var(--rise-step) + 90ms);
 }
 @keyframes exp-rise {
   from {
@@ -2897,7 +2896,7 @@ html[data-theme="dark"] .post article .experience__entry:hover .experience__org 
 .blog-soon,
 .ss-block {
   animation: exp-rise var(--rise-time) var(--rise-ease) backwards;
-  animation-delay: calc(var(--rise, 0) * var(--rise-step) + 100ms);
+  animation-delay: calc(var(--rise, 0) * var(--rise-step) + 30ms);
 }
 .news--page .news-entry:nth-child(2),
 .publications ol.bibliography > li:nth-child(2),
@@ -2917,7 +2916,7 @@ html[data-theme="dark"] .post article .experience__entry:hover .experience__org 
   --rise: 3;
 }
 .news--page .news-year + .news-year .news-entry {
-  animation-delay: calc(var(--rise, 0) * var(--rise-step) + 520ms);
+  animation-delay: calc(var(--rise, 0) * var(--rise-step) + 210ms);
 }
 @media (prefers-reduced-motion: reduce) {
   .news--page .news-entry,
