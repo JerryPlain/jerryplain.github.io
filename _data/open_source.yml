@@ -27,7 +27,7 @@
 # exception: its clip_hd is that repository's docs/assets/hero.mp4 as it is,
 # live panel included. RecoveryLadder's clips are that repository's docs/assets/
 # clip.mp4 and clip-small.mp4 as they are: rendered at 1472x920, no text.
-# VerdictTree's are the film of its demo page with titles only, 1472x920
+# TreeTutor's are the film of its demo page with titles only, 1472x920
 # (scripts/figures/render_film.py --brief --mp4).
 # TalosWBC's are the scenes of its README film without the captions, 1472x920
 # (scripts/figures/render_film.py --clip).
@@ -128,18 +128,18 @@
   clip_hd: taloswbc-hd.mp4
   poster: taloswbc.jpg
 
-- key: verdicttree
+- key: treetutor
   year: 2025
   selected: true
-  title: "VerdictTree: MCTS-Guided Data Generation for Process Reward Models"
+  title: "TreeTutor: End-to-End LLM Post-Training with MCTS and Process Reward Models"
   topic: LLM Reasoning
   tldr: >-
-    VerdictTree teaches a language model to find the first mistake in a solution. A Monte Carlo tree
-    search writes the training examples, SymPy and a judge model check every step, and only steps on
-    which the checks and the final answer agree are kept, so no human has to label anything.
+    TreeTutor post-trains a language model end to end, without human labels. A Monte Carlo tree search
+    writes the data, SymPy and a judge model check every step, a process reward model learns from them
+    to find the first mistake, and then helps to teach the solver itself with GRPO.
   blog:
-  code: https://github.com/JerryPlain/VerdictTree
-  demo: https://jerryplain.github.io/VerdictTree/
-  clip: verdicttree.mp4
-  clip_hd: verdicttree-hd.mp4
-  poster: verdicttree.jpg
+  code: https://github.com/JerryPlain/TreeTutor
+  demo: https://jerryplain.github.io/TreeTutor/
+  clip: treetutor.mp4
+  clip_hd: treetutor-hd.mp4
+  poster: treetutor.jpg
