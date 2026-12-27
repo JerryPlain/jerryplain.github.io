@@ -133,7 +133,7 @@
 - key: treetutor
   year: 2025
   selected: true
-  title: "TreeTutor: Post-Training LLMs to Reason with MCTS and PRMs"
+  title: "TreeTutor: Tree-Guided Process Reward Modeling and Post-Training for Step-Level Reasoning"
   topic: LLM Reasoning
   tldr: >-
     TreeTutor post-trains a language model end to end, without human labels. A Monte Carlo tree search
