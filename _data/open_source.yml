@@ -29,8 +29,8 @@
 # clip.mp4 and clip-small.mp4 as they are: rendered at 1472x920, no text.
 # TreeTutor's are the film of its demo page with titles only, 1472x920
 # (scripts/figures/render_film.py --brief --mp4).
-# TalosWBC's are the scenes of its README film without the captions, 1472x920
-# (scripts/figures/render_film.py --clip).
+# TalosWBC's are drawn from the recorded simulation, in the look of the film on
+# its demo page and without text, 1472x920.
 
 - key: recoveryladder
   year: 2026
