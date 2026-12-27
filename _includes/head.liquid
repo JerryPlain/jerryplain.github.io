@@ -1,8 +1,21 @@
-<!-- Mark the home page early so the hero navbar renders transparent without a flash -->
+{% comment %}
+  Known before the first paint, and written right here because a script file
+  would cost another trip to the server: day or night by the visitor's clock
+  (the rule of theme-clock.js, which takes over once the page is read), and the
+  mark of the home page, so that the hero navbar is transparent without a flash.
+{% endcomment %}
 <script>
   (function () {
-    var p = location.pathname.replace(/index\.html$/, '');
-    if (p === '/') document.documentElement.classList.add('home-hero-page');
+    var root = document.documentElement,
+      hour = new Date().getHours(),
+      chosen = null;
+    try {
+      chosen = sessionStorage.getItem('theme');
+    } catch (e) {}
+    if (chosen !== 'light' && chosen !== 'dark') chosen = null;
+    root.setAttribute('data-theme-setting', chosen || 'auto');
+    root.setAttribute('data-theme', chosen || (hour >= 18 || hour < 6 ? 'dark' : 'light'));
+    if (location.pathname.replace(/index\.html$/, '') === '/') root.classList.add('home-hero-page');
   })();
 </script>
 
@@ -21,6 +34,16 @@
     --max-content-width: {{ site.max_width | default: '930px' }};
   }
 </style>
+
+{% comment %}
+  Asked for ahead of time, so that the first picture is complete: the text face
+  (custom.css, "Faces"), and on the home page its italic and the portrait.
+{% endcomment %}
+<link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+{% if page.layout == 'about' %}
+  <link rel="preload" href="{{ '/assets/fonts/source-serif-4-italic-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ page.profile_photo | default: '/assets/img/head2.jpg' | relative_url | bust_file_cache }}" as="image" fetchpriority="high">
+{% endif %}
 
 <!-- Tailwind-first core styles -->
 <link rel="stylesheet" href="{{ '/assets/css/tailwind.css' | relative_url | bust_file_cache }}">
@@ -54,14 +77,20 @@
   >
 {% endif %}
 
-<!-- Icons -->
+{% comment %}
+  Icons come from other servers. A normal style sheet would keep the whole page
+  blank until those have answered, so these load as "print" and count once they
+  are here; custom.css keeps the places of the icons free.
+{% endcomment %}
 {% if site.plugins contains 'al_icons' %}
-  {% include plugins/al_icons_styles.liquid %}
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  {% capture icon_styles %}{% include plugins/al_icons_styles.liquid %}{% endcapture %}
+  {{ icon_styles | replace: '<link defer rel="stylesheet"', '<link rel="stylesheet" media="print" onload="this.media=&quot;all&quot;"' }}
 {% endif %}
 <link
-  defer
   rel="stylesheet"
-  type="text/css"
+  media="print"
+  onload="this.media=&quot;all&quot;"
   href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
 >
 
@@ -109,9 +138,9 @@
 
 {% if site.enable_darkmode %}
   <!-- Dark Mode -->
-  <script src="{{ '/assets/js/theme.js' | relative_url | bust_file_cache }}"></script>
-  {% comment %} Local addition: light by day, dark by night on the visitor's clock (see theme-clock.js) {% endcomment %}
-  <script src="{{ '/assets/js/theme-clock.js' | relative_url | bust_file_cache }}"></script>
+  <script defer src="{{ '/assets/js/theme.js' | relative_url | bust_file_cache }}"></script>
+  {% comment %} Local addition: light by day, dark by night on the visitor's clock; it also starts the theme (see theme-clock.js) {% endcomment %}
+  <script defer src="{{ '/assets/js/theme-clock.js' | relative_url | bust_file_cache }}"></script>
   <link
     defer
     rel="stylesheet"
@@ -119,9 +148,6 @@
     media="none"
     id="highlight_theme_dark"
   >
-  <script>
-    initTheme();
-  </script>
 {% endif %}
 
 {% if page.map %}

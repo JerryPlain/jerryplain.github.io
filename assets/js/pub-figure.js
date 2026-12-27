@@ -7,6 +7,8 @@
 // back to the card on close. On the cards they play only while on screen and
 // stay paused for readers who prefer reduced motion; clips marked
 // data-autoplay (with preload="none") load only once they come into view.
+// Their stills (data-poster) are fetched when the card comes near the screen,
+// so that they do not compete with the first screen for the line.
 // A clip with a .rc__progress hairline beside it runs that line with the
 // loop. The hover card picks up the clip where the plate is.
 // In the lightbox a clip can be paused at any moment: click it (or press
@@ -240,6 +242,25 @@
   function setupVideos() {
     var teasers = document.querySelectorAll("ol.bibliography video.preview, .rc video.preview");
     if (!teasers.length) return;
+
+    function still(v) {
+      if (v.dataset.poster) v.poster = v.dataset.poster;
+    }
+    if ("IntersectionObserver" in window) {
+      var near = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            near.unobserve(en.target);
+            still(en.target);
+          });
+        },
+        { rootMargin: "1000px 600px" }
+      );
+      teasers.forEach(function (v) {
+        near.observe(v);
+      });
+    } else teasers.forEach(still);
 
     /* the progress hairlines: one frame loop for every clip that has one,
        running only while one of them plays */

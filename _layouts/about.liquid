@@ -12,8 +12,9 @@ layout: default
 
 {% comment %}
   The opening (custom.css, "The opening"): when someone lands on the home page
-  directly or reloads it, the sky lights up, a star writes the name and the
-  intro unfolds. Coming back from another page of the site skips it, as does
+  directly or reloads it, the stars come out and one of them runs along the
+  name. It decorates only: portrait, name and text are there from the first
+  picture on. Coming back from another page of the site skips it, as does
   reduced motion. Set before the intro is painted, cleared once it is over.
 {% endcomment %}
 <script>
@@ -44,12 +45,10 @@ layout: default
     <div class="pg-intro__body">
       {% comment %}
         The name in English and Chinese, crossfading every 10 s (after
-        liyitang22.github.io). Noto Serif SC is fetched for these three characters only.
+        liyitang22.github.io). The font file for the three characters is
+        assets/fonts/noto-serif-sc-name.woff2: a style sheet from another server
+        at this place would stop the page right here until it has arrived.
       {% endcomment %}
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@800&text=%E5%91%A8%E4%B8%96%E6%9D%B0&display=swap"
-      >
       <h1 class="pg-intro__name">
         <span class="pg-intro__names">
           <span class="pg-intro__en">

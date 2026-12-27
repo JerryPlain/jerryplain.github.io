@@ -1,6 +1,7 @@
 // Theme by the clock (local addition). Loaded right after al-folio's
-// theme.js and before initTheme(), it swaps in its own versions of the
-// theme functions there. The site is light by day and dark by night on the
+// theme.js, it swaps in its own versions of the theme functions there and
+// starts the theme. (head.liquid has applied the same rule before the first
+// paint already.) The site is light by day and dark by night on the
 // visitor's own clock (night is 18:00–06:00), and an open page turns over by
 // itself when the hour comes. The navbar toggle still works: a click flips
 // the theme for the rest of the visit only (sessionStorage, which the
@@ -55,4 +56,10 @@
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden) follow();
   });
+
+  // The page is in its theme from the first paint on: no cross-fade at the start.
+  var fade = transTheme;
+  transTheme = function () {};
+  initTheme();
+  transTheme = fade;
 })();

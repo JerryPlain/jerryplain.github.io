@@ -25,7 +25,7 @@
       src="{{ clip_src }}"
       data-zoom-src="{{ zoom_src }}"
       {% if p.poster %}
-        poster="{{ p.poster | prepend: '/assets/img/projects/' | relative_url | bust_file_cache }}"
+        data-poster="{{ p.poster | prepend: '/assets/img/projects/' | relative_url | bust_file_cache }}"
       {% endif %}
       data-autoplay
       loop

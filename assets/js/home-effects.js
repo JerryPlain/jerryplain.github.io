@@ -16,32 +16,22 @@
   /* ===== 1. Scroll reveal =====
      After wenlixiao.com: opacity 0 → 1 and translateY(32px) → 0 over
      --rise-time on --rise-ease (custom.css); cards in a list stagger by 60ms in
-     threes, so a long list never waits on its tail. */
+     threes, so a long list never waits on its tail. Only what is still below
+     the screen: the rest has been seen, and hiding it now would make it blink. */
   if (!reduced && "IntersectionObserver" in window) {
-    var targets = [];
-    var add = function (el, delayMs) {
-      el.classList.add("sr");
-      if (delayMs) el.style.setProperty("--sr-delay", delayMs / 1000 + "s");
-      targets.push(el);
-    };
-    /* during the opening (about.liquid) the intro has its own entrance, and
-       whatever else is on the first screen waits for it */
-    var opening = document.documentElement.classList.contains("pg-open");
-    var waits = 0;
+    var below = [];
     root.querySelectorAll("[data-reveal]").forEach(function (el) {
-      if (opening && el.classList.contains("pg-intro")) return;
-      if (opening && el.getBoundingClientRect().top < window.innerHeight) {
-        add(el, 450 + 60 * waits++);
-        return;
-      }
       /* a card right under its heading follows it by a beat */
       var prev = el.previousElementSibling;
-      add(el, prev && prev.classList.contains("pg-section__title") ? 60 : 0);
+      below.push([el, prev && prev.classList.contains("pg-section__title") ? 60 : 0]);
     });
     root.querySelectorAll(".research > ol").forEach(function (list) {
       Array.prototype.forEach.call(list.children, function (li, i) {
-        add(li, (i % 3) * 60);
+        below.push([li, (i % 3) * 60]);
       });
+    });
+    below = below.filter(function (it) {
+      return it[0].getBoundingClientRect().top > window.innerHeight;
     });
     var io = new IntersectionObserver(
       function (entries) {
@@ -54,8 +44,10 @@
       /* starts a little below the screen, so nothing is scrolled to blank */
       { threshold: 0, rootMargin: "0px 0px 240px 0px" }
     );
-    targets.forEach(function (el) {
-      io.observe(el);
+    below.forEach(function (it) {
+      it[0].classList.add("sr");
+      if (it[1]) it[0].style.setProperty("--sr-delay", it[1] / 1000 + "s");
+      io.observe(it[0]);
     });
   }
 

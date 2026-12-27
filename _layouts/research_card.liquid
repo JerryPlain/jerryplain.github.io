@@ -99,7 +99,7 @@
         src="{{ preview_src }}"
         data-zoom-src="{{ zoom_src }}"
         {% if entry.preview_poster %}
-          poster="{{ entry.preview_poster | prepend: '/assets/img/publication_preview/' | relative_url | bust_file_cache }}"
+          data-poster="{{ entry.preview_poster | prepend: '/assets/img/publication_preview/' | relative_url | bust_file_cache }}"
         {% endif %}
         data-autoplay
         loop
@@ -115,7 +115,7 @@
           src="{{ entry.preview_dark | prepend: night_dir | relative_url | bust_file_cache }}"
           data-zoom-src="{{ entry.preview_full_dark | default: entry.preview_dark | prepend: night_dir | relative_url | bust_file_cache }}"
           {% if entry.preview_poster_dark %}
-            poster="{{ entry.preview_poster_dark | prepend: night_dir | relative_url | bust_file_cache }}"
+            data-poster="{{ entry.preview_poster_dark | prepend: night_dir | relative_url | bust_file_cache }}"
           {% endif %}
           data-autoplay
           loop
