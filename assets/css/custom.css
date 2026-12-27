@@ -21,6 +21,56 @@
      7. Lightbox for publication figures
    ========================================================================== */
 
+/* ===== Faces =====
+   From this server (assets/fonts, SIL Open Font License), so that no other one
+   can hold back the page. head.liquid asks for the first file ahead of time. */
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("/assets/fonts/source-serif-4-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("/assets/fonts/source-serif-4-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("/assets/fonts/source-serif-4-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("/assets/fonts/source-serif-4-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* the three characters of the name */
+@font-face {
+  font-family: "Noto Serif SC";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/assets/fonts/noto-serif-sc-name.woff2") format("woff2");
+  unicode-range: U+4E16, U+5468, U+6770;
+}
+/* The icons arrive a moment after the text: their places are kept free. */
+:where(i[class*="fa-"]) {
+  display: inline-block;
+  width: 1.25em;
+}
+
 /* ===== 1. Tokens =====
    `:root:root` outspecifies the theme's own `:root` block, which loads
    later; the dark block below outspecifies the theme's dark block too. */
@@ -889,29 +939,12 @@ html[data-theme="dark"] .pg-intro__portrait {
     transition: none;
   }
 }
-/* The opening: a little over a second, only for someone landing on the home page
-   (about.liquid sets html.pg-open). The sky lights up and the stars come out,
-   the portrait comes into focus inside a halo, a four-point star runs along
-   the name and leaves it written behind, then the motto, the bio and the
-   links follow. Transform, opacity, mask and blur only; nothing moves the layout. */
-html.pg-open body::before {
-  transform-origin: 50% 0;
-  animation: open-sky 0.9s var(--rise-ease) backwards;
-}
+/* The opening: under a second, only for someone landing on the home page
+   (about.liquid sets html.pg-open). The stars come out and a four-point star
+   runs along the name. Decoration only: whatever is there to be read is on the
+   screen from the first picture on. */
 html.pg-open .pg-stars {
-  animation: open-fade 1s ease-out 0.1s backwards;
-}
-html.pg-open .pg-intro__portrait {
-  animation: open-portrait 0.6s var(--rise-ease) backwards;
-}
-html.pg-open .pg-intro__en,
-html.pg-open .pg-intro__motto {
-  -webkit-mask: linear-gradient(90deg, #000 42%, transparent 58%) 0 0 / 250% 100% no-repeat;
-  mask: linear-gradient(90deg, #000 42%, transparent 58%) 0 0 / 250% 100% no-repeat;
-  animation: open-write 0.55s cubic-bezier(0.45, 0.1, 0.35, 1) 0.1s backwards;
-}
-html.pg-open .pg-intro__motto {
-  animation-delay: 0.3s;
+  animation: open-fade 0.8s ease-out backwards;
 }
 .pg-intro__names {
   position: relative;
@@ -933,65 +966,12 @@ html.pg-open .pg-intro__names::after {
 html[data-theme="dark"].pg-open .pg-intro__names::after {
   background: radial-gradient(circle, #fff 0 25%, rgb(246 186 216) 60%);
 }
-/* the rest of the first screen stays out of sight until home-effects.js
-   takes over (or until the opening ends, should it not load) */
-html.pg-open [data-reveal]:not(.pg-intro):not(.sr) {
-  opacity: 0;
-}
-html.pg-open .pg-intro__bio > *,
-html.pg-open .quicklinks > * {
-  animation: exp-rise var(--rise-time) var(--rise-ease) 0.35s backwards;
-}
-html.pg-open .pg-intro__bio > * + * {
-  animation-delay: 0.4s;
-}
-html.pg-open .quicklinks > * {
-  animation-delay: 0.45s;
-}
-html.pg-open .quicklinks > :nth-child(2) {
-  animation-delay: 0.48s;
-}
-html.pg-open .quicklinks > :nth-child(3) {
-  animation-delay: 0.51s;
-}
-html.pg-open .quicklinks > :nth-child(4) {
-  animation-delay: 0.54s;
-}
-html.pg-open .quicklinks > :nth-child(5) {
-  animation-delay: 0.57s;
-}
-html.pg-open .quicklinks > :nth-child(n + 6) {
-  animation-delay: 0.6s;
-}
-@keyframes open-sky {
-  from {
-    opacity: 0;
-    transform: scaleY(0.35);
-  }
-}
 @keyframes open-fade {
   from {
     opacity: 0;
   }
 }
-@keyframes open-portrait {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-    filter: blur(14px);
-    box-shadow:
-      0 0 0 1px rgb(var(--pg-accent-soft-rgb) / 0.55),
-      0 0 90px 30px rgb(var(--pg-accent-soft-rgb) / 0.75),
-      0 18px 44px rgb(var(--pg-shade-rgb) / 0);
-  }
-}
-@keyframes open-write {
-  from {
-    -webkit-mask-position: 100% 0;
-    mask-position: 100% 0;
-  }
-}
-/* runs with the name's edge for the first 74% (0.55 s), then flares and goes */
+/* runs along the name for the first 74% (0.55 s), then flares and goes */
 @keyframes open-star {
   0% {
     left: 0;
