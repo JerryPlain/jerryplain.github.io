@@ -1,6 +1,6 @@
 # Open-source projects: the "Open-Source Projects" section on the home page
-# (entries with `selected: true`) and every entry on /projects/, newest
-# first within a year. Each one renders as a research card
+# (entries with `selected: true`) and every entry on /projects/, in
+# the order of this file within a year. Each one renders as a research card
 # (_includes/project_card.liquid), with a looping clip where a paper has
 # its teaser.
 #
@@ -27,6 +27,7 @@
 # exception: its clip_hd is that repository's docs/assets/hero.mp4 as it is,
 # live panel included. RecoveryLadder's clips are that repository's docs/assets/
 # clip.mp4 and clip-small.mp4 as they are: rendered at 1472x920, no text.
+# VerdictTree's are drawn by the search of its demo page, 1472x920, no text.
 
 - key: recoveryladder
   year: 2026
@@ -77,6 +78,21 @@
   clip_hd: deepus-sim-hd.mp4
   poster: deepus-sim.jpg
 
+- key: softtwinbench
+  year: 2026
+  selected: true
+  title: "SoftTwinBench: Benchmarking Vision-Identified Physics Twins for Soft Robot Control"
+  topic: Soft Robotics
+  tldr: >-
+    SoftTwinBench identifies physics twins of a soft three-finger gripper from camera images and
+    benchmarks eight controllers that use them, from PID and MPC to PPO and SAC, on the simulator.
+  blog:
+  code: https://github.com/JerryPlain/SoftTwinBench
+  demo: https://jerryplain.github.io/SoftTwinBench/
+  clip: softtwinbench.mp4
+  clip_hd: softtwinbench-hd.mp4
+  poster: softtwinbench.jpg
+
 - key: ainexgym
   year: 2026
   selected: true
@@ -92,17 +108,18 @@
   clip_hd: ainexgym-hd.mp4
   poster: ainexgym.jpg
 
-- key: softtwinbench
+- key: verdicttree
   year: 2026
   selected: true
-  title: "SoftTwinBench: Benchmarking Vision-Identified Physics Twins for Soft Robot Control"
-  topic: Soft Robotics
+  title: "VerdictTree: MCTS-Guided Data Generation for Process Reward Models"
+  topic: LLM Reasoning
   tldr: >-
-    SoftTwinBench identifies physics twins of a soft three-finger gripper from camera images and
-    benchmarks eight controllers that use them, from PID and MPC to PPO and SAC, on the simulator.
+    VerdictTree grows a Monte Carlo search tree of solutions to a math problem, has SymPy and a judge
+    model check every step, and keeps a step as training data for a process reward model only where the
+    checks and the final answer agree.
   blog:
-  code: https://github.com/JerryPlain/SoftTwinBench
-  demo: https://jerryplain.github.io/SoftTwinBench/
-  clip: softtwinbench.mp4
-  clip_hd: softtwinbench-hd.mp4
-  poster: softtwinbench.jpg
+  code: https://github.com/JerryPlain/VerdictTree
+  demo: https://jerryplain.github.io/VerdictTree/
+  clip: verdicttree.mp4
+  clip_hd: verdicttree-hd.mp4
+  poster: verdicttree.jpg
