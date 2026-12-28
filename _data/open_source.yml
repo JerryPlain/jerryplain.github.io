@@ -75,9 +75,9 @@
   title: "DeepUS-Sim: Real-to-Sim Robotic Ultrasound from CBCT"
   topic: Robotic Ultrasound
   tldr: >-
-    DeepUS-Sim registers robot-collected ultrasound sweeps to the CBCT of a phantom, renders new
-    labelled ultrasound views from the CBCT with physics-based and learned renderers, and tests whether
-    they help liver segmentation on real scans.
+    DeepUS-Sim finds the place of every robot-recorded ultrasound image in the CBCT of a phantom, renders
+    new labelled views from it with a physics model and a learned one, and tests on unseen sweeps whether
+    they show the right anatomy and help to segment the liver.
   blog:
   code: https://github.com/JerryPlain/DeepUS-Sim
   demo: https://jerryplain.github.io/DeepUS-Sim/
