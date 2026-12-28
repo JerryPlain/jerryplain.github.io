@@ -28,7 +28,8 @@
 # screen shows the run's own B-mode images. DeepUS-Sim's opens with the phone
 # video of the data collection; a line passes over it and leaves the simulated
 # twin, seen from the phone's place. The four pictures below show one recorded
-# sweep at the same moment; their labels are the one text in these clips.
+# sweep at the same moment (the learned renderer was trained without this sweep);
+# their labels are the one text in these clips.
 # TreeTutor's is drawn in the same look from its small run: real solutions, 78
 # of its search trees, and the answers to the 300 test problems during GRPO.
 # PrivacyCoach's is drawn like the narrated film on its demo page: a hotel's front
