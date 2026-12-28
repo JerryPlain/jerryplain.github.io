@@ -141,7 +141,7 @@
     TreeTutor post-trains a language model end to end, without human labels. A Monte Carlo tree search
     writes the data, SymPy and a judge model check every step, and a process reward model (PRM) learns
     from them to find the first mistake. GRPO then teaches the solver itself: in a small run it goes from
-    36% to 91% correct answers on new problems.
+    43% to 91% correct answers on new problems.
   blog:
   code: https://github.com/JerryPlain/TreeTutor
   demo: https://jerryplain.github.io/TreeTutor/
