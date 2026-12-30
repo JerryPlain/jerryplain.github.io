@@ -23,10 +23,16 @@
 #
 # RecoveryLadder's clips are that repository's docs/assets/clip.mp4 and
 # clip-small.mp4 as they are: rendered at 1472x920, no text.
-# ExploreToImprove's shows RoboMimic's task Square, with attempts of the project's example
-# run on a CPU: ten robots in the same scene with the first policy and after each of three
-# rounds. A board turns blue when the nut is on the peg and red when the attempt has failed.
-# The round and the number of successes are its only text.
+# ExploreToImprove's follows one scene of RoboMimic's two-arm task Transport through the steps
+# of the method: the failed attempt; ten tries of the policy from second 15 on; ten tries in
+# which it explores for this one second; and once more the nine that worked, as the data it is
+# trained on again. The steps and results are written beside the robots, because the clip is
+# not understood without them. The tries are from a small policy on a CPU (200 demonstrations,
+# positions instead of images). The scene was chosen because it shows the idea clearly, and the
+# tries were drawn anew after that, so it is an example and not a result. The success rates
+# at the end, 54 and 69 %, are those of the study, where the policy sees images. The few tries
+# of the example were not enough to improve the small policy measurably (32 of 90 new scenes
+# before, 35 after), so the clip does not claim it.
 # DeepUS-Nav's, DeepUS-Sim's, SoftTwinBench's, AiNexGym's and TalosWBC's are
 # drawn from the recorded simulation, in the look of the films on their demo
 # pages and without text, 1472x920. DeepUS-Nav's shows one recorded run on the
@@ -64,9 +70,10 @@
   topic: Robot Learning
   tldr: >-
     A robot policy improves itself without new demonstrations. It practises in new scenes, retries the
-    ones where it failed, and is trained again on the attempts that worked. Three rounds raise its
-    success rate from 59% to 74%. We also show when exploration makes the retries better, and how a
-    failure can be rescued by changing only the second in which it was decided.
+    ones where it failed, and is trained again on the attempts that worked. On a two-arm task, one round
+    raises its success rate from 54% to 69%, and on a second task, three rounds raise it from 59% to
+    74%. We also show when exploration makes the retries better, and how a failure can be rescued by
+    changing only the second in which it was decided.
   blog:
   code: https://github.com/JerryPlain/ExploreToImprove
   demo: https://jerryplain.github.io/ExploreToImprove/
