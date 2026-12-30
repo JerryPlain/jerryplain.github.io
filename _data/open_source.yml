@@ -64,7 +64,7 @@
     FailForward takes a robot policy back into its failed attempts and tries the ideas for
     self-improvement one by one, on RoboMimic and on a small task that runs live in the browser. One
     round of plain retries brings 10 to 15 points, and exploration, a learned verifier and credit for
-    failed attempts do no better. After that, who solves the next scenes matters most.
+    failed attempts do no better. After that, it learns far more from a demonstrator than from itself.
   blog:
   code: https://github.com/JerryPlain/FailForward
   demo: https://jerryplain.github.io/FailForward/
