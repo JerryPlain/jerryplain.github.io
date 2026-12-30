@@ -10,7 +10,7 @@
 #   venue       optional: where the project's paper appeared (e.g. ICRA 2027);
 #               once set, the pill shows it in place of the topic, as on a
 #               publication card
-#   tldr        after "TL;DR:", in at most about 65 plain words: the problem, how it is
+#   tldr        after "TL;DR:", in at most about 75 plain words: the problem, how it is
 #               solved, the main result with its conditions (simulation, scale), and what
 #               is still open. Every number is one from the project's README.
 #   blog        the project's write-up, the card's first link (e.g.
@@ -92,8 +92,8 @@
     A robot has to find the vertebra L4 with an ultrasound probe on a patient it has never seen. The
     Representative Atlas estimates where the probe is by comparing the live image with simulated images
     of other patients. In simulation, the probe ends on the right vertebra in 63% of the episodes,
-    compared with 31% for a world model. In one run on a real robot, the probe moved along the spine
-    from 70 mm before L4 to 23 mm beyond it. Stopping at L4 is still open.
+    compared with 31% for a world model. In one run on a real robot, it started 70 mm from L4 along the
+    spine, passed it, and ended 23 mm beyond.
   blog:
   code: https://github.com/JerryPlain/DeepUS-Nav
   demo: https://jerryplain.github.io/DeepUS-Nav/
@@ -108,10 +108,11 @@
   title: "DeepUS-Sim: Real-to-Sim Robotic Ultrasound from CBCT"
   topic: Robotic Ultrasound
   tldr: >-
-    Ultrasound images are expensive to label, because an expert has to outline the organs in each one.
-    DeepUS-Sim learns from real robot recordings to simulate labelled images from one CT scan of an
-    abdominal phantom. They improve liver segmentation when only 4 labelled real images are available
-    (Dice score 0.36 to 0.49), but not when there are 80.
+    Labelled ultrasound images are expensive, because an expert has to outline the organs in each one.
+    DeepUS-Sim learns from real robot recordings to simulate them from one CT scan of an abdominal
+    phantom. On held-out recordings, their anatomy matches the real images almost as well as a second
+    real image does. With only 4 labelled real images, they raise the Dice score of a liver segmentation
+    from 0.36 to 0.49.
   blog:
   code: https://github.com/JerryPlain/DeepUS-Sim
   demo: https://jerryplain.github.io/DeepUS-Sim/
@@ -179,7 +180,8 @@
     A process reward model (PRM) checks every step of a language model's solution. TreeTutor trains one
     without human labels, using a tree search (MCTS) and automatic checks, and then trains a solver with
     it (GRPO). In a small run on sums, the solver improves from 43% to 91% correct answers. Rewarding
-    only the answer works about as well there, but teaches guessing on yes/no questions.
+    only the answer works about as well there, but on yes/no questions it teaches guessing, while
+    rewarding the steps teaches correct calculations.
   blog:
   code: https://github.com/JerryPlain/TreeTutor
   demo: https://jerryplain.github.io/TreeTutor/
