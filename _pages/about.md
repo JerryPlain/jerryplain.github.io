@@ -2,7 +2,6 @@
 layout: about
 title: Home
 permalink: /
-subtitle: Eyes full of stars, hustling for the good life
 # The portrait beside the intro. Alternatives cropped from the same Alps photo:
 #   /assets/img/avatar/alps-head.jpg  head and shoulders, head centred (same as Google Scholar)
 #   /assets/img/avatar/alps-full.jpg  whole figure on the stump, valley behind
@@ -15,9 +14,6 @@ subtitle: Eyes full of stars, hustling for the good life
 # In use: alps-chest-square, alps-half box (105,45,515,455), a little closer than
 # alps-chest and cut off above both hands, so the squircle's corners stay clean
 profile_photo: /assets/img/avatar/alps-chest-square.jpg
-# Credited under the tagline in small, faint type, so the quote reads as a quote
-subtitle_source: cowboy like me
-subtitle_source_by: Taylor Swift
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 

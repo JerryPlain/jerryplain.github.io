@@ -2,34 +2,13 @@
 layout: default
 ---
 {% comment %}
-  Home page, "paper & glass" (after wenlixiao.com): the portrait beside the
-  intro, then News, Research and Open-Source Projects as frosted cards on
-  warm paper. (The Background timeline left the home page on 2026-12-05; it
+  Home page (after wenlixiao.com): the portrait beside the
+  intro, then News, Research and Open-Source Projects as plain cards on
+  linen paper. (The Background timeline left the home page on 2026-12-05; it
   is still _includes/background_timeline.liquid, and /experience/ has it all.)
   Styles: assets/css/custom.css. Behaviour (scroll reveal, news box,
   timeline): assets/js/home-effects.js.
 {% endcomment %}
-
-{% comment %}
-  The opening (custom.css, "The opening"): when someone lands on the home page
-  directly or reloads it, the stars come out and one of them runs along the
-  name. It decorates only: portrait, name and text are there from the first
-  picture on. Coming back from another page of the site skips it, as does
-  reduced motion. Set before the intro is painted, cleared once it is over.
-{% endcomment %}
-<script>
-  (function () {
-    var root = document.documentElement,
-      nav = (performance.getEntriesByType('navigation')[0] || {}).type;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (location.hash || nav === 'back_forward') return;
-    if (nav !== 'reload' && document.referrer.indexOf(location.origin + '/') === 0) return;
-    root.classList.add('pg-open');
-    setTimeout(function () {
-      root.classList.remove('pg-open');
-    }, 2500);
-  })();
-</script>
 
 <div class="pg-home" id="about-content">
   <section class="pg-intro" data-reveal>
@@ -75,17 +54,6 @@ layout: default
           }
         })();
       </script>
-      {% if page.subtitle %}
-        <p class="pg-intro__motto">
-          <span class="pg-intro__quote">{{ page.subtitle | strip_html }}</span>
-          {% if page.subtitle_source %}
-            <span class="pg-intro__credit">
-              — <cite>{{ page.subtitle_source }}</cite>
-              {%- if page.subtitle_source_by %}, {{ page.subtitle_source_by }}{% endif %}
-            </span>
-          {% endif %}
-        </p>
-      {% endif %}
       <div class="pg-intro__bio">{{ content }}</div>
       {% include quicklinks.liquid %}
     </div>

@@ -1,20 +1,20 @@
-/* Site customizations for Shijie's homepage — "paper & glass"
+/* Site customizations for Shijie's homepage
    ==========================================================================
-   After wenlixiao.com: a pale ground, a patch of sky glowing behind the top
-   of the page, frosted glass cards with a soft shadow, Source Serif 4 for everything, and content that rises into place
+   After wenlixiao.com, made quieter: linen paper, plain cards with a hairline
+   border, Source Serif 4 for everything, and content that rises into place
    as it scrolls in. Kept from the site's own style: the SZ monogram, the
-   lyric motto, the "Let's chat" card, the QR-code quick links
-   and the visitor globe.
+   "Let's chat" card, the QR-code quick links and the visitor globe.
 
-   Two skies: apricot daylight on warm white by day (since 2026-12-15; baby
-   blue on porcelain before), a lavender night with a touch of pink and
-   stars after dark (since 2026-12-24; deep blue before).
+   One hue, brown: linen paper with a caramel accent by day, espresso with a
+   tan accent after dark (since 2026-12-30). No glow, stars, haloes or
+   gradients: colour marks what can be read or clicked, nothing else.
+   Before: apricot day, lavender night; baby blue before that.
 
    Map of this file:
      1. Tokens (light, then dark)
-     2. Ground: type, paper glow and grain, layout width
+     2. Ground: type, paper, layout width
      3. Navbar, progress bar, footer, back-to-top
-     4. Shared glass pieces: cards, pills, section titles, scroll reveal
+     4. Shared pieces: cards, pills, section titles, scroll reveal
      5. Home: intro, chat card, news, research cards, background timeline
      6. Sub-pages: page headers, news, experience, publications, photos,
         playlist & watchlist
@@ -30,7 +30,9 @@
   font-weight: 200 900;
   font-display: swap;
   src: url("/assets/fonts/source-serif-4-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: "Source Serif 4";
@@ -38,7 +40,9 @@
   font-weight: 200 900;
   font-display: swap;
   src: url("/assets/fonts/source-serif-4-italic-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: "Source Serif 4";
@@ -46,7 +50,9 @@
   font-weight: 200 900;
   font-display: swap;
   src: url("/assets/fonts/source-serif-4-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
   font-family: "Source Serif 4";
@@ -54,7 +60,9 @@
   font-weight: 200 900;
   font-display: swap;
   src: url("/assets/fonts/source-serif-4-italic-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 /* the three characters of the name */
 @font-face {
@@ -75,39 +83,34 @@
    `:root:root` outspecifies the theme's own `:root` block, which loads
    later; the dark block below outspecifies the theme's dark block too. */
 :root:root {
-  --pg-bg: #faf8f5;
-  --pg-bg-rgb: 250 248 245;
-  --pg-card: rgb(255 255 255 / 0.72);
-  --pg-card-hover: rgb(255 255 255 / 0.9);
-  --pg-card-flat: #fefdfb; /* the card as an opaque colour, for edge fades */
-  --pg-pill: rgb(255 255 255 / 0.8);
-  --pg-border: rgb(255 255 255 / 0.6);
-  --pg-border-hi: rgb(255 255 255 / 0.85);
-  --pg-shadow: 0 8px 40px rgb(var(--pg-shade-rgb) / 0.08), 0 2px 8px rgb(var(--pg-shade-rgb) / 0.04);
-  --pg-shadow-hover: 0 12px 48px rgb(var(--pg-shade-rgb) / 0.14), 0 4px 12px rgb(var(--pg-shade-rgb) / 0.06);
-  --pg-shadow-sm: 0 2px 8px rgb(var(--pg-shade-rgb) / 0.06);
-  --pg-ink: #2a211a;
-  --pg-ink-rgb: 42 33 26;
-  --pg-text: #5a4e45;
-  --pg-body: #43382f;
-  --pg-muted: #6d5f53;
-  --pg-faint: #73655a;
-  --pg-line-rgb: 160 147 133; /* the timeline's axis, ticks and year labels */
-  --pg-rule: rgb(var(--pg-shade-rgb) / 0.09);
-  /* Apricot in three strengths: --pg-sky is the colour itself (glow,
-     selection, highlighter); --pg-accent-soft a step deeper so small glyphs
-     and rules still register on paper; --pg-accent a burnt orange deep
-     enough to read as text (4.8:1 on the paper). */
-  --pg-shade-rgb: 104 70 40; /* shadows: a soft brown */
-  --pg-sky-rgb: 255 217 182;
+  --pg-bg: #f1e9de;
+  --pg-bg-rgb: 241 233 222;
+  --pg-card: #fbf7f1;
+  --pg-card-hover: #fbf7f1;
+  --pg-card-flat: #fbf7f1; /* the card, for edge fades */
+  --pg-pill: #fbf7f1;
+  --pg-border: #ddd0bf;
+  --pg-shadow: 0 1px 2px rgb(var(--pg-shade-rgb) / 0.04);
+  --pg-shadow-hover: 0 6px 20px rgb(var(--pg-shade-rgb) / 0.09);
+  --pg-shadow-sm: none;
+  --pg-ink: #2c2219;
+  --pg-ink-rgb: 44 34 25;
+  --pg-text: #55483b;
+  --pg-body: #43382d;
+  --pg-muted: #675849;
+  --pg-faint: #6e5f50;
+  --pg-line-rgb: 110 95 80; /* the timeline's axis, ticks and year labels */
+  --pg-rule: #ddd0bf;
+  /* Caramel in three strengths: --pg-sky a pale tint (selection, badges,
+     highlighter); --pg-accent-soft a mid brown for small glyphs and marks;
+     --pg-accent deep enough to read as text (5.3:1 on the paper). */
+  --pg-shade-rgb: 44 34 25; /* shadows and faint outlines */
+  --pg-sky-rgb: 230 213 190;
   --pg-sky: rgb(var(--pg-sky-rgb));
-  --pg-accent-rgb: 171 87 27;
+  --pg-accent-rgb: 129 85 44;
   --pg-accent: rgb(var(--pg-accent-rgb));
-  --pg-accent-soft-rgb: 240 168 108;
+  --pg-accent-soft-rgb: 190 151 108;
   --pg-accent-soft: rgb(var(--pg-accent-soft-rgb));
-  --pg-glow-rgb: var(--pg-sky-rgb);
-  --pg-glow-a: 0.62;
-  --pg-grain-opacity: 0.035;
   --pg-ease: cubic-bezier(0.16, 1, 0.3, 1);
   /* content rising into place: even, and over before anyone waits for it */
   --rise-ease: cubic-bezier(0.3, 0.5, 0.25, 1);
@@ -126,70 +129,62 @@
   --fs-small: 0.875rem;
   --fs-micro: 0.75rem;
 
-  --global-bg-color: #faf8f5;
-  --global-text-color: #2a211a;
-  --global-text-color-light: #6d5f53;
-  --global-divider-color: rgb(var(--pg-shade-rgb) / 0.1);
-  --global-card-bg-color: #ffffff;
-  --global-theme-color: #ab571b;
-  --global-hover-color: #ab571b;
+  --global-bg-color: #f1e9de;
+  --global-text-color: #2c2219;
+  --global-text-color-light: #675849;
+  --global-divider-color: #ddd0bf;
+  --global-card-bg-color: #fbf7f1;
+  --global-theme-color: #81552c;
+  --global-hover-color: #81552c;
   --global-footer-bg-color: transparent;
-  --global-footer-text-color: #73655a;
-  --global-footer-link-color: #6d5f53;
-  --site-accent: #ab571b;
-  --site-heading-color: #2a211a;
+  --global-footer-text-color: #6e5f50;
+  --global-footer-link-color: #675849;
+  --site-accent: #81552c;
+  --site-heading-color: #2c2219;
   --site-font-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
   --site-font-sans: var(--site-font-serif);
 }
 
-/* Dark: a violet night (#17152a) under a lavender glow with a touch of pink, glass as a 4%
-   white film, text in white at falling opacities. The theme's theme.js sets
-   html[data-theme]; the navbar toggle cycles system → light → dark. */
+/* Dark: espresso paper, cards a step lighter, text in warm off-whites, a tan
+   accent. The theme's theme.js sets html[data-theme]; the navbar toggle
+   cycles system → light → dark. */
 :root:root[data-theme="dark"] {
-  --pg-bg: #17152a;
-  --pg-bg-rgb: 23 21 42;
-  --pg-card: rgb(255 255 255 / 0.04);
-  --pg-card-hover: rgb(255 255 255 / 0.06);
-  --pg-card-flat: #211f36;
-  --pg-pill: rgb(255 255 255 / 0.06);
-  --pg-border: rgb(255 255 255 / 0.07);
-  --pg-border-hi: rgb(255 255 255 / 0.1);
-  --pg-shadow: 0 8px 40px rgb(0 0 0 / 0.22);
-  --pg-shadow-hover: 0 12px 48px rgb(0 0 0 / 0.32);
-  --pg-shadow-sm: 0 2px 8px rgb(0 0 0 / 0.2);
-  --pg-ink: rgb(255 255 255 / 0.9);
-  --pg-ink-rgb: 35 31 58;
-  --pg-text: rgb(255 255 255 / 0.7);
-  --pg-body: rgb(255 255 255 / 0.8);
-  --pg-muted: rgb(255 255 255 / 0.62);
-  --pg-faint: rgb(255 255 255 / 0.58);
-  --pg-line-rgb: 160 154 190;
-  --pg-rule: rgb(255 255 255 / 0.07);
+  --pg-bg: #261f19;
+  --pg-bg-rgb: 38 31 25;
+  --pg-card: #312820;
+  --pg-card-hover: #372d24;
+  --pg-card-flat: #312820;
+  --pg-pill: #312820;
+  --pg-border: #453930;
+  --pg-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  --pg-shadow-hover: 0 6px 20px rgb(0 0 0 / 0.24);
+  --pg-shadow-sm: none;
+  --pg-ink: #f1e8dc;
+  --pg-ink-rgb: 49 40 32;
+  --pg-text: #cdc0b1;
+  --pg-body: #dacdbf;
+  --pg-muted: #b5a797;
+  --pg-faint: #ada08f;
+  --pg-line-rgb: 173 160 143;
+  --pg-rule: #453930;
   --pg-shade-rgb: 0 0 0;
-  --pg-sky-rgb: 204 192 248;
-  --pg-accent-rgb: 204 192 248; /* at night the lavender itself reads as text */
-  --pg-accent-soft-rgb: 236 170 206; /* the touch of pink: rules, quote bar, progress bar */
-  --pg-glow-rgb: 124 106 206;
-  --pg-glow-a: 0.36;
-  --pg-blush-rgb: 240 150 196; /* a pink haze in the sky, upper right */
-  --pg-blush-a: 0.1;
-  --pg-grain-opacity: 0.05;
-  --pg-star-core-rgb: 246 242 254;
-  --pg-star-halo-rgb: var(--pg-sky-rgb);
+  --pg-sky-rgb: 226 196 156;
+  --pg-accent-rgb: 226 196 156;
+  --pg-accent-soft-rgb: 168 136 98;
 
-  --global-bg-color: #17152a;
-  --global-text-color: rgb(255 255 255 / 0.86);
-  --global-text-color-light: rgb(255 255 255 / 0.62);
-  --global-divider-color: rgb(255 255 255 / 0.08);
-  --global-card-bg-color: #211f36;
-  --global-code-bg-color: #242139;
-  --global-theme-color: #ccc0f8;
-  --global-hover-color: #ccc0f8;
+  --global-bg-color: #261f19;
+  --global-text-color: #f1e8dc;
+  --global-text-color-light: #b5a797;
+  --global-divider-color: #453930;
+  --global-card-bg-color: #312820;
+  --global-code-bg-color: #372d24;
+  --global-theme-color: #e2c49c;
+  --global-hover-color: #e2c49c;
   --global-footer-bg-color: transparent;
-  --global-footer-text-color: rgb(255 255 255 / 0.58);
-  --global-footer-link-color: rgb(255 255 255 / 0.68);
-  --site-accent: #ccc0f8;
-  --site-heading-color: rgb(255 255 255 / 0.9);
+  --global-footer-text-color: #ada08f;
+  --global-footer-link-color: #cdc0b1;
+  --site-accent: #e2c49c;
+  --site-heading-color: #f1e8dc;
 }
 
 /* ===== 2. Ground ===== */
@@ -206,12 +201,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
 }
-/* The paper colour lives on html; body stays clear so the sky glow and the
-   grain below (z -1) show through. (`html body` outranks main.css, which
-   loads later and paints body with --global-bg-color.) */
-html body {
-  background: transparent;
-}
 body.fixed-top-nav {
   padding-top: 64px;
 }
@@ -221,251 +210,6 @@ strong {
 }
 ::selection {
   background: rgb(var(--pg-sky-rgb) / 0.6);
-}
-
-/* Daylight (apricot; a lavender glow at night) washing down from the top of the page and easing into
-   the paper (one hue, cosine-eased stops, so there is no edge or band; it
-   scrolls away with the intro rather than following the reader), and a
-   faint paper grain over the whole ground. Both sit behind the content
-   (z -1), so the glass cards blur them: grainy paper, smooth glass. */
-body::before,
-body::after {
-  content: "";
-  position: fixed;
-  pointer-events: none;
-  z-index: -1;
-}
-body::before {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1000px;
-  background: radial-gradient(
-    ellipse 85% 100% at 50% 0%,
-    rgb(var(--pg-glow-rgb) / var(--pg-glow-a)) 0%,
-    rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.976)) 10%,
-    rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.905)) 20%,
-    rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.794)) 30%,
-    rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.655)) 40%,
-    rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.5)) 50%,
-    rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.345)) 60%,
-    rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.206)) 70%,
-    rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.095)) 80%,
-    rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.024)) 90%,
-    rgb(var(--pg-glow-rgb) / 0) 100%
-  );
-}
-body::after {
-  inset: 0;
-  opacity: var(--pg-grain-opacity);
-  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Night: a pink haze over the lavender, upper right, and three very faint
-   washes further down, so the lower page keeps some colour */
-html[data-theme="dark"] body::before {
-  background:
-    radial-gradient(
-      ellipse 60% 85% at 82% 0%,
-      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 1)) 0%,
-      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 0.976)) 10%,
-      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 0.905)) 20%,
-      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 0.794)) 30%,
-      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 0.655)) 40%,
-      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 0.5)) 50%,
-      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 0.345)) 60%,
-      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 0.206)) 70%,
-      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 0.095)) 80%,
-      rgb(var(--pg-blush-rgb) / calc(var(--pg-blush-a) * 0.024)) 90%,
-      rgb(var(--pg-blush-rgb) / 0) 100%
-    ),
-    radial-gradient(
-      ellipse 85% 100% at 50% 0%,
-      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 1)) 0%,
-      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.976)) 10%,
-      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.905)) 20%,
-      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.794)) 30%,
-      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.655)) 40%,
-      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.5)) 50%,
-      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.345)) 60%,
-      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.206)) 70%,
-      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.095)) 80%,
-      rgb(var(--pg-glow-rgb) / calc(var(--pg-glow-a) * 0.024)) 90%,
-      rgb(var(--pg-glow-rgb) / 0) 100%
-    );
-}
-html[data-theme="dark"] {
-  background-image:
-    radial-gradient(
-      ellipse 70% 1100px at 92% 46%,
-      rgb(var(--pg-blush-rgb) / 0.05) 0%,
-      rgb(var(--pg-blush-rgb) / 0.047) 17%,
-      rgb(var(--pg-blush-rgb) / 0.038) 33%,
-      rgb(var(--pg-blush-rgb) / 0.025) 50%,
-      rgb(var(--pg-blush-rgb) / 0.013) 67%,
-      rgb(var(--pg-blush-rgb) / 0.003) 83%,
-      rgb(var(--pg-blush-rgb) / 0) 100%
-    ),
-    radial-gradient(
-      ellipse 70% 1100px at 6% 72%,
-      rgb(var(--pg-glow-rgb) / 0.13) 0%,
-      rgb(var(--pg-glow-rgb) / 0.121) 17%,
-      rgb(var(--pg-glow-rgb) / 0.098) 33%,
-      rgb(var(--pg-glow-rgb) / 0.065) 50%,
-      rgb(var(--pg-glow-rgb) / 0.033) 67%,
-      rgb(var(--pg-glow-rgb) / 0.009) 83%,
-      rgb(var(--pg-glow-rgb) / 0) 100%
-    ),
-    radial-gradient(
-      ellipse 70% 1100px at 50% 100%,
-      rgb(var(--pg-glow-rgb) / 0.16) 0%,
-      rgb(var(--pg-glow-rgb) / 0.149) 17%,
-      rgb(var(--pg-glow-rgb) / 0.12) 33%,
-      rgb(var(--pg-glow-rgb) / 0.08) 50%,
-      rgb(var(--pg-glow-rgb) / 0.04) 67%,
-      rgb(var(--pg-glow-rgb) / 0.011) 83%,
-      rgb(var(--pg-glow-rgb) / 0) 100%
-    );
-}
-
-/* Stardust: fifteen stars in the night sky, placed by hand in
-   assets/js/stardust.js — small dots and four glints, kept to the open sky
-   and the margins. Like the wash they sit behind everything (z -1), scroll
-   away with the intro and fade out downward. Each twinkles slowly on its
-   own period and phase: a pale point in a lavender halo, the glints in a pink one. Night only; by
-   day the sky is left clear. */
-:root:not([data-theme="dark"]) .pg-stars {
-  display: none;
-}
-.pg-stars {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 760px;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: -1;
-  -webkit-mask-image: linear-gradient(#000 35%, transparent);
-  mask-image: linear-gradient(#000 35%, transparent);
-}
-.pg-star {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: var(--s);
-  height: var(--s);
-  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(var(--pg-star-core-rgb)) 0 25%, rgb(var(--pg-star-halo-rgb)) 60%);
-  box-shadow: 0 0 calc(var(--s) * 2) calc(var(--s) * 0.4) rgb(var(--pg-star-halo-rgb) / 0.6);
-  opacity: 0.6;
-  animation: pg-twinkle var(--t) ease-in-out var(--phase) infinite;
-}
-.pg-star--glint {
-  --pg-star-halo-rgb: 246 186 216;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  animation-name: pg-glint;
-}
-.pg-star--glint::before,
-.pg-star--glint::after {
-  content: "";
-  position: absolute;
-}
-.pg-star--glint::before {
-  inset: -70%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(var(--pg-star-halo-rgb) / 0.4), rgb(var(--pg-star-halo-rgb) / 0) 62%);
-}
-/* the glint: a four-point sparkle with curved sides, white at the heart */
-.pg-star--glint::after {
-  inset: 0;
-  background: radial-gradient(circle, rgb(var(--pg-star-core-rgb)) 0 9%, rgb(var(--pg-star-halo-rgb)) 38%);
-  -webkit-mask: var(--pg-glint-shape) center / 100% 100% no-repeat;
-  mask: var(--pg-glint-shape) center / 100% 100% no-repeat;
-}
-.pg-stars {
-  --pg-glint-shape: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z'/%3E%3C/svg%3E");
-}
-@keyframes pg-twinkle {
-  0%,
-  100% {
-    opacity: 0.4;
-    transform: scale(0.75);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-@keyframes pg-glint {
-  0%,
-  100% {
-    opacity: 0.3;
-    transform: scale(0.6) rotate(-15deg);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-}
-@media (max-width: 767.98px) {
-  .pg-star--wide {
-    display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pg-star {
-    animation: none;
-  }
-}
-/* A meteor (night only, spawned by stardust.js): a hairline tail brightening
-   to a pale head with a lavender halo. The box's right end is the head, at
-   (--x, --y); it turns about the head to its heading (--a), then flies --d
-   along it, fading in fast and out slowly. */
-.pg-meteor {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: var(--len);
-  height: 1.5px;
-  margin: -0.75px 0 0 calc(var(--len) * -1);
-  border-radius: 1px;
-  background: linear-gradient(to right, rgb(var(--pg-star-halo-rgb) / 0), rgb(var(--pg-star-halo-rgb) / 0.5) 65%, rgb(var(--pg-star-core-rgb)));
-  transform-origin: 100% 50%;
-  opacity: 0;
-  animation: pg-meteor var(--t) linear forwards;
-}
-.pg-meteor::after {
-  content: "";
-  position: absolute;
-  right: -1.5px;
-  top: 50%;
-  width: 3px;
-  height: 3px;
-  margin-top: -1.5px;
-  border-radius: 50%;
-  background: rgb(var(--pg-star-core-rgb));
-  box-shadow: 0 0 6px 2px rgb(var(--pg-star-halo-rgb) / 0.7);
-}
-@keyframes pg-meteor {
-  0% {
-    opacity: 0;
-    transform: rotate(var(--a)) translateX(0);
-  }
-  12% {
-    opacity: 1;
-  }
-  55% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: rotate(var(--a)) translateX(var(--d));
-  }
 }
 
 /* Content column: 1200px wide like the navbar, with 24px gutters.
@@ -487,7 +231,7 @@ body > .container[role="main"] {
 }
 
 /* ===== 3. Navbar =====
-   A frosted paper bar, 64px tall: the name with its monogram on the left,
+   A paper bar, 64px tall: the name with its monogram on the left,
    small grey links on the right, the current page in ink. */
 #navbar.navbar {
   min-height: 64px;
@@ -496,28 +240,20 @@ body > .container[role="main"] {
   background: transparent !important;
   border-bottom: 0;
 }
-/* The bar's frosting, tint and hairline live on a layer of their own that fades
-   in over the first 160px of scroll, so at the top of the page the sky runs
-   on under the bar without a seam. Browsers without scroll-driven animations
-   simply keep the tinted bar. */
+/* The bar's tint and hairline live on a layer of their own that fades in over
+   the first 160px of scroll, so at the top the page is one plain sheet.
+   Browsers without scroll-driven animations simply keep the tinted bar. */
 #navbar.navbar::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  /* 0.86: dark clips and photos scrolling under the bar stay a faint haze
-     rather than a grey smudge (it was 0.72) */
-  background: rgb(var(--pg-bg-rgb) / 0.86);
-  -webkit-backdrop-filter: blur(20px) saturate(1.3);
-  backdrop-filter: blur(20px) saturate(1.3);
-  border-bottom: 1px solid rgb(255 255 255 / 0.55);
-  box-shadow: 0 1px 0 rgb(var(--pg-shade-rgb) / 0.05);
-}
-html[data-theme="dark"] #navbar.navbar::before {
-  background: rgb(var(--pg-bg-rgb) / 0.92); /* white paper figures pass under it */
-  border-bottom-color: rgb(255 255 255 / 0.06);
-  box-shadow: none;
+  /* nearly opaque: figures, clips and photos pass under it */
+  background: rgb(var(--pg-bg-rgb) / 0.94);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--pg-rule);
 }
 @supports (animation-timeline: scroll()) {
   #navbar.navbar::before {
@@ -638,17 +374,17 @@ html[data-theme="dark"] #navbar .navbar-brand.title::before {
   }
 }
 
-/* Reading-progress bar under the navbar: a hairline of sky */
+/* Reading-progress bar under the navbar */
 progress#progress {
   top: 64px;
   height: 2px;
   z-index: 1031;
 }
 progress#progress::-webkit-progress-value {
-  background: linear-gradient(90deg, rgb(var(--pg-sky-rgb) / 0.4), rgb(var(--pg-accent-soft-rgb)));
+  background: var(--pg-accent-soft);
 }
 progress#progress::-moz-progress-bar {
-  background: linear-gradient(90deg, rgb(var(--pg-sky-rgb) / 0.4), rgb(var(--pg-accent-soft-rgb)));
+  background: var(--pg-accent-soft);
 }
 .progress-container {
   top: 64px;
@@ -718,7 +454,7 @@ footer.sticky-bottom a:hover {
   left: 10px !important;
 }
 
-/* ===== 4. Shared glass pieces ===== */
+/* ===== 4. Shared pieces ===== */
 /* The theme colours div, span, li, strong... directly rather than letting
    them inherit; inside these components the text should follow its parent */
 .quicklink *,
@@ -734,18 +470,13 @@ footer.sticky-bottom a:hover {
 .tl__card,
 .experience__entry {
   background: var(--pg-card);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
   border: 1px solid var(--pg-border);
-  /* light catches the top and left edges */
-  border-top-color: var(--pg-border-hi);
-  border-left-color: var(--pg-border-hi);
-  border-radius: 24px;
+  border-radius: 16px;
   box-shadow: var(--pg-shadow);
 }
 
 /* Section headings on the home page: small and bold, lots of air below,
-   with a hairline of sky running out from the word and fading away */
+   with a hairline running from the word to the edge of the column */
 .pg-section {
   padding: 42px 0;
   scroll-margin-top: 64px;
@@ -766,13 +497,7 @@ footer.sticky-bottom a:hover {
   content: "";
   flex: 1 1 auto;
   height: 1px;
-  max-width: 240px;
-  background: linear-gradient(90deg, rgb(var(--pg-accent-soft-rgb) / 0.75), rgb(var(--pg-accent-soft-rgb) / 0));
-  transform-origin: left center;
-  transition: max-width 0.6s var(--pg-ease);
-}
-.pg-section__title:hover::after {
-  max-width: 320px;
+  background: var(--pg-rule);
 }
 .pg-section__title a {
   color: inherit;
@@ -783,7 +508,7 @@ footer.sticky-bottom a:hover {
   color: var(--pg-accent);
 }
 
-/* Glass pills: the quick links under the intro, "All publications", the
+/* Pills: the quick links under the intro, "All publications", the
    timeline's inactive tabs */
 .quicklink,
 .pg-more a {
@@ -797,14 +522,10 @@ footer.sticky-bottom a:hover {
   line-height: 1.25rem;
   color: var(--pg-text);
   text-decoration: none;
-  background: var(--pg-pill);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+  background: transparent;
   border: 1px solid var(--pg-border);
-  box-shadow: var(--pg-shadow-sm);
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
+    border-color 0.2s ease,
     background-color 0.2s ease,
     color 0.2s ease;
 }
@@ -813,19 +534,7 @@ a.quicklink:hover,
   color: var(--pg-accent);
   text-decoration: none;
   background: var(--pg-card-hover);
-  border-color: rgb(var(--pg-sky-rgb));
-  box-shadow:
-    0 0 0 3px rgb(var(--pg-sky-rgb) / 0.28),
-    0 6px 18px rgb(var(--pg-accent-rgb) / 0.12);
-  transform: translateY(-2px);
-}
-html[data-theme="dark"] a.quicklink:hover,
-html[data-theme="dark"] .pg-more a:hover {
-  background: rgb(255 255 255 / 0.1);
-  border-color: rgb(var(--pg-sky-rgb) / 0.35);
-  box-shadow:
-    0 0 0 3px rgb(var(--pg-sky-rgb) / 0.08),
-    0 4px 16px rgb(0 0 0 / 0.25);
+  border-color: var(--pg-accent-soft);
 }
 
 /* Scroll reveal. home-effects.js tags elements with .sr, so nothing is
@@ -852,7 +561,7 @@ html[data-theme="dark"] .pg-more a:hover {
   margin: 0 auto;
 }
 
-/* Intro: the portrait beside the name, motto, bio and links */
+/* Intro: the portrait beside the name, bio and links */
 .pg-intro {
   display: flex;
   align-items: center;
@@ -866,20 +575,7 @@ html[data-theme="dark"] .pg-more a:hover {
   /* a squircle: a square softened most of the way to a circle */
   border-radius: 34%;
   overflow: hidden;
-  border: 5px solid rgb(255 255 255 / 0.9);
-  /* white mat, a fine ring of sky just outside it, a halo, then the shadow */
-  box-shadow:
-    0 0 0 1px rgb(var(--pg-accent-soft-rgb) / 0.55),
-    0 0 0 9px rgb(var(--pg-sky-rgb) / 0.22),
-    0 18px 44px rgb(var(--pg-shade-rgb) / 0.16);
   background: var(--pg-card-flat);
-}
-html[data-theme="dark"] .pg-intro__portrait {
-  border-color: rgb(255 255 255 / 0.1);
-  box-shadow:
-    0 0 0 1px rgb(var(--pg-sky-rgb) / 0.3),
-    0 0 0 9px rgb(var(--pg-sky-rgb) / 0.05),
-    0 8px 32px rgb(0 0 0 / 0.3);
 }
 .pg-intro__portrait img {
   display: block;
@@ -896,7 +592,7 @@ html[data-theme="dark"] .pg-intro__portrait {
   min-width: 0;
 }
 .pg-intro__name {
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.75rem;
   font-family: var(--site-font-serif);
   font-size: var(--fs-display);
   font-weight: 800;
@@ -940,89 +636,6 @@ html[data-theme="dark"] .pg-intro__portrait {
     transition: none;
   }
 }
-/* The opening: under a second, only for someone landing on the home page
-   (about.liquid sets html.pg-open). The stars come out and a four-point star
-   runs along the name. Decoration only: whatever is there to be read is on the
-   screen from the first picture on. */
-html.pg-open .pg-stars {
-  animation: open-fade 0.8s ease-out backwards;
-}
-.pg-intro__names {
-  position: relative;
-}
-html.pg-open .pg-intro__names::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 30px;
-  height: 30px;
-  margin: -15px 0 0 -15px;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(circle, rgb(var(--pg-accent-rgb)) 0 12%, rgb(232 132 58) 50%);
-  clip-path: polygon(50% 0, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0 50%, 44% 44%);
-  animation: open-star 0.74s cubic-bezier(0.45, 0.1, 0.35, 1) 0.1s;
-}
-html[data-theme="dark"].pg-open .pg-intro__names::after {
-  background: radial-gradient(circle, #fff 0 25%, rgb(246 186 216) 60%);
-}
-@keyframes open-fade {
-  from {
-    opacity: 0;
-  }
-}
-/* runs along the name for the first 74% (0.55 s), then flares and goes */
-@keyframes open-star {
-  0% {
-    left: 0;
-    opacity: 0;
-    transform: scale(0.4);
-  }
-  12% {
-    opacity: 1;
-  }
-  74% {
-    left: calc(100% + 14px);
-    opacity: 1;
-    transform: scale(1) rotate(90deg);
-  }
-  84% {
-    left: calc(100% + 14px);
-    opacity: 1;
-    transform: scale(1.7) rotate(90deg);
-  }
-  100% {
-    left: calc(100% + 14px);
-    opacity: 0;
-    transform: scale(0.2) rotate(180deg);
-  }
-}
-/* The motto, credited like a quote: italic line, then a faint credit */
-.pg-intro__motto {
-  margin: 0 0 1rem;
-  font-size: var(--fs-body);
-  line-height: 1.5;
-  color: var(--pg-muted);
-}
-.pg-intro__quote {
-  font-style: italic;
-  color: var(--pg-accent);
-}
-.pg-intro__quote::before {
-  content: "\201C";
-}
-.pg-intro__quote::after {
-  content: "\201D";
-}
-.pg-intro__credit {
-  margin-left: 0.4em;
-  font-size: var(--fs-small);
-  color: var(--pg-faint);
-}
-.pg-intro__credit cite {
-  font-style: italic;
-}
 .pg-intro__bio p {
   margin: 0 0 1rem;
   font-size: var(--fs-lead);
@@ -1043,7 +656,7 @@ html[data-theme="dark"].pg-open .pg-intro__names::after {
 }
 /* Hobbies: an aside under a hairline, smaller and quieter than the bio,
    each pastime with a small accent glyph, and a way into the gallery,
-   plain accent at rest, with a highlighter stroke of sky that sweeps up
+   plain accent at rest, with a highlighter stroke that sweeps up
    behind it on hover */
 .pg-intro__bio p.pg-hobbies {
   margin-top: 1.1rem;
@@ -1163,7 +776,7 @@ html[data-theme="dark"] .post article a:where(:not(.quicklink, .thumbnail-hover-
   cursor: default;
 }
 
-/* "Let's chat": a glass card with the invitation and the personal aside on
+/* "Let's chat": a card with the invitation and the personal aside on
    the left and one solid call to action on the right */
 .chat-invite {
   display: grid;
@@ -1186,7 +799,7 @@ html[data-theme="dark"] .post article a:where(:not(.quicklink, .thumbnail-hover-
 .chat-invite__text b {
   color: var(--pg-ink);
 }
-/* The closing line is a personal aside: quieter, set off by a sky rule */
+/* The closing line is a personal aside: quieter, set off by a rule */
 .chat-invite__note {
   grid-area: note;
   margin: 0;
@@ -1211,34 +824,16 @@ html[data-theme="dark"] .post article a:where(:not(.quicklink, .thumbnail-hover-
   padding: 0.65rem 1.35rem;
   border-radius: 999px;
   border: 0;
-  background: rgb(var(--pg-ink-rgb) / 0.92);
-  color: #fff !important;
+  background: var(--pg-ink);
+  color: var(--pg-bg) !important;
   font-size: var(--fs-meta);
   font-weight: 500;
   text-decoration: none !important;
   white-space: nowrap;
-  box-shadow: 0 2px 12px rgb(var(--pg-ink-rgb) / 0.15);
-  transition:
-    background-color 0.25s ease,
-    transform 0.25s var(--pg-ease),
-    box-shadow 0.25s ease;
+  transition: background-color 0.25s ease;
 }
 .chat-cta:hover {
-  /* the ink button turns to sky, its text to ink */
-  background: rgb(var(--pg-sky-rgb));
-  color: var(--pg-ink) !important;
-  transform: translateY(-2px);
-  box-shadow:
-    0 0 0 4px rgb(var(--pg-sky-rgb) / 0.3),
-    0 8px 22px rgb(var(--pg-accent-rgb) / 0.22);
-}
-html[data-theme="dark"] .chat-cta {
-  background: rgb(255 255 255 / 0.9);
-  color: #231f3a !important;
-}
-html[data-theme="dark"] .chat-cta:hover {
   background: var(--pg-accent);
-  color: var(--pg-bg) !important;
 }
 .chat-cta > span,
 .chat-cta > i {
@@ -1255,7 +850,7 @@ html[data-theme="dark"] .chat-cta:hover {
   color: var(--pg-muted);
 }
 
-/* News: dated rows in one glass card. The card shows five rows and
+/* News: dated rows in one card. The card shows five rows and
    scrolls for the rest (home-effects.js measures the fifth row). */
 .pg-news {
   padding: 28px 32px;
@@ -1341,8 +936,7 @@ html[data-theme="dark"] .chat-cta:hover {
 .news--scroll.news--more-below::after {
   opacity: 1;
 }
-/* at night the glass card takes its colour from the sky behind it, so an
-   opaque fade shows as a band: the list itself fades out instead */
+/* at night the list itself fades out instead of running under a fade */
 html[data-theme="dark"] .news--scroll::before,
 html[data-theme="dark"] .news--scroll::after {
   display: none;
@@ -1592,14 +1186,12 @@ html[data-theme="dark"] .news--scroll.news--more-below .news__scroller {
   white-space: nowrap;
 }
 .rc__authors .rc-self {
-  padding: 0.02rem 0.24rem;
-  border-radius: 4px;
-  background: rgb(var(--pg-sky-rgb) / 0.5);
-  color: var(--pg-accent);
+  color: var(--pg-ink);
   font-weight: 700;
-}
-:root[data-theme="dark"] .rc__authors .rc-self {
-  background: rgb(var(--pg-sky-rgb) / 0.16);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--pg-accent-soft);
+  text-underline-offset: 3px;
 }
 .rc__authors .rc-self sup {
   color: inherit;
@@ -1625,7 +1217,7 @@ html[data-theme="dark"] .news--scroll.news--more-below .news__scroller {
   display: none;
 }
 .pub-stars .fa-star {
-  color: #e0a526;
+  color: var(--pg-accent-soft);
 }
 .pub-stars strong {
   font-weight: 700;
@@ -1633,8 +1225,8 @@ html[data-theme="dark"] .news--scroll.news--more-below .news__scroller {
 }
 /* Open-source projects (markup: _includes/project_card.liquid): the same
    card, a looping clip for the teaser. The clip plays only while it is on
-   screen (assets/js/pub-figure.js), which also runs a hairline of sky
-   along its foot with the loop, brightest at its head. */
+   screen (assets/js/pub-figure.js), which also runs a hairline
+   along its foot with the loop. */
 .rc__progress {
   position: absolute;
   left: 0;
@@ -1642,14 +1234,13 @@ html[data-theme="dark"] .news--scroll.news--more-below .news__scroller {
   bottom: 0;
   z-index: 3;
   height: 2px;
-  background: linear-gradient(90deg, rgb(var(--pg-sky-rgb) / 0), rgb(var(--pg-sky-rgb) / 0.95));
-  box-shadow: 0 0 6px rgb(var(--pg-sky-rgb) / 0.55);
+  background: var(--pg-accent-soft);
   transform: scaleX(0);
   transform-origin: left center;
   pointer-events: none;
 }
 /* Star: the outline star fills on hover; the live count (gh-stars.js) sits
-   in a small sky badge, hidden until it has loaded */
+   in a small tinted badge, hidden until it has loaded */
 .rc__links .rc__star-on {
   display: none;
 }
@@ -1691,12 +1282,12 @@ html[data-theme="dark"] .rc__links .rc__star-count {
     transform: scale(1);
   }
 }
-/* /blog/ before the first write-up: one quiet glass card */
+/* /blog/ before the first write-up: one quiet card */
 .blog-soon {
   margin: 0;
   padding: 4.5rem 1.5rem;
   border: 1px solid var(--pg-border);
-  border-radius: 24px;
+  border-radius: 16px;
   background: var(--pg-card);
   box-shadow: var(--pg-shadow);
   font-size: var(--fs-lead);
@@ -2188,8 +1779,8 @@ html[data-theme="dark"] .tl__tab {
   box-shadow: 0 2px 12px rgb(var(--pg-ink-rgb) / 0.15);
 }
 html[data-theme="dark"] .tl__tab.is-active {
-  background: rgb(255 255 255 / 0.9);
-  color: #231f3a;
+  background: var(--pg-ink);
+  color: var(--pg-bg);
 }
 .tl__tab:focus-visible {
   outline: 2px solid var(--pg-accent-soft);
@@ -2824,10 +2415,6 @@ html[data-theme="dark"] .tl__label {
     font-size: 1.875rem;
     line-height: 2.25rem;
   }
-  .pg-intro__credit {
-    display: block;
-    margin: 2px 0 0;
-  }
   .pg-intro__bio p {
     font-size: 1.0625rem;
     line-height: 1.7;
@@ -3021,7 +2608,7 @@ h2.exp-section i {
 }
 
 /* /experience/ (after breadli428.github.io): two columns, Research
-   Experience and Education; one compact glass card per entry: a white logo
+   Experience and Education; one compact card per entry: a white logo
    plate, then the dates in the accent (a pulsing dot when it runs to "Present"), the
    title, the organisation, and the lab "with" the people. The cards rise in
    one after another (--i, set per card), CSS only. */
@@ -3047,7 +2634,6 @@ h2.exp-section i {
   column-gap: 18px;
   align-items: start;
   padding: 20px 22px;
-  border-radius: 20px;
   transition:
     transform 0.3s var(--pg-ease),
     box-shadow 0.3s ease;
@@ -3318,7 +2904,7 @@ html[data-theme="dark"] .post article .experience__entry:hover .experience__org 
 
 /* /playlist-and-watchlist/: a year-end list of songs and shows, one year at a time,
    kept quiet: the year as a section title, a small label, then a numbered
-   tracklist with covers in one glass card (the whole row links out; the
+   tracklist with covers in one card (the whole row links out; the
    service icon only shows on hover). Optional: a signed note, year tabs, a
    song of the year on a record sleeve, shows as poster cards. Sleeves,
    posters and covers without an image fall back to a tile in the entry's
@@ -3455,11 +3041,10 @@ html[data-theme="dark"] a.song-credit__link:focus-visible {
 }
 
 /* genres: level meters in the site's one blue. A tally on the left, parted
-   by a fading sky hairline; on the right one row per genre, biggest first:
+   by a hairline; on the right one row per genre, biggest first:
    the name, a run of slots (one per song of the year: a hairline when
    empty, a lit bar for each of the genre's songs, deepening towards the
-   right like a meter), the count and the share. At night the lit bars glow
-   like the stardust and the last one in each row is the brightest.
+   right like a meter), the count and the share.
    Pointing at a row brings that genre forward here and in the tracklist. */
 .ss-genres {
   position: relative;
@@ -3478,7 +3063,7 @@ html[data-theme="dark"] a.song-credit__link:focus-visible {
   -webkit-user-select: none;
   user-select: none;
 }
-/* the parting hairline, sky in the middle and fading out at both ends */
+/* the parting hairline */
 .ss-tally::after {
   content: "";
   position: absolute;
@@ -3486,12 +3071,7 @@ html[data-theme="dark"] a.song-credit__link:focus-visible {
   right: -24px;
   bottom: 4px;
   width: 1px;
-  background: linear-gradient(
-    180deg,
-    rgb(var(--pg-accent-soft-rgb) / 0),
-    rgb(var(--pg-accent-soft-rgb) / 0.55) 50%,
-    rgb(var(--pg-accent-soft-rgb) / 0)
-  );
+  background: var(--pg-rule);
 }
 .ss-tally__n {
   font-size: 3.25rem;
@@ -3572,38 +3152,19 @@ html[data-theme="dark"] .ss-meter__bar i {
   background: rgb(255 255 255 / calc(0.14 - 0.1 * var(--e, 0)));
 }
 /* a lit slot: one of the genre's songs; --k (its place against the
-   biggest genre, 0 to 1) deepens the blue towards the top of the scale */
+   biggest genre, 0 to 1) deepens the brown towards the top of the scale */
 .ss-meter__bar i.on {
   height: 4px;
   border-radius: 2px;
   background: rgb(var(--pg-accent-soft-rgb));
   background: color-mix(in oklab, rgb(var(--pg-accent-soft-rgb)), rgb(var(--pg-accent-rgb)) calc(var(--k) * 100%));
-  box-shadow: 0 1px 4px rgb(var(--pg-accent-soft-rgb) / 0.35);
   transition:
     opacity 0.5s ease var(--d, 0s),
-    transform 0.6s var(--pg-ease) var(--d, 0s),
-    box-shadow 0.3s ease;
+    transform 0.6s var(--pg-ease) var(--d, 0s);
 }
-/* at night: from a deep violet up to the lavender */
+/* outranks the night's empty slot above */
 html[data-theme="dark"] .ss-meter__bar i.on {
-  background: rgb(var(--pg-sky-rgb) / 0.75);
-  background: color-mix(in oklab, rgb(108 92 176), rgb(var(--pg-sky-rgb)) calc(var(--k) * 100%));
-  box-shadow: 0 0 6px rgb(var(--pg-sky-rgb) / calc(0.12 + 0.3 * var(--k)));
-}
-/* the head of each row: its own blue, lit a little brighter, like a glint */
-html[data-theme="dark"] .ss-meter__bar i.peak {
-  background: color-mix(in oklab, color-mix(in oklab, rgb(108 92 176), rgb(var(--pg-sky-rgb)) calc(var(--k) * 100%)), #fff 38%);
-  box-shadow:
-    0 0 6px rgb(var(--pg-sky-rgb) / 0.55),
-    0 0 14px rgb(var(--pg-sky-rgb) / 0.25);
-}
-.ss-meter.is-on .ss-meter__bar i.on {
-  box-shadow: 0 1px 8px rgb(var(--pg-accent-soft-rgb) / 0.6);
-}
-html[data-theme="dark"] .ss-meter.is-on .ss-meter__bar i.on {
-  box-shadow:
-    0 0 8px rgb(var(--pg-sky-rgb) / 0.6),
-    0 0 18px rgb(var(--pg-sky-rgb) / 0.25);
+  background: color-mix(in oklab, var(--pg-accent-soft), var(--pg-accent) calc(var(--k) * 100%));
 }
 /* the first time the card comes into view, the bars light up left to
    right, each row a beat after the one above (JS adds .is-armed, then
@@ -3671,14 +3232,13 @@ html[data-theme="dark"] .ss-meter.is-on .ss-meter__bar i.on {
   font-style: italic;
   color: var(--pg-muted);
 }
-/* the same sky hairline as the home page's section titles */
+/* the same hairline as the home page's section titles */
 .ss-year__head::after {
   content: "";
   flex: 1 1 auto;
   align-self: center;
-  max-width: 240px;
   height: 1px;
-  background: linear-gradient(90deg, rgb(var(--pg-accent-soft-rgb) / 0.75), rgb(var(--pg-accent-soft-rgb) / 0));
+  background: var(--pg-rule);
 }
 .ss-block {
   padding: 0 0 40px;
@@ -3730,22 +3290,19 @@ html[data-theme="dark"] .ss-meter.is-on .ss-meter__bar i.on {
   width: 94%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: repeating-radial-gradient(circle, #121821 0 1px, #1c2431 1px 2.6px);
+  background: repeating-radial-gradient(circle, #1a1613 0 1px, #28221d 1px 2.6px);
   box-shadow: 0 10px 28px rgb(0 0 0 / 0.28);
   transform: translateX(36%);
   transition: transform 0.9s var(--pg-ease);
 }
-/* the label, in sky */
+/* the label */
 .ss-vinyl::before {
   content: "";
   position: absolute;
   inset: 33%;
   border-radius: 50%;
-  background: radial-gradient(circle at 36% 30%, #ffecdb, #f2b98a);
-  box-shadow: 0 0 0 3px #0e1319;
-}
-html[data-theme="dark"] .ss-vinyl::before {
-  background: radial-gradient(circle at 36% 30%, #e9e2fc, #a896dc);
+  background: var(--pg-accent-soft);
+  box-shadow: 0 0 0 3px #1a1613;
 }
 /* light catching the grooves */
 .ss-vinyl::after {
@@ -3772,7 +3329,7 @@ html[data-theme="dark"] .ss-vinyl::before {
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #231f3a;
+  color: #2c2219;
 }
 /* the spindle hole */
 .ss-vinyl span::after {
@@ -3783,7 +3340,7 @@ html[data-theme="dark"] .ss-vinyl::before {
   width: 5%;
   height: 5%;
   border-radius: 50%;
-  background: #0e1319;
+  background: #1a1613;
   transform: translate(-50%, -50%);
 }
 .ss-pick:hover .ss-vinyl {
@@ -4272,9 +3829,9 @@ html[data-theme="dark"] .ss a.ss-on__link:focus-visible {
   color: inherit;
 }
 
-/* Shows: one glass card of shelves, one shelf per genre (show_genres), each
+/* Shows: one card of shelves, one shelf per genre (show_genres), each
    a row of small posters under a quiet head: the name in the serif, the
-   count, then the sky hairline of the section titles */
+   count, then the hairline of the section titles */
 .ss-shelves {
   padding: 30px 30px 34px;
 }
@@ -4310,9 +3867,8 @@ html[data-theme="dark"] .ss a.ss-on__link:focus-visible {
   content: "";
   flex: 1 1 auto;
   align-self: center;
-  max-width: 240px;
   height: 1px;
-  background: linear-gradient(90deg, rgb(var(--pg-accent-soft-rgb) / 0.75), rgb(var(--pg-accent-soft-rgb) / 0));
+  background: var(--pg-rule);
 }
 .post article ul.ss-shows {
   display: grid;
@@ -4395,7 +3951,7 @@ html[data-theme="dark"] .ss a.ss-on__link:focus-visible {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #231f3a;
+  color: #2c2219;
 }
 .ss-show__title {
   margin-top: 12px;
