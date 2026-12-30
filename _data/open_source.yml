@@ -30,9 +30,10 @@
 # not understood without them. The tries are from a small policy on a CPU (200 demonstrations,
 # positions instead of images). The scene was chosen because it shows the idea clearly, and the
 # tries were drawn anew after that, so it is an example and not a result. The success rates
-# at the end, 54 and 69 %, are those of the study, where the policy sees images. The few tries
-# of the example were not enough to improve the small policy measurably (32 of 90 new scenes
-# before, 35 after), so the clip does not claim it.
+# at the end, 54 and 69 %, are those of the study, where the policy sees images. It was trained
+# on plain retries there, and the clip says so, because nobody has tested yet whether a policy
+# learns more from tries with one changed second. The few tries of the example were not enough
+# to improve the small policy measurably (32 of 90 new scenes before, 35 after).
 # DeepUS-Nav's, DeepUS-Sim's, SoftTwinBench's, AiNexGym's and TalosWBC's are
 # drawn from the recorded simulation, in the look of the films on their demo
 # pages and without text, 1472x920. DeepUS-Nav's shows one recorded run on the
