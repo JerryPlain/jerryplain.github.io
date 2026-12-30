@@ -23,9 +23,10 @@
 #
 # RecoveryLadder's clips are that repository's docs/assets/clip.mp4 and
 # clip-small.mp4 as they are: rendered at 1472x920, no text.
-# FailForward's shows its small task, simulated for this clip: one robot fails, goes
-# back to an earlier moment and succeeds; then 41 more that have failed once try
-# again, faster, and a board turns blue when its robot has made it. No text.
+# ExploreToImprove's shows RoboMimic's task Square, with attempts of the project's experiment
+# on a CPU: one robot fails twice, goes back each time and tries a little differently
+# until it succeeds; then the light grows, and others that have failed do the same.
+# No text.
 # DeepUS-Nav's, DeepUS-Sim's, SoftTwinBench's, AiNexGym's and TalosWBC's are
 # drawn from the recorded simulation, in the look of the films on their demo
 # pages and without text, 1472x920. DeepUS-Nav's shows one recorded run on the
@@ -55,22 +56,22 @@
   clip_hd: recoveryladder-hd.mp4
   poster: recoveryladder.jpg
 
-- key: failforward
+- key: exploretoimprove
   year: 2026
   selected: true
-  title: "FailForward: What Makes a Robot Policy Improve from Its Own Failures"
+  title: "ExploreToImprove: Targeted Exploration for Robot Policy Self-Improvement"
   topic: Robot Learning
   tldr: >-
-    FailForward asks how a robot policy can improve itself from its own attempts. It repeats SOE, a
-    published self-improvement method, on RoboMimic, takes its loop apart and tests every step. Exploration
-    helps while the policy is weak, later plain retries do as well, and after one round of practice it
-    needs a demonstrator again.
+    ExploreToImprove asks how a robot policy can improve itself from its own attempts. It takes the
+    loop of SOE, a published method, apart on RoboMimic and measures every step. Plain retries bring 10 to
+    15 points. Targeted exploration works up to three times as often in failures that retries rarely solve,
+    and the policy learns more from it. Practice stops helping once all tries look alike.
   blog:
-  code: https://github.com/JerryPlain/FailForward
-  demo: https://jerryplain.github.io/FailForward/
-  clip: failforward.mp4
-  clip_hd: failforward-hd.mp4
-  poster: failforward.jpg
+  code: https://github.com/JerryPlain/ExploreToImprove
+  demo: https://jerryplain.github.io/ExploreToImprove/
+  clip: exploretoimprove.mp4
+  clip_hd: exploretoimprove-hd.mp4
+  poster: exploretoimprove.jpg
 
 - key: deepus-nav
   year: 2026
