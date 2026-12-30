@@ -91,8 +91,9 @@
   tldr: >-
     A robot has to find the vertebra L4 with an ultrasound probe on a patient it has never seen. The
     Representative Atlas estimates where the probe is by comparing the live image with simulated images
-    of other patients. In simulation, the probe ends on the right vertebra in 63% of the episodes, compared
-    with 31% for a world model. On a real robot, neither method finds L4 yet.
+    of other patients. In simulation, the probe ends on the right vertebra in 63% of the episodes,
+    compared with 31% for a world model. In one run on a real robot, the probe moved along the spine
+    from 70 mm before L4 to 23 mm beyond it. Stopping at L4 is still open.
   blog:
   code: https://github.com/JerryPlain/DeepUS-Nav
   demo: https://jerryplain.github.io/DeepUS-Nav/
