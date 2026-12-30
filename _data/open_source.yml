@@ -10,7 +10,9 @@
 #   venue       optional: where the project's paper appeared (e.g. ICRA 2027);
 #               once set, the pill shows it in place of the topic, as on a
 #               publication card
-#   tldr        what was done and how, after "TL;DR:" (like a paper's)
+#   tldr        after "TL;DR:", in at most about 75 plain words: the problem, how it is
+#               solved, the main result with its conditions (simulation, scale), and what
+#               is still open. Every number is one from the project's README.
 #   blog        the project's write-up, the card's first link (e.g.
 #               /blog/2026/ainexgym/); left empty, the link opens
 #               the Blogs page (/blog/)
@@ -53,10 +55,11 @@
   title: "RecoveryLadder: Rescuing Failing VLA Policies with World Models and Robot-Use Agents"
   topic: Robot Manipulation
   tldr: >-
-    A robot policy that was trained on demonstrations often fails when the scene looks different.
-    RecoveryLadder helps it while it is acting. First, a planner with a learned world model corrects a
-    few of its steps. When these small corrections no longer help, an agent looks at the scene again and
-    writes code to finish the task.
+    Robot policies that were trained on demonstrations often fail when the scene changes. RecoveryLadder
+    helps such a policy while it acts, without retraining it. A planner with a learned world model makes
+    small corrections, and when these are not enough, a language-model agent takes over and writes code
+    to control the robot. In simulation, the corrections raise the success rate from 54% to 66% for
+    unusual starting poses. When objects have swapped places, only the agent helps.
   blog:
   code: https://github.com/JerryPlain/RecoveryLadder
   demo: https://jerryplain.github.io/RecoveryLadder/
@@ -70,11 +73,11 @@
   title: "ExploreToImprove: Targeted Exploration for Robot Policy Self-Improvement"
   topic: Robot Learning
   tldr: >-
-    A robot policy improves itself without new demonstrations. It practises in new scenes, retries the
-    ones where it failed, and is trained again on the attempts that worked. On a two-arm task, one round
-    raises its success rate from 54% to 69%, and on a second task, three rounds raise it from 59% to
-    74%. We also show when exploration makes the retries better, and how a failure can be rescued by
-    changing only the second in which it was decided.
+    A robot policy improves without new human demonstrations. It practises in new scenes, retries the
+    ones where it failed, and is trained again on the attempts that worked. In simulation, three rounds
+    raise its success rate from 59% to 74% on a one-arm task, and one round from 54% to 69% on a two-arm
+    task. Exploration helps where the policy is stuck, and one second of it is often enough to rescue a
+    failed attempt.
   blog:
   code: https://github.com/JerryPlain/ExploreToImprove
   demo: https://jerryplain.github.io/ExploreToImprove/
@@ -88,10 +91,11 @@
   title: "DeepUS-Nav: Anatomy-Guided Robotic Ultrasound Navigation for Unseen Patients"
   topic: Robotic Ultrasound
   tldr: >-
-    A robot moves an ultrasound probe over the back of a patient it has never seen and has to find the
-    lumbar vertebra L4. It uses only the ultrasound images and its own motion. We compare a
-    Representative Atlas, which estimates where on the spine the probe is, with latent world models,
-    which predict the next image.
+    A robot moves an ultrasound probe to the lumbar vertebra L4 of a patient it has never seen, using
+    only the live image and its own motion. The Representative Atlas compares the image with simulated
+    images of other patients to estimate where on the spine the probe is. In simulation, the probe ends
+    on the right vertebra in 63% of the episodes, compared with 31% for a world model. On a real robot,
+    neither method finds L4 yet.
   blog:
   code: https://github.com/JerryPlain/DeepUS-Nav
   demo: https://jerryplain.github.io/DeepUS-Nav/
@@ -106,10 +110,10 @@
   title: "DeepUS-Sim: Real-to-Sim Robotic Ultrasound from CBCT"
   topic: Robotic Ultrasound
   tldr: >-
-    Ultrasound images with labelled organs are expensive, because an expert has to outline the organs in
-    every image. DeepUS-Sim simulates such images from a single CT scan (CBCT) of a body model and
-    learns from the recordings of a real robot what ultrasound looks like. On recordings that it has not
-    seen, its images agree with the real ones almost as well as two real images of the same place do.
+    Labelled ultrasound images are expensive, because an expert has to outline the organs in each one.
+    DeepUS-Sim learns from the recordings of a real robot to simulate such images, with their labels,
+    from one CT scan (CBCT) of an abdominal phantom. The simulated images improve liver segmentation
+    when only 4 labelled real images are available (Dice score 0.36 to 0.49), but not when there are 80.
   blog:
   code: https://github.com/JerryPlain/DeepUS-Sim
   demo: https://jerryplain.github.io/DeepUS-Sim/
@@ -123,10 +127,11 @@
   title: "SoftTwinBench: Benchmarking Soft Robot Controllers with Vision-Identified Physics Twins"
   topic: Soft Robotics
   tldr: >-
-    Soft robot fingers have no joints whose position could be measured, so a controller needs a model of
-    how they move. SoftTwinBench identifies such models, called physics twins, from camera images of a
-    soft three-finger gripper. It then compares eight controllers in simulation, from PID and MPC to PPO
-    and SAC.
+    Soft robot fingers have no joints to measure, so a controller that plans ahead needs a model of how
+    they bend. SoftTwinBench fits such models, called physics twins, to camera images of a simulated
+    gripper and compares eight controllers, from PID to reinforcement learning. Model predictive control
+    reaches the lowest errors, but only if it corrects for the errors of its model. Otherwise it is
+    worse than PID.
   blog:
   code: https://github.com/JerryPlain/SoftTwinBench
   demo: https://jerryplain.github.io/SoftTwinBench/
@@ -140,9 +145,10 @@
   title: "AiNexGym: Reinforcement Learning for Robust and Steerable Humanoid Walking"
   topic: Humanoid Locomotion
   tldr: >-
-    A 40 cm humanoid robot learns to walk with reinforcement learning (PPO) in simulation. It follows
-    speed and turn commands, stands still when it is told to, and stays on its feet when it is pushed or
-    when the floor is slippery. An ablation study shows what each design choice contributes.
+    A 40 cm humanoid robot learns to walk in simulation with reinforcement learning (PPO) and follows
+    commands to walk, turn and stand still. In 1,200 test walks with pushes, on slippery and grippy
+    floors, it did not fall. An ablation study shows which design choices prevent falls, wrong headings
+    and overloaded motors. The policy has not been tested on the real robot.
   blog:
   code: https://github.com/JerryPlain/AiNexGym
   demo: https://jerryplain.github.io/AiNexGym/
@@ -156,10 +162,11 @@
   title: "TalosWBC: Whole-Body Humanoid Control from Push Recovery to One-Leg Squats"
   topic: Humanoid Control
   tldr: >-
-    One controller balances a simulated 90 kg humanoid without any learning. The robot walks at 0.8 m/s,
-    squats on one leg while a hand draws circles, and recovers from pushes with its ankles, its hips or
-    a step. The project combines whole-body control with model predictive control of the footsteps, and
-    it also runs with ROS 2.
+    A controller without any learning keeps a simulated 90 kg humanoid in balance while it walks, squats
+    on one leg or is pushed. Model predictive control adjusts the footsteps, and whole-body control
+    computes the torques of all joints. After a short push of 250 N while walking, the robot stays on
+    its feet in 82% of the tests, compared with 8% if the footsteps are fixed. The controller also runs
+    with ROS 2.
   blog:
   code: https://github.com/JerryPlain/TalosWBC
   demo: https://jerryplain.github.io/TalosWBC/
@@ -173,10 +180,11 @@
   title: "TreeTutor: Tree-Guided Process Reward Modeling and Post-Training for Step-Level Reasoning"
   topic: LLM Reasoning
   tldr: >-
-    A language model learns to solve maths problems step by step, without human labels. Monte Carlo tree
-    search creates many solutions, SymPy and a judge model check every step, and a process reward model
-    (PRM) learns from these checks to find the first mistake. GRPO then uses its scores as rewards to
-    train the solver. In a small run, the solver goes from 43% to 91% correct answers on new problems.
+    A process reward model (PRM) checks every step of a language model's solution, not only the answer.
+    TreeTutor creates its training data with a tree search (MCTS) and automatic checks instead of human
+    labels, and then uses the PRM to train a solver with GRPO. In a small run on sums, the solver
+    improves from 43% to 91% correct answers. Rewarding only the answer works about as well there, but
+    on yes/no questions it teaches guessing.
   blog:
   code: https://github.com/JerryPlain/TreeTutor
   demo: https://jerryplain.github.io/TreeTutor/
