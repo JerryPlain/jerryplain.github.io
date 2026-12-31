@@ -1173,7 +1173,7 @@ html[data-theme="dark"] .news--scroll.news--more-below .news__scroller {
   font-style: italic;
   color: var(--pg-faint);
 }
-/* Under the Research and Open-Source Projects headings (and atop
+/* Under the Selected Publications and Open-Source Projects headings (and atop
    /publications/ and /projects/): the GitHub stars of a whole group of
    repositories, live (assets/js/projects.js; _includes/stars_total.liquid) */
 .pub-stars {
