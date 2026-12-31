@@ -297,24 +297,19 @@ body > .container[role="main"] {
 #navbar .navbar-brand.title .font-weight-bold {
   font-weight: inherit !important;
 }
-/* The SZ monogram (assets/img/sz-mark.svg): a blue S and a red Z inside a
-   round ring running from TUM blue to CMU red, the same mark as the favicon. */
+/* The SZ monogram, letters only: the S in ink and the Z in caramel, light at
+   night. The browser-tab icon is the same (assets/img/sz-icon.svg). The older
+   round mark (sz-mark.svg) stays in place: the project demo pages load it. */
 #navbar .navbar-brand.title::before {
   content: "";
   flex: 0 0 auto;
-  width: 1.5em;
-  height: 1.5em;
-  margin-right: 0.3em;
-  background: url("/assets/img/sz-mark.svg") center / contain no-repeat;
-  filter: drop-shadow(0 1px 2px rgb(var(--pg-shade-rgb) / 0.14));
-  transition: transform 0.3s var(--pg-ease);
-}
-#navbar .navbar-brand.title:hover::before {
-  transform: rotate(-6deg) scale(1.06);
+  width: 1.72em;
+  height: 1em;
+  margin-right: 0.2em;
+  background: url("/assets/img/sz-letters.svg") center / contain no-repeat;
 }
 html[data-theme="dark"] #navbar .navbar-brand.title::before {
-  background-image: url("/assets/img/sz-mark-light.svg");
-  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.4));
+  background-image: url("/assets/img/sz-letters-light.svg");
 }
 #navbar .navbar-nav {
   align-items: center;
