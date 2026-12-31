@@ -28,7 +28,7 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I am Shijie Zhou, a Master's student in Robotics, Cognition, Intelligence at the [Technical University of Munich](https://www.tum.de/en/). I want to build robots that extend what people can do. I am interested in **sensorimotor intelligence** and **human–robot interaction**: how robots perceive and act in the physical world, and how they learn together with people.
+Hi, I am studying Robotics, Cognition, Intelligence at the [Technical University of Munich](https://www.tum.de/en/). My research goal is to build robots that extend what people can do. I am currently interested in **sensorimotor intelligence** and **human–robot interaction**: how robots perceive and act in the physical world, and how they learn together with people. Welcome to my homepage!
 
 <p class="pg-hobbies">
   Away from the lab, I love

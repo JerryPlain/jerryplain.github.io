@@ -283,7 +283,7 @@ body > .container[role="main"] {
 }
 #navbar .navbar-brand.title {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   /* Space after the mark only: a flex gap would also widen the space
      between the first name and the surname. */
   column-gap: 0.26em;
@@ -303,9 +303,12 @@ body > .container[role="main"] {
 #navbar .navbar-brand.title::before {
   content: "";
   flex: 0 0 auto;
-  width: 1.72em;
-  height: 1em;
-  margin-right: 0.2em;
+  /* as tall as the name's capitals, and on the same baseline */
+  position: relative;
+  top: 0.11em;
+  width: 1.36em;
+  height: 0.79em;
+  margin-right: 0.18em;
   background: url("/assets/img/sz-letters.svg") center / contain no-repeat;
 }
 html[data-theme="dark"] #navbar .navbar-brand.title::before {
