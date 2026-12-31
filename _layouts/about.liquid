@@ -3,7 +3,7 @@ layout: default
 ---
 {% comment %}
   Home page (after wenlixiao.com): the portrait beside the
-  intro, then News, Research and Open-Source Projects as plain cards on
+  intro, then News, Selected Publications and Open-Source Projects as plain cards on
   linen paper. (The Background timeline left the home page on 2026-12-05; it
   is still _includes/background_timeline.liquid, and /experience/ has it all.)
   Styles: assets/css/custom.css. Behaviour (scroll reveal, news box,
@@ -75,7 +75,7 @@ layout: default
   {% if page.selected_papers %}
     <section class="pg-section" id="research">
       <h2 class="pg-section__title" data-reveal>
-        <a href="{{ '/publications/' | relative_url }}">Research</a>
+        <a href="{{ '/publications/' | relative_url }}">Selected Publications</a>
       </h2>
       {% include stars_total.liquid group='pub' %}
       <div class="research">
