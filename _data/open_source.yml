@@ -1,8 +1,8 @@
 # Open-source projects: the "Open-Source Projects" section on the home page
 # (entries with `selected: true`) and every entry on /projects/, in
 # the order of this file within a year. Each one renders as a research card
-# (_includes/project_card.liquid), with a looping clip where a paper has
-# its teaser.
+# (_includes/project_card.liquid), with a looping clip or a drawing where a
+# paper has its teaser.
 #
 #   title       the card title (links to `demo` if there is one, else `code`)
 #   topic       the blue pill under the title: the research topic, a few
@@ -22,6 +22,12 @@
 #   poster      a still of the loop, in assets/img/projects/
 #   clip_dark / clip_dark_hd / poster_dark
 #               optional: the same loop drawn for the dark theme
+#   figure / figure_dark
+#               instead of a clip: a drawing for each theme, in assets/img/projects/
+#               (1380x862; it is shown 460 pixels wide, so only a few large words fit)
+#   figure_full / figure_full_dark
+#               the whole figure, opened when the drawing is clicked
+#   figure_alt  what the drawing shows, for readers who cannot see it
 #
 # RecoveryLadder's clips are that repository's docs/assets/clip.mp4 and
 # clip-small.mp4 as they are: rendered at 1472x920, no text.
@@ -45,9 +51,11 @@
 # the simulated twin. The four pictures below show one recorded sweep at the same
 # moment (the learned renderer was trained without this sweep); their labels are
 # the one text in these clips.
-# TreeTutor's is a flat drawing like the figure of a textbook, once on day paper and
-# once for the dark theme: one search of the toy task of its small experiment, the
-# reward model's marks on a new solution, and the test results during GRPO.
+# TreeTutor has a drawing, because its pipeline is easier to follow in one picture than in a
+# clip: the two stages in brief. A click opens the pipeline figure of its README. The sources
+# of both are card.tex and pipeline.tex in that repository's scripts/figures/, and
+# draw_figures.py there builds the versions for the dark theme as well. treetutor.jpg is a
+# still of the earlier clip; ExploreToImprove's demo page still shows it as a thumbnail.
 
 - key: recoveryladder
   year: 2026
@@ -185,9 +193,13 @@
   blog:
   code: https://github.com/JerryPlain/TreeTutor
   demo: https://jerryplain.github.io/TreeTutor/
-  clip: treetutor.mp4
-  clip_hd: treetutor-hd.mp4
-  poster: treetutor.jpg
-  clip_dark: treetutor-night.mp4
-  clip_dark_hd: treetutor-night-hd.mp4
-  poster_dark: treetutor-night.jpg
+  figure: treetutor.png
+  figure_dark: treetutor-night.png
+  figure_full: treetutor-pipeline.png
+  figure_full_dark: treetutor-pipeline-night.png
+  figure_alt: >-
+    The pipeline of TreeTutor in two stages. In stage one, a solver writes many solutions in a tree search,
+    every step is checked, and a reward model is trained on the result. It then finds 73 instead of 24 per
+    cent of the first mistakes. In stage two, the reward model marks new solutions of the solver, and GRPO
+    makes those with a reward above the average more frequent. The solver then solves 91 instead of 43 per
+    cent of new sums.

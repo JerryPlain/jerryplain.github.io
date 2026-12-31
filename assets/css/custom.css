@@ -1224,7 +1224,7 @@ html[data-theme="dark"] .news--scroll.news--more-below .news__scroller {
   color: var(--pg-accent);
 }
 /* Open-source projects (markup: _includes/project_card.liquid): the same
-   card, a looping clip for the teaser. The clip plays only while it is on
+   card, a looping clip or a drawing for the teaser. The clip plays only while it is on
    screen (assets/js/pub-figure.js), which also runs a hairline
    along its foot with the loop. */
 .rc__progress {
@@ -4380,6 +4380,10 @@ html[data-theme="dark"] .ss a.ss-on__link:focus-visible {
 /* a clip at night sits on the night card, not on the white mat of a figure */
 :root[data-theme="dark"] .pub-lightbox__card--video {
   background: var(--pg-card-flat);
+}
+/* a figure drawn for the night brings its own paper, and its mat has the same colour */
+.pub-lightbox__card--night {
+  background: #10161e;
 }
 html.pub-lightbox-open {
   overflow: hidden;

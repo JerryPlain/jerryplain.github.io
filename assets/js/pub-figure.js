@@ -1,7 +1,8 @@
 // Publication figure lightbox.
 // Clicking a publication teaser (.thumbnail-hover-wrapper .preview, which
 // carries the full figure in data-zoom-src) opens the figure centred in a
-// white card over a blurred page. Click anywhere or press Escape to close.
+// white card over a blurred page (a dark one if the figure was drawn for the
+// dark theme). Click anywhere or press Escape to close.
 // Video teasers (real-robot clips, the open-source project loops) open as a
 // looping video instead, picked up where the card was, and hand their place
 // back to the card on close. On the cards they play only while on screen and
@@ -139,14 +140,14 @@
   // For a clip, cardClip is the card's video: its poster shows, already at
   // the clip's full size, until the HD file has loaded, and its own file
   // stands in if the HD one fails.
-  function open(src, alt, isVideo, startAt, cardClip) {
+  function open(src, alt, isVideo, startAt, cardClip, isNight) {
     close();
     box = document.createElement("div");
     box.className = "pub-lightbox";
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-label", alt || "Figure");
     var card = document.createElement("figure");
-    card.className = "pub-lightbox__card" + (isVideo ? " pub-lightbox__card--video" : "");
+    card.className = "pub-lightbox__card" + (isVideo ? " pub-lightbox__card--video" : isNight ? " pub-lightbox__card--night" : "");
     var media;
     if (isVideo) {
       media = document.createElement("video");
@@ -219,7 +220,14 @@
     if (!src) return;
     e.preventDefault();
     var isVideo = teaser.tagName === "VIDEO";
-    open(src, teaser.getAttribute("alt") || teaser.getAttribute("aria-label"), isVideo, isVideo ? teaser.currentTime : 0, isVideo ? teaser : null);
+    open(
+      src,
+      teaser.getAttribute("alt") || teaser.getAttribute("aria-label"),
+      isVideo,
+      isVideo ? teaser.currentTime : 0,
+      isVideo ? teaser : null,
+      teaser.classList.contains("rc__visual--night")
+    );
     if (isVideo) {
       from = teaser;
       teaser.pause();
