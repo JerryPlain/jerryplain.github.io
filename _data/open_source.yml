@@ -29,8 +29,8 @@
 #               the whole figure, opened when the drawing is clicked
 #   figure_alt  what the drawing shows, for readers who cannot see it
 #
-# RecoveryLadder's clips are that repository's docs/assets/clip.mp4 and
-# clip-small.mp4 as they are: rendered at 1472x920, no text.
+# RecoveryLadder's is that repository's docs/assets/clip.mp4 with a few words in
+# the corner, which say what the colours of the arm mean.
 # ExploreToImprove's follows one scene of RoboMimic's two-arm task Transport through the steps
 # of the method: the failed attempt; ten tries of the policy from second 15 on; ten tries in
 # which it explores for this one second; and once more the nine that worked, as the data it is
@@ -42,7 +42,13 @@
 # on plain retries there, and the clip says so, because nobody has tested yet whether a policy
 # learns more from tries with one changed second. The few tries of the example were not enough
 # to improve the small policy measurably (32 of 90 new scenes before, 35 after).
-# DeepUS-Nav's, DeepUS-Sim's, SoftTwinBench's, AiNexGym's and TalosWBC's are
+# AiNexGym's shows the training with 55 of the 4,096 robots: recorded tries of the policy
+# after 0, 50, 400 and 3,000 rounds of PPO. The light under a robot is its recorded reward;
+# that it runs together and comes back as a blue wave is a drawing of the update. At the end
+# all 55 are pushed, and none falls.
+# TalosWBC's shows one recorded push, slowed down to one millisecond a picture, with the DCM,
+# the footsteps that the MPC moves and the joint torques as the controller computed them.
+# DeepUS-Nav's, DeepUS-Sim's and SoftTwinBench's are
 # drawn from the recorded simulation, in the look of the films on their demo
 # pages and without text, 1472x920. DeepUS-Nav's shows one recorded run on the
 # test patient; the ultrasound machine beside the robot is a 3-D model, its
