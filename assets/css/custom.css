@@ -465,8 +465,7 @@ footer.sticky-bottom a:hover {
 }
 .pg-card,
 .chat-invite,
-.rc,
-.experience__entry {
+.rc {
   background: var(--pg-card);
   border: 1px solid var(--pg-border);
   border-radius: 16px;
@@ -2169,8 +2168,7 @@ html[data-theme="dark"] .tl__label {
 
 /* Section headings on /publications/, /experience/ and /news/ */
 div.publications h2.bibliography,
-.projects-page h2.rc-year,
-h2.exp-section {
+.projects-page h2.rc-year {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -2186,17 +2184,10 @@ h2.exp-section {
   color: var(--pg-ink);
 }
 div.publications h2.bibliography:first-of-type,
-.projects-page h2.rc-year:first-child,
-section:first-child > h2.exp-section {
+.projects-page h2.rc-year:first-child {
   margin-top: 0.5rem;
 }
-h2.exp-section i {
-  width: 1.1em;
-  font-size: 0.85em;
-  text-align: center;
-  color: var(--pg-accent-soft);
-}
-.exp-group,
+
 .news-year {
   scroll-margin-top: 5rem;
 }
@@ -2304,15 +2295,6 @@ h2.exp-section i {
    plate, then the dates in the accent (a pulsing dot when it runs to "Present"), the
    title, the organisation, and the lab "with" the people. The cards rise in
    one after another (--i, set per card), CSS only. */
-.exp-cols {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 40px;
-  align-items: start;
-}
-.exp-cols h2.exp-section {
-  margin-top: 0.5rem;
-}
 .experience {
   display: grid;
   gap: 16px;
@@ -2320,73 +2302,11 @@ h2.exp-section i {
   margin: 0;
   padding: 0;
 }
-.experience__entry {
-  display: grid;
-  grid-template-columns: 60px minmax(0, 1fr);
-  column-gap: 18px;
-  align-items: start;
-  padding: 20px 22px;
-  transition:
-    transform 0.3s var(--pg-ease),
-    box-shadow 0.3s ease;
-  animation: exp-rise var(--rise-time) var(--rise-ease) both;
-  animation-delay: calc(var(--i, 0) * var(--rise-step) + 30ms);
-}
-.exp-cols > section + section .experience__entry {
-  animation-delay: calc(var(--i, 0) * var(--rise-step) + 90ms);
-}
 @keyframes exp-rise {
   from {
     opacity: 0;
     transform: translateY(18px);
   }
-}
-.experience__entry:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--pg-shadow-hover);
-}
-.experience__logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  padding: 9px;
-  border-radius: 34%;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgb(var(--pg-shade-rgb) / 0.06);
-}
-.experience__logo img {
-  display: block;
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-.experience__body {
-  min-width: 0;
-}
-.experience__dates {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.4;
-  color: var(--pg-accent);
-}
-.experience__dates--now {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.experience__dates--now::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-  animation: exp-now 2.4s ease-out infinite;
 }
 @keyframes exp-now {
   0% {
@@ -2397,75 +2317,8 @@ h2.exp-section i {
     box-shadow: 0 0 0 7px rgb(var(--pg-accent-rgb) / 0);
   }
 }
-.experience__title {
-  margin-top: 0.3rem;
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--pg-ink);
-}
-.experience__org {
-  margin-top: 0.15rem;
-  font-weight: 500;
-  line-height: 1.45;
-  color: var(--pg-text);
-}
-.post article .experience__org a,
-html[data-theme="dark"] .post article .experience__org a {
-  color: var(--pg-text);
-  text-decoration-color: transparent;
-}
-.post article .experience__entry:hover .experience__org a,
-html[data-theme="dark"] .post article .experience__entry:hover .experience__org a {
-  color: var(--pg-accent);
-  text-decoration-color: currentColor;
-}
-.experience__note {
-  margin-top: 0.45rem;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--pg-muted);
-}
 /* people's names: still links, but without the underline; the lab keeps a
    faint one */
-.post article .experience__note a {
-  color: inherit;
-  text-decoration-line: none;
-}
-.post article .experience__note a.experience__lab {
-  text-decoration-line: underline;
-  text-decoration-color: rgb(var(--pg-accent-rgb) / 0.4);
-  text-underline-offset: 3px;
-}
-.post article .experience__note a:hover {
-  color: var(--pg-accent);
-}
-@media (max-width: 991.98px) {
-  .exp-cols {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .exp-cols > section + section {
-    margin-top: 2.5rem;
-  }
-}
-@media (max-width: 575px) {
-  .experience__entry {
-    grid-template-columns: 48px minmax(0, 1fr);
-    column-gap: 14px;
-    padding: 16px;
-  }
-  .experience__logo {
-    width: 48px;
-    height: 48px;
-    padding: 7px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .experience__entry,
-  .experience__dates--now::before {
-    animation: none;
-  }
-}
 
 /* The other sub-pages open the same way as /experience/: news rows, paper
    and project cards, blog cards and the playlist's blocks rise in one after
