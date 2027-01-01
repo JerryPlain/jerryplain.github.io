@@ -31,7 +31,7 @@
     /news/: a timeline. Each year is a row: the year set large on the left
     (it stays in view while its entries scroll, and earlier years fade), the
     entries on a hairline rail on the right, a dot per entry, the newest one
-    pulsing like "Present" on /experience/.
+    pulsing.
   {% endcomment %}
   <div class="news news--page">
     {% assign news_years = news_items | group_by_exp: 'item', "item.date | date: '%Y'" %}
