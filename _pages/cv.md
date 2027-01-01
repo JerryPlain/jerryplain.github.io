@@ -15,10 +15,9 @@ When the CV is ready, point that pill's url at the PDF and delete this page.
   <i class="fa-regular fa-file-lines cv-soon__icon" aria-hidden="true"></i>
   <p class="cv-soon__title">Coming soon</p>
   <p class="cv-soon__text">
-    I'm updating my CV. Until it's ready, my publications and experience are on this site.
+    I'm updating my CV. Until it's ready, my publications are on this site.
   </p>
   <p class="cv-soon__links">
     <a class="quicklink" href="{{ '/publications/' | relative_url }}">Publications</a>
-    <a class="quicklink" href="{{ '/experience/' | relative_url }}">Experience</a>
   </p>
 </div>

@@ -3,7 +3,9 @@ layout: page
 title: Experience
 permalink: /experience/
 description: Labs and teams I’ve had the privilege to learn from.
-nav: true
+# Off the navbar and the search since 2027-01-01, and no page links here; it
+# still opens by its address. To bring it back: nav: true
+nav: false
 nav_order: 2
 # epigraph: lyric lines under the heading, set like the Playlist page's,
 # credited by song: and artist:, set like the homepage motto's credit
